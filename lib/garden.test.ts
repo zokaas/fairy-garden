@@ -143,8 +143,8 @@ assert.deepEqual(parseDays({ values: '7120\n8234', today: '2026-10-15' }, '2026-
 assert.deepEqual(parseDays({ values: '7120\n8234', today: '2026-10-20' }, '2026-10-14'), [{ day: '2026-10-13', steps: 7120 }, { day: '2026-10-14', steps: 8234 }]);
 assert.deepEqual(parseDays({ values: '8234', today: 'roskaa' }, '2026-10-14'), [{ day: '2026-10-14', steps: 8234 }]);
 import { JOURNEY_GATE, STOPS } from './garden.ts';
-assert.ok(STOPS.some((x) => x.at === JOURNEY_GATE && x.name === 'Gaalan portti'));
-assert.equal(STOPS[STOPS.length - 1].name, 'Albertinkatu');
+assert.ok(STOPS.some((x) => x.at === JOURNEY_GATE && x.name === 'Kevään portti'));
+assert.equal(STOPS[STOPS.length - 1].name, 'Kevätjuhla');
 
 import { HAASTEET, haasteFor, haasteWeeks, haastePoints, haasteProgress, haastePointsTotal } from './haaste.ts';
 assert.equal(haasteWeeks().length, 17);
@@ -165,3 +165,12 @@ assert.equal(ulkP.value, 2); // ulkona 2 eri päivänä, sali ei laske
 const uusi = HAASTEET.find((h) => h.id === 'uusi-laji')!;
 assert.equal(haasteProgress(uusi, '2027-02-08', [], [{ day: '2027-02-01', sport: 'Sali', minutes: 30 }, { day: '2027-02-09', sport: 'Sali', minutes: 30 }, { day: '2027-02-10', sport: 'Uinti', minutes: 30 }]).value, 1); // uinti on uusi, sali ei
 assert.equal(haastePointsTotal([], [], '2027-02-10'), 0);
+import { seasonOf } from './garden.ts';
+assert.equal(seasonOf('2027-02-10'), 'talvi');
+assert.equal(seasonOf('2027-03-06'), 'talvi');
+assert.equal(seasonOf('2027-03-07'), 'sula');
+assert.equal(seasonOf('2027-04-10'), 'sula');
+assert.equal(seasonOf('2027-04-11'), 'kevat');
+assert.equal(seasonOf('2027-05-10'), 'kevat');
+assert.equal(seasonOf('2027-05-11'), 'kukka');
+assert.equal(seasonOf('2026-12-24'), 'talvi');

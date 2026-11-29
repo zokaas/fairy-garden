@@ -145,18 +145,18 @@ export function phaseOf(d = new Date()): Phase {
   return 'dusk';
 }
 
-/** Haltijan polku: matka kotipuutarhasta Albertinkadulle askelilla mitattuna. */
+/** Haltijan polku: matka talvipuutarhasta Kevätjuhlaan askelilla mitattuna. */
 export const JOURNEY_GOAL = 1_100_000;
-/** Gaalan portti: polku päättyy porttiin, joka aukeaa kisan päättyessä, jolloin kaikki saapuvat Albertinkadulle yhdessä. */
+/** Kevään portti: polku päättyy porttiin, joka aukeaa kauden päättyessä, jolloin kaikki saapuvat yhdessä Kevätjuhlaan. */
 export const JOURNEY_GATE = 990_000;
 export const STOPS = [
-  { at: 0, emoji: '🏡', name: 'Kotipuutarha' },
-  { at: 140_000, emoji: '🍄', name: 'Sienimetsä' },
-  { at: 330_000, emoji: '🌼', name: 'Kukkaniitty' },
-  { at: 550_000, emoji: '🌊', name: 'Kimalteleva joki' },
-  { at: 820_000, emoji: '🏰', name: 'Keijukuninkaan portti' },
-  { at: 990_000, emoji: '🚪', name: 'Gaalan portti' },
-  { at: 1_100_000, emoji: '🥂', name: 'Albertinkatu' },
+  { at: 0, emoji: '❄️', name: 'Talvipuutarha' },
+  { at: 140_000, emoji: '💧', name: 'Sulava jää' },
+  { at: 330_000, emoji: '🌱', name: 'Ensimmäinen krookus' },
+  { at: 550_000, emoji: '🐦', name: 'Lintujen paluu' },
+  { at: 820_000, emoji: '🌷', name: 'Kukkaniitty' },
+  { at: 990_000, emoji: '🚪', name: 'Kevään portti' },
+  { at: 1_100_000, emoji: '🥂', name: 'Kevätjuhla' },
 ] as const;
 
 const NAMES_A = ['Kimalteleva', 'Hulmuava', 'Unelias', 'Utuinen', 'Hurmaava', 'Pilvenhattara', 'Karamellinen', 'Sumuinen', 'Tähtipölyinen', 'Pyörremyrsky'];
@@ -186,4 +186,14 @@ export function loggableDays(today = helsinkiDay()): string[] {
     d = dayBefore(d);
   }
   return days;
+}
+
+export type Season = 'talvi' | 'sula' | 'kevat' | 'kukka';
+/** Puutarhan vuodenaika kalenterin mukaan: helmikuu talvi, maalis-huhtikuu sulaminen, huhti-toukokuu kevät, toukokuun puolivälistä kukinta. */
+export function seasonOf(day = helsinkiDay()): Season {
+  const md = Number(day.slice(5, 7)) * 100 + Number(day.slice(8, 10));
+  if (md >= 1101 || md < 307) return 'talvi';
+  if (md < 411) return 'sula';
+  if (md < 511) return 'kevat';
+  return 'kukka';
 }

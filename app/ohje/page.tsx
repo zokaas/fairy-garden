@@ -46,9 +46,9 @@ export default async function Ohje() {
       </section>
 
       <section className="card">
-        <h2>🥂 Matka Albertinkadulle</h2>
-        <p>Haltijasi kulkee polkua omilla askelillasi kohti <b>Gaalan porttia</b> ({fi(JOURNEY_GATE)} askelta). Se on niin kaukana, että portille ehtii vain ahkera kävelijä.</p>
-        <p>🚪 <b>Portti aukeaa kisan päättyessä</b>, juuri ennen gaalaa. Silloin kaikki keijut kulkevat viimeisen osuuden yhdessä Albertinkadulle ({fi(JOURNEY_GOAL)} askeleen kohdalle): ne, jotka ehtivät portille aiemmin, odottivat siellä, ja ne, jotka eivät ehtineet, kuljetetaan taikavaunulla mukaan. Kukaan ei jää taakse, ja kaikki saapuvat samaan aikaan.</p>
+        <h2>🥂 Matka Kevätjuhlaan</h2>
+        <p>Haltijasi kulkee polkua omilla askelillasi kohti <b>Kevään porttia</b> ({fi(JOURNEY_GATE)} askelta). Se on niin kaukana, että portille ehtii vain ahkera kävelijä.</p>
+        <p>🚪 <b>Portti aukeaa kisan päättyessä</b>, juuri ennen kevätjuhlaa. Silloin kaikki keijut kulkevat viimeisen osuuden yhdessä Kevätjuhlaan ({fi(JOURNEY_GOAL)} askeleen kohdalle): ne, jotka ehtivät portille aiemmin, odottivat siellä, ja ne, jotka eivät ehtineet, kuljetetaan taikavaunulla mukaan. Kukaan ei jää taakse, ja kaikki saapuvat samaan aikaan.</p>
       </section>
 
       <section className="card">
