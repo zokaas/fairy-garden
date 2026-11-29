@@ -635,3 +635,17 @@ ol.rank .pt small.diff { color: var(--fg-3); font-weight: 500; }
 .walker.mini.arriving { animation: arrive 3.6s cubic-bezier(.5, 0, .2, 1) .8s both; }
 @media (prefers-reduced-motion: reduce) { .stop.gate.open, .walker.arriving, .walker.mini.arriving { animation: none !important; } }
 ol.trail-list li { grid-template-columns: 22px minmax(70px, 120px) 1fr 46px; } .tl-pct { white-space: nowrap; }
+
+/* Kevään herääminen: puutarha muuttuu kauden mukana (talvi → sulaminen → kevät → kukinta) */
+.garden.s-talvi { --h1: #e8eff6; --h2: #d9e5ef; --h3: #c9d9e7; --tree: #9db4c6; }
+.garden.s-talvi.day { background: linear-gradient(#bfd6e8 0%, #dfeaf3 62%, #f1f6fa 100%); }
+.garden.s-sula { --h1: #cfe3cc; --h2: #b4d3b0; --h3: #98c196; --tree: #7da98a; }
+.garden.s-kevat { --h1: #b9e0b2; --h2: #8fcf8d; --h3: #66b777; --tree: #52a070; }
+.garden.s-kukka { --h1: #b4e9a8; --h2: #82db80; --h3: #52c46a; --tree: #3fa65f; }
+.garden.s-talvi::after { content: ''; position: absolute; inset: -20% 0 0; pointer-events: none; z-index: 3; opacity: .9;
+  background-image: radial-gradient(circle, #fff 0 1.6px, transparent 2.2px), radial-gradient(circle, #fff 0 1px, transparent 1.6px), radial-gradient(circle, #ffffffcc 0 2px, transparent 2.6px);
+  background-size: 90px 110px, 60px 70px, 130px 150px; background-position: 0 0, 20px 30px, 50px 10px; animation: snowfall 11s linear infinite; }
+.garden.s-sula::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .35;
+  background-image: radial-gradient(circle, #fff 0 1.6px, transparent 2.2px); background-size: 140px 130px; animation: snowfall 18s linear infinite; }
+@keyframes snowfall { from { transform: translateY(0); } to { transform: translateY(110px); } }
+@media (prefers-reduced-motion: reduce) { .garden.s-talvi::after, .garden.s-sula::after { animation: none !important; } }

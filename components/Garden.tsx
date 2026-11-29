@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { type Phase } from '@/lib/garden';
+import { seasonOf, type Phase, type Season } from '@/lib/garden';
 import Avatar, { type AvatarData } from './Avatar';
 import GardenFx from './GardenFx';
 import FairyFigure from './FairyFigure';
@@ -31,8 +31,8 @@ function Bud({ p }: { p: number }) {
   );
 }
 
-export default function Garden({ flowers: count, stageIdx, name, href, avatar, phase = 'day', lines = [], progress }: {
-  flowers: number; stageIdx: number; name?: string; href?: string; avatar?: AvatarData; phase?: Phase; lines?: string[]; progress?: number;
+export default function Garden({ flowers: count, stageIdx, name, href, avatar, phase = 'day', lines = [], progress, season }: {
+  flowers: number; stageIdx: number; name?: string; href?: string; avatar?: AvatarData; phase?: Phase; lines?: string[]; progress?: number; season?: Season;
 }) {
   const n = Math.min(60, count);
   const night = phase === 'night';
@@ -43,7 +43,7 @@ export default function Garden({ flowers: count, stageIdx, name, href, avatar, p
   }).sort((a, b) => a.y - b.y);
 
   return (
-    <GardenFx phase={phase} lines={lines}>
+    <GardenFx phase={phase} season={season ?? seasonOf()} lines={lines}>
       <svg className="scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <radialGradient id="glow"><stop offset="0" stopColor="#fff6c8" stopOpacity=".95" /><stop offset="1" stopColor="#fff6c8" stopOpacity="0" /></radialGradient>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 type Spark = { id: number; x: number; y: number; e: string };
 
 /** Puutarhan kuori: napautus sirottaa keijupölyä, keijua napauttamalla se puhuu. */
-export default function GardenFx({ phase, lines, children }: { phase: string; lines: string[]; children: React.ReactNode }) {
+export default function GardenFx({ phase, season, lines, children }: { phase: string; season?: string; lines: string[]; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [sparks, setSparks] = useState<Spark[]>([]);
   const [say, setSay] = useState<string | null>(null);
@@ -29,7 +29,7 @@ export default function GardenFx({ phase, lines, children }: { phase: string; li
   return (
     <div
       ref={ref}
-      className={`garden ${phase}`}
+      className={`garden ${phase}${season ? ` s-${season}` : ''}`}
       onPointerDown={(e) => {
         const r = ref.current!.getBoundingClientRect();
         const bits = ['✦', '❀', '✧', '✿', '✦'];
