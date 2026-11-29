@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { getContest } from '@/lib/contest';
 import { CONTEST_START, CREATIVE_WEEK_CAP, GROWTH, JOURNEY_GATE, JOURNEY_GOAL, STEPS_PER_POINT } from '@/lib/garden';
-import { WEEK_BONUS, WEEK_GOAL } from '@/lib/weekly';
+import { WEEK_GOAL } from '@/lib/weekly';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,19 +23,8 @@ export default async function Ohje() {
         <h2>🏁 Pisteet</h2>
         <ul className="plain">
           <li>🚶 <b>1 piste / {fi(STEPS_PER_POINT)} askelta</b>, laskettuna <b>jokaiselta päivältä erikseen</b> (esim. 5 100 askelta päivässä = 2 p, 2 400 askelta = 0 p). Kävely ratkaisee eniten. Askeleet tulevat itsestään Terveys-sovelluksesta.</li>
-          <li>💪 <b>1 piste / 30 min urheilua</b> (0,5 p jokaisesta 15 minuutista). Ei ylärajaa.</li>
+          <li>💪 <b>Urheilu: ensimmäinen tunti 1 p / 30 min, toinen tunti 0,5 p / 30 min</b>, sen jälkeen ei lisäpisteitä (enintään <b>3 p</b> samasta lajista samana päivänä). Näin pitkä ja lyhyt laji ovat reiluja keskenään.</li>
           <li>🎨 <b>1 piste / 30 min luovaa harrastusta</b> (piirtäminen, virkkaus, lukeminen…). Pisteitä enintään <b>{CREATIVE_WEEK_CAP / 60} h viikossa</b>.</li>
-          <li>🎯 <b>+{WEEK_BONUS} pistettä</b> jokaisesta viikosta, kun viikkotavoite täyttyy.</li>
-        </ul>
-      </section>
-
-      <section className="card">
-        <h2>🎯 Viikkotavoite</h2>
-        <p className="muted">Viikko alkaa maanantaina. Jotta saat bonuksen, täytä kaikki kolme:</p>
-        <ul className="plain">
-          <li>👟 Askeltavoite <b>{WEEK_GOAL.stepDays} päivänä</b> viikossa: {fi(WEEK_GOAL.stepsRestDay)} askelta, urheilupäivänä {fi(WEEK_GOAL.stepsSportDay)}.</li>
-          <li>💪 <b>{WEEK_GOAL.sportDays} urheilupäivää</b>.</li>
-          <li>🎨 <b>{WEEK_GOAL.creativeDays} luova päivä</b>.</li>
         </ul>
       </section>
 

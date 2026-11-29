@@ -4,7 +4,7 @@ import { unstable_cache } from 'next/cache';
 import { DATA_TAG } from '@/lib/cache';
 import { db } from '@/lib/db';
 import { DEMO, demoRows } from '@/lib/demo';
-import { WEEK_BONUS, flowerDays, weekGoal, weeksDone, type WeekGoal } from '@/lib/weekly';
+import { flowerDays, weekGoal, type WeekGoal } from '@/lib/weekly';
 import { INACTIVE_DAYS, CREATIVE_WEEK_CAP, creativeCountedMins, creativePointsOf, inContest, sportPointsOf, workoutPoints, ACTIVE_DAY, DAILY_GOAL, bestStreak, kindOf, dayBefore, helsinkiDay, points, sportPoints, growthIdx, stepPointsOf, streak, weekStart } from '@/lib/garden';
 import { BADGES } from '@/lib/badges';
 
@@ -34,10 +34,8 @@ export type Fairy = {
   sportToday: number;
   creativeToday: number;
   goal: WeekGoal;
-  weeksDone: number;
   flowers: number;
   lastWeek: { steps: number; mins: number };
-  bonusPts: number;
   cheersToday: number;
   isAdmin: boolean;
   weekPts: number;
@@ -99,11 +97,9 @@ export async function loadGarden() {
       const ws = (workouts ?? []).filter((w) => w.fairy_id === f.id);
       const mins = ws.reduce((a, w) => a + w.minutes, 0);
       const last = st.reduce<string | null>((a, s) => (!a || s.updated_at > a ? s.updated_at : a), null);
-      const wDone = weeksDone(st, ws, today);
-      const bonusPts = wDone * WEEK_BONUS;
-      const pts = points(st, ws) + bonusPts;
+      const pts = points(st, ws);
       const stageIdx = growthIdx(flowerDays(st, ws));
-      const stats = { totalSteps, bestDay: Math.max(0, ...st.map((x) => x.steps)), bestStreak: bestStreak(st), workouts: ws.length, mins, hasSteps: st.length > 0, stageIdx, weeksDone: wDone, flowers: flowerDays(st, ws), creativeMins: ws.filter((w) => kindOf(w.sport) === 'luova').reduce((a, w) => a + w.minutes, 0), sportKinds: new Set(ws.map((w) => w.sport)).size };
+      const stats = { totalSteps, bestDay: Math.max(0, ...st.map((x) => x.steps)), bestStreak: bestStreak(st), workouts: ws.length, mins, hasSteps: st.length > 0, stageIdx, flowers: flowerDays(st, ws), creativeMins: ws.filter((w) => kindOf(w.sport) === 'luova').reduce((a, w) => a + w.minutes, 0), sportKinds: new Set(ws.map((w) => w.sport)).size };
       return {
         id: f.id,
         name: f.name,
@@ -134,7 +130,7 @@ export async function loadGarden() {
         weekPts: points(
           st.filter((x) => x.day >= wk),
           ws.filter((w) => w.day >= wk),
-        ) + (weekGoal(st, ws, today).done ? WEEK_BONUS : 0),
+        ),
         bestDay: stats.bestDay,
         bestRun: stats.bestStreak,
         workouts: ws.length,
@@ -156,13 +152,11 @@ export async function loadGarden() {
         sportToday: ws.filter((w) => w.day === today && kindOf(w.sport) === 'urheilu').reduce((a, w) => a + w.minutes, 0),
         creativeToday: ws.filter((w) => w.day === today && kindOf(w.sport) === 'luova').reduce((a, w) => a + w.minutes, 0),
         goal: weekGoal(st, ws, today),
-        weeksDone: wDone,
         flowers: flowerDays(st, ws),
         lastWeek: {
           steps: st.filter((x) => x.day >= lastWk && x.day <= lastSame).reduce((a, x) => a + x.steps, 0),
           mins: ws.filter((w) => w.day >= lastWk && w.day <= lastSame).reduce((a, w) => a + w.minutes, 0),
         },
-        bonusPts,
         cheersToday: (cheers ?? []).filter((c) => c.to_id === f.id && c.day === today).length,
         badges: BADGES.filter((b) => b.test(stats)).map((b) => b.id),
       };

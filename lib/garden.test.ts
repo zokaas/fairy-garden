@@ -3,12 +3,13 @@ import { sportPoints, stepPointsOf, points, creativeCountedMins, workoutPoints, 
 
 assert.equal(points([{ steps: 12_345 }], [{ day: '2026-10-13', sport: 'Sali', minutes: 25 }]), 4.5); // 4 askelpistettä, alle 30 min = 0
 assert.equal(points([{ steps: 12_345 }], [{ day: '2026-10-13', sport: 'Sali', minutes: 60 }]), 6); // 4 + 2
-assert.equal(points([{ steps: 10_000 }], [{ day: '2026-10-13', sport: 'Sali', minutes: 90 }]), 7); // 4 + 3
-assert.equal(points([], [{ day: '2026-10-13', sport: 'Sali', minutes: 600 }]), 20); // urheilu yksinään antaa pisteitä
+assert.equal(points([{ steps: 10_000 }], [{ day: '2026-10-13', sport: 'Sali', minutes: 90 }]), 6.5); // 4 + 2 (1. tunti) + 0,5 (2. tunnin ensimmäinen 30 min)
+assert.equal(points([], [{ day: '2026-10-13', sport: 'Sali', minutes: 600 }]), 3); // urheilu yksinään antaa pisteitä, mutta enintään 3 p / laji / päivä
 assert.equal(growthIdx(0), 0);
-assert.equal(growthIdx(3), 1);
-assert.equal(growthIdx(35), 3);
-assert.equal(growthIdx(50), 5);
+assert.equal(growthIdx(7), 0);
+assert.equal(growthIdx(8), 1);
+assert.equal(growthIdx(35), 2);
+assert.equal(growthIdx(130), 5);
 assert.equal(helsinkiDay(new Date('2026-11-28T22:30:00Z')), '2026-11-29');
 assert.ok(isDay('2026-10-09'));
 assert.ok(!isDay('9.10.2026'));
@@ -106,30 +107,30 @@ assert.equal(flowerDays([{ day: '2026-10-12', steps: 7500 }, { day: '2026-10-13'
 const cr = (day: string, minutes: number) => ({ day, sport: 'Lukeminen', minutes });
 assert.equal(creativeCountedMins([cr('2026-10-12', 90), cr('2026-10-14', 90)]), 120);
 assert.equal(creativeCountedMins([cr('2026-10-12', 100), cr('2026-10-19', 100)]), 200);
-assert.equal(workoutPoints([cr('2026-10-12', 300), { day: '2026-10-13', sport: 'Sali', minutes: 300 }]), 4 + 10);
-assert.equal(inContest('2026-10-11'), false);
-assert.equal(inContest('2026-10-12'), true);
+assert.equal(workoutPoints([cr('2026-10-12', 300), { day: '2026-10-13', sport: 'Sali', minutes: 300 }]), 4 + 3); // luova 4 p (katto), urheilu 3 p (katto)
+assert.equal(inContest('2027-01-31'), false);
+assert.equal(inContest('2027-02-01'), true);
 assert.equal(sportPoints(45), 1.5);
 assert.equal(sportPoints(14), 0);
 assert.equal(sportPoints(15), 0.5);
 assert.deepEqual(parseDays({ values: '100\n17 000', values2: '90\n8 800' }, '2026-10-14'), [{ day: '2026-10-13', steps: 100 }, { day: '2026-10-14', steps: 17000 }]);
 assert.deepEqual(parseDays({ values: '0\n0', values2: '7000\n8800' }, '2026-10-14'), [{ day: '2026-10-13', steps: 7000 }, { day: '2026-10-14', steps: 8800 }]);
 import { forecast } from './forecast.ts';
-const f1 = forecast(40_000, '2026-10-19', '2026-11-27')!; // 5 000 / pv -> 62 pv -> jää haaveeksi
+const f1 = forecast(40_000, '2027-02-08', '2027-05-31')!; // 5 000 / pv -> 190 pv -> ei ehdi portille ennen kisan loppua
 assert.equal(f1.onTrack, false);
-const f2 = forecast(80_000, '2026-10-19', '2026-11-27')!; // 10 000 / pv, portille 315 000: 24 pv -> 12.11.
+const f2 = forecast(80_000, '2027-02-08', '2027-05-31')!; // 10 000 / pv, portille 990 000: 91 pv -> 10.5.
 assert.equal(f2.onTrack, true);
-assert.equal(f2.finish, '2026-11-12');
-assert.equal(forecast(0, '2026-10-19', '2026-11-27'), null);
-assert.equal(forecast(400_000, '2026-10-19', '2026-11-27')!.onTrack, true);
+assert.equal(f2.finish, '2027-05-10');
+assert.equal(forecast(0, '2027-02-08', '2027-05-31'), null);
+assert.equal(forecast(1_000_000, '2027-02-08', '2027-05-31')!.onTrack, true);
 // askelpisteet lasketaan päivittäin: 2 400 + 2 400 = 0 p, 5 000 + 2 600 = 2 + 1 = 3 p
 assert.equal(stepPointsOf([{ steps: 2_400 }, { steps: 2_400 }]), 0);
 assert.equal(stepPointsOf([{ steps: 5_000 }, { steps: 2_600 }]), 3);
 import { loggableDays } from './garden.ts';
-assert.equal(loggableDays('2026-10-14').length, 3); // 14., 13., 12.10. (kisa alkaa 12.10.)
-assert.equal(loggableDays('2026-10-14')[0], '2026-10-14');
-assert.equal(loggableDays('2026-10-25').length, 8); // tänään + 7 päivää taaksepäin
-assert.equal(loggableDays('2026-10-25')[7], '2026-10-18');
+assert.equal(loggableDays('2027-02-03').length, 3); // 3., 2., 1.2. (kausi alkaa 1.2.)
+assert.equal(loggableDays('2027-02-03')[0], '2027-02-03');
+assert.equal(loggableDays('2027-02-14').length, 8); // tänään + 7 päivää taaksepäin
+assert.equal(loggableDays('2027-02-14')[7], '2027-02-07');
 console.log('garden: ok');
 
 assert.equal(dayFlowers(9999, 10000), 0);

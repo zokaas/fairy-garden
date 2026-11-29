@@ -7,7 +7,6 @@ import { AutoSyncEnable } from '@/components/AutoSync';
 import { forecast } from '@/lib/forecast';
 import Ticker from '@/components/Ticker';
 import Avatar from '@/components/Avatar';
-import { WEEK_BONUS, WEEK_GOAL } from '@/lib/weekly';
 import NameDice from '@/components/NameDice';
 import { BADGES } from '@/lib/badges';
 import { addManualSteps, join, login } from './actions';
@@ -112,6 +111,13 @@ export default async function Home({ searchParams }: { searchParams: { portti?: 
   return (
     <>
       <AutoSyncEnable hasSteps={me.hasSteps} />
+      {!contest.started && (
+        <section className="card nudge">
+          <h2>🌱 Kausi 2 alkaa {Number(contest.start.slice(8))}.{Number(contest.start.slice(5, 7))}.</h2>
+          <p>Pisteet, kukat ja matka alkavat kerääntyä alkupäivästä. Siihen asti voit tutustua sovellukseen, valita avatarin ja varmistaa, että askelten synkka toimii.</p>
+          <Countdown to={`${contest.start}T00:00:00+02:00`} label="päivää kauden alkuun" doneText="Kausi alkoi!" />
+        </section>
+      )}
       {contest.over && <Link className="btn" href="/loppu">🏆 Kisa on ohi: katso loppukatsaus</Link>}
       <Celebrate flowers={me.flowers} force={admin && !!searchParams.juhla} />
       <Garden
@@ -207,32 +213,6 @@ export default async function Home({ searchParams }: { searchParams: { portti?: 
         );
       })()}
 
-      {me.hasSteps && (() => {
-        const g = me.goal;
-        const rows = [
-          { label: 'Askelpäivät', val: Math.min(g.stepDaysOk, WEEK_GOAL.stepDays), max: WEEK_GOAL.stepDays, hint: `päivää tavoitteessa (yksi lepopäivä sallittu). Tänään ${g.todayTarget.toLocaleString('fi-FI')} (${g.todayIsSport ? 'urheilupäivä' : 'ilman urheilua'})`, ok: g.stepsDone },
-          { label: 'Urheilupäivät', val: g.sportDays, max: WEEK_GOAL.sportDays, hint: 'päivää, joina kirjasit urheilua. Esim. sali, juoksu, jooga, tanssi, tennis, hiihto…', ok: g.sportDone },
-          { label: 'Luovat päivät', val: g.creativeDays, max: WEEK_GOAL.creativeDays, hint: 'päivä, jona kirjasit luovaa. Esim. piirtäminen, lukeminen, sudoku, virkkaaminen, soittaminen…', ok: g.creativeDone },
-        ];
-        const n = board.length;
-        const nDone = board.filter((b) => b.goal.done).length;
-        return (
-          <section className={`card ${g.done ? 'quests all' : ''}`}>
-            <h2>Viikon tavoite <small className="muted">(ma–su, +10 p)</small></h2>
-            <div className="goalmini">
-              {rows.map((r) => (
-                <div key={r.label} className={r.ok ? 'ok' : ''}>
-                  <b>{r.val}<small> / {r.max}</small></b>
-                  <span>{r.label}{r.ok ? ' ✓' : ''}</span>
-                  <div className="bar"><i style={{ width: `${Math.min(100, (r.val / r.max) * 100)}%` }} /></div>
-                </div>
-              ))}
-            </div>
-            {g.done ? <p className="toast">Viikon tavoite täynnä! +{WEEK_BONUS} pistettä</p> : <p className="muted">Täytä kaikki kolme, niin saat +{WEEK_BONUS} pistettä. {nDone} / {n} keijua on jo täyttänyt viikon tavoitteen.</p>}
-            <p className="muted" style={{ margin: '4px 0 0' }}>Mitä tavoite tarkoittaa? <Link href="/ohje">Näin kisa toimii →</Link></p>
-          </section>
-        );
-      })()}
 
 
       {me.hasSteps && <Journey steps={me.totalSteps} avatar={me} stageIdx={stageIdx} gateOpen={contest.over || (admin && !!searchParams.portti)} gateDate={new Date(contest.end).toLocaleDateString('fi-FI', { timeZone: 'Europe/Helsinki', day: 'numeric', month: 'numeric' })} note={forecast(me.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />}
@@ -251,7 +231,6 @@ export default async function Home({ searchParams }: { searchParams: { portti?: 
         `Ryhmä tänään ${board.reduce((a, b) => a + b.today, 0).toLocaleString('fi-FI')} askelta`,
         board[0] ? `Johtaa ${board[0].name} ${fp(board[0].pts)} p` : '',
         board.some((b) => b.streak > 1) ? `Pisin putki ${Math.max(...board.map((b) => b.streak))} pv` : '',
-        `Viikon tavoite: 3× urheilu, 1× luova`,
         `${board.filter((b) => b.today >= b.goal.todayTarget).length} / ${board.length} on täyttänyt päivän tavoitteen`,
       ].filter(Boolean)} />
 

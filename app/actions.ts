@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { bustData } from '@/lib/cache';
 import { db } from '@/lib/db';
-import { CREATIVE, SPORTS, dayBefore, helsinkiDay, isDay, loggableDays } from '@/lib/garden';
+import { CREATIVE, SPORTS, dayBefore, helsinkiDay, inContest, isDay, loggableDays } from '@/lib/garden';
 import { AVATAR_BGS, AVATAR_EMOJIS } from '@/lib/avatar';
 import { loadGarden } from '@/lib/data';
 import { hashPin, verifyPin } from '@/lib/pin';
@@ -64,6 +64,7 @@ export async function logWorkout(formData: FormData) {
   const allowed = loggableDays();
   // vanhat arvot 'tanaan' / 'eilen' toimivat edelleen; muuten odotetaan päivämäärää (vain sallituista päivistä)
   const day = when === 'eilen' ? dayBefore(helsinkiDay()) : isDay(when) && allowed.includes(when) ? when : helsinkiDay();
+  if (!inContest(day)) redirect('/kirjaa?ok=ennen');
   const supabase = db();
   const { data: fairy } = await supabase.from('fairies').select('id').eq('token', token).maybeSingle();
   if (!fairy) return;
