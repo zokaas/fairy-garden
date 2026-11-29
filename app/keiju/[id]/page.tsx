@@ -7,6 +7,7 @@ import { UNLOCKS, dayBefore, fp, helsinkiDay, kindOf, phaseOf } from '@/lib/gard
 import { WEEK_GOAL } from '@/lib/weekly';
 import { byDay } from '@/lib/stats';
 import Garden from '@/components/Garden';
+import HaasteCard from '@/components/HaasteCard';
 import Journey from '@/components/Journey';
 import { forecast } from '@/lib/forecast';
 import { loadManualDays } from '@/lib/manual';
@@ -68,6 +69,8 @@ export default async function Keiju({ params }: { params: { id: string } }) {
       </section>
 
       <Journey steps={f.totalSteps} avatar={f} stageIdx={f.stageIdx} gateOpen={contest.over} gateDate={gateDate} note={!f.mine ? undefined : forecast(f.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />
+
+      {f.haaste && <HaasteCard h={f.haaste} compact />}
 
       <section className="card">
         <h2>Viimeiset 7 päivää</h2>

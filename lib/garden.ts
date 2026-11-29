@@ -46,6 +46,8 @@ export const fp = (n: number) => n.toLocaleString('fi-FI', { maximumFractionDigi
 
 /** Kausi 2 alkaa maanantaina 1.2.2027 ja päättyy 31.5.2027. Sitä edeltävät päivät eivät kerrytä mitään. */
 export const CONTEST_START = '2027-02-01';
+/** Kauden viimeinen päivä (oletus; päättymisaika on lisäksi ylläpidon asetus). */
+export const SEASON_END = '2027-05-31';
 export const inContest = (day: string) => day >= CONTEST_START;
 
 /** Luovasta harrastuksesta saa pisteitä enintään 2 h viikossa. Urheilu ja askeleet ovat rajattomia. */

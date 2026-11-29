@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { getContest } from '@/lib/contest';
 import { CONTEST_START, CREATIVE_WEEK_CAP, GROWTH, JOURNEY_GATE, JOURNEY_GOAL, STEPS_PER_POINT } from '@/lib/garden';
 import { WEEK_GOAL } from '@/lib/weekly';
+import { HAASTE_MAX_PTS } from '@/lib/haaste';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +27,12 @@ export default async function Ohje() {
           <li>💪 <b>Urheilu: ensimmäinen tunti 1 p / 30 min, toinen tunti 0,5 p / 30 min</b>, sen jälkeen ei lisäpisteitä (enintään <b>3 p</b> samasta lajista samana päivänä). Näin pitkä ja lyhyt laji ovat reiluja keskenään.</li>
           <li>🎨 <b>1 piste / 30 min luovaa harrastusta</b> (piirtäminen, virkkaus, lukeminen…). Pisteitä enintään <b>{CREATIVE_WEEK_CAP / 60} h viikossa</b>.</li>
         </ul>
+      </section>
+
+      <section className="card">
+        <h2>🎯 Viikon haaste</h2>
+        <p>Joka maanantai alkaa uusi <b>viikon haaste</b> (esim. "Uusi laji", "Ulos!" tai "Askelviikko"). Se näkyy etusivulla, Kirjaa-sivulla ja profiilissa.</p>
+        <p><b>Palkinto on enintään {HAASTE_MAX_PTS} pistettä ja se kertyy suhteessa:</b> jos teet haasteesta kaksi kolmasosaa, saat noin kaksi kolmasosaa pisteistä. Mitään ei menetetä "kaikki tai ei mitään" -säännöllä.</p>
       </section>
 
       <section className="card">

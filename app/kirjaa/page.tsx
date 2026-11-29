@@ -8,6 +8,7 @@ import { DEMO } from '@/lib/demo';
 import { CREATIVE_WEEK_CAP, dayBefore, helsinkiDay, inContest, kindOf, loggableDays } from '@/lib/garden';
 import { addManualSteps, deleteWorkout, logWorkout } from '../actions';
 import { MANUAL_STEPS_MAX } from '@/lib/manual';
+import HaasteCard from '@/components/HaasteCard';
 import { getContest } from '@/lib/contest';
 
 export const dynamic = 'force-dynamic';
@@ -53,6 +54,8 @@ export default async function Kirjaa({ searchParams }: { searchParams: { ok?: st
         )}
         <p className="muted">Luovasta saa pisteitä enintään 2 h viikossa (kirjata voi enemmänkin). Kaikki säännöt: <Link href="/ohje">Näin kisa toimii →</Link></p>
       </section>
+
+      {me?.haaste && <HaasteCard h={me.haaste} compact />}
 
       <details className="card">
         <summary><b>Askeleet käsin</b> <small className="muted">(jos synkka ei toimi)</small></summary>
