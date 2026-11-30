@@ -24,7 +24,7 @@ async function achievements(): Promise<Ach[]> {
   for (const r of stopReports(board)) {
     if (r.first) {
       const names = r.first.fairies.map((f) => f.name).join(' ja ');
-      out.push({ key: `first:${r.stop.name}`, title: `🥇 Ensimmäisenä ${r.stop.emoji} ${r.stop.name}`, body: `${names} ehti ensimmäisenä (${Number(r.first.day.slice(8))}.${Number(r.first.day.slice(5, 7))}.)` });
+      out.push({ key: `first:${r.stop.name}`, title: `🥇 Ensimmäisenä ${r.stop.emoji} ${r.stop.name}`, body: `${names} ehti ensimmäisenä (${Number(r.first.day.slice(8))}.${Number(r.first.day.slice(5, 7))}.)${r.stop.hello ? ` ${r.stop.hello}` : ''}` });
     }
     if (r.here.length >= 2) {
       const ids = r.here.map((f) => f.id).sort().join(',');

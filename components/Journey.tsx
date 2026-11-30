@@ -100,6 +100,7 @@ export function GroupJourney({ fairies, gateOpen = false, gateDate }: { fairies:
         <p key={r.stop.name} className="party-line"><span className="pe">{r.stop.party}</span> <b>Bileet: {r.stop.name}!</b> {list(r.here.map((f) => f.name))} ovat samassa kaupungissa: {r.stop.partyText}.</p>
       ))}
       {gateOpen && <p className="party-line"><span className="pe">🍹</span> <b>Bileet: Málaga!</b> Kaikki ovat perillä: rantabileet ja aurinko.</p>}
+      {reports.filter((r) => r.stop.hello && r.first).map((r) => <p key={`h-${r.stop.name}`} className="party-line">{r.stop.hello}</p>)}
       {reports.some((r) => r.first) && (
         <details className="stops-first">
           <summary>🥇 Ketkä ehtivät etapeille ensin</summary>
