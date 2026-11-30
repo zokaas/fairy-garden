@@ -75,11 +75,14 @@ async function fetchRowsDb(strict: boolean) {
   ]);
   // Virheellistä tulosta ei saa jäädä välimuistiin: välimuistitettu haku heittää virheen, jolloin haetaan suoraan uudelleen.
   if (strict && (e1 || e2 || e3)) throw new Error('db');
-  return { fairies: fairies ?? [], steps: (steps ?? []).filter((r) => inContest(r.day)), workouts: (workouts ?? []).filter((r) => inContest(r.day)), cheers: cheers ?? [] };
+  // Synkka tunnistetaan myös ennen kauden alkua: viimeisin synkka kaikista askelriveistä (kauden ulkopuolisetkin).
+  const lastSync: Record<string, string> = {};
+  for (const r of steps ?? []) if (!lastSync[r.fairy_id] || r.updated_at > lastSync[r.fairy_id]) lastSync[r.fairy_id] = r.updated_at;
+  return { fairies: fairies ?? [], lastSync, steps: (steps ?? []).filter((r) => inContest(r.day)), workouts: (workouts ?? []).filter((r) => inContest(r.day)), cheers: cheers ?? [] };
 }
 
 /** Jaettu data välimuistissa (30 s) ja tyhjennetään kirjoituksissa; ei sisällä käyttäjäkohtaista tietoa. */
-const cachedRows = unstable_cache(() => fetchRowsDb(true), ['fg-rows-v1'], { revalidate: 30, tags: [DATA_TAG] });
+const cachedRows = unstable_cache(() => fetchRowsDb(true), ['fg-rows-v2'], { revalidate: 30, tags: [DATA_TAG] });
 const fetchRows = async () => {
   try {
     return await cachedRows();
@@ -93,7 +96,8 @@ export const visibleBoard = (board: Fairy[]) => board.filter((b) => !b.inactive 
 
 export async function loadGarden() {
   const token = cookies().get('fg_token')?.value;
-  const { fairies, steps, workouts, cheers } = DEMO ? demoRows() : await fetchRows();
+  const { fairies, steps, workouts, cheers, lastSync: lastAnyRaw } = DEMO ? { ...demoRows(), lastSync: {} as Record<string, string> } : await fetchRows();
+  const lastAny = lastAnyRaw ?? {};
   const today = helsinkiDay();
   const wk = weekStart(today);
   let lastWk = wk;
@@ -113,7 +117,7 @@ export async function loadGarden() {
       const totalSteps = st.reduce((a, s) => a + s.steps, 0);
       const ws = (workouts ?? []).filter((w) => w.fairy_id === f.id);
       const mins = ws.reduce((a, w) => a + w.minutes, 0);
-      const last = st.reduce<string | null>((a, s) => (!a || s.updated_at > a ? s.updated_at : a), null);
+      const last = lastAny[f.id] ?? st.reduce<string | null>((a, s) => (!a || s.updated_at > a ? s.updated_at : a), null);
       const hPts = haastePointsTotal(st, ws, today, overrides);
       const pts = points(st, ws) + hPts;
       const curH = haasteFor(thisWeekStart, overrides);
@@ -130,7 +134,7 @@ export async function loadGarden() {
         today: st.find((s) => s.day === today)?.steps ?? 0,
         pts,
         streak: streak(st, today),
-        hasSteps: st.length > 0,
+        hasSteps: st.length > 0 || !!lastAny[f.id],
         lastSync: last,
         haaste: curH && curP ? { id: curH.id, emoji: curH.emoji, title: curH.title, text: curH.text, target: curH.target, unit: curH.unit, value: curP.value, pts: curP.pts } : null,
         haastePts: hPts,
