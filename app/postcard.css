@@ -69,8 +69,7 @@ h1::after { width: 64px; height: 6px; border-radius: 0; background: repeating-li
 .crew.dance .cm { animation: pcdance .9s ease-in-out infinite alternate; }
 @keyframes pcdance { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-5px) rotate(6deg); } }
 .crew .cmore { align-self: center; margin-left: 4px; font: 700 .7rem var(--sans); padding: 2px 6px; border-radius: 999px; background: var(--surface); box-shadow: 0 1px 4px #0003; }
-.crew.arriving { animation: arrive 3.6s cubic-bezier(.5, 0, .2, 1) .8s both; }
-@media (prefers-reduced-motion: reduce) { .crew.dance .cm, .crew.arriving { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .crew.dance .cm { animation: none !important; } }
 
 .pc-crew { position: absolute; left: 100px; bottom: 16px; z-index: 4; display: flex; align-items: flex-end; }
 .pc-crew a { display: block; margin-left: -12px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #ff3d9a, #34e0ff); box-shadow: 0 0 14px #ff3d9a99; animation: pcdance .9s ease-in-out infinite alternate; transform-origin: 50% 100%; } .pc-crew a:first-child { margin-left: 0; }

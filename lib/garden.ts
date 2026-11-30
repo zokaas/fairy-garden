@@ -1,6 +1,3 @@
-/** 100-reissu Espanjaan (kauden palkinto): pe 3.9.–pe 10.9.2027. */
-export const EVENT_DATE = '2027-09-03T12:00:00+02:00';
-export const EVENT_END = '2027-09-10';
 export const SPORTS = [
   'Sali', 'Kuntopiiri', 'Crossfit', 'Ryhmäliikunta',
   'Juoksu', 'Vaellus', 'Pyöräily', 'Spinning', 'Uinti', 'Vesijuoksu',
@@ -187,16 +184,6 @@ export function loggableDays(today = helsinkiDay()): string[] {
     d = dayBefore(d);
   }
   return days;
-}
-
-export type Season = 'talvi' | 'sula' | 'kevat' | 'kukka';
-/** Puutarhan vuodenaika kalenterin mukaan: helmikuu talvi, maalis-huhtikuu sulaminen, huhti-toukokuu kevät, toukokuun puolivälistä kukinta. */
-export function seasonOf(day = helsinkiDay()): Season {
-  const md = Number(day.slice(5, 7)) * 100 + Number(day.slice(8, 10));
-  if (md >= 1101 || md < 307) return 'talvi';
-  if (md < 411) return 'sula';
-  if (md < 511) return 'kevat';
-  return 'kukka';
 }
 
 /** Missä keiju on nyt: viimeisin ylitetty etappi ja seuraava. Matka päättyy Málagaan. */
