@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { loadGarden, loadRaw, visibleBoard } from '@/lib/data';
-import { dayBefore, inContest, helsinkiDay, kindOf, GROWTH, UNLOCKS, fp, stepPoints, ago, phaseOf, type Phase, type Season } from '@/lib/garden';
+import { stopOf, STOPS, dayBefore, inContest, helsinkiDay, kindOf, GROWTH, UNLOCKS, fp, stepPoints, ago, phaseOf, type Phase, type Season } from '@/lib/garden';
 import type { Fairy } from '@/lib/data';
 import Journey from '@/components/Journey';
 import { AutoSyncEnable } from '@/components/AutoSync';
@@ -14,6 +14,7 @@ import { MANUAL_STEPS_MAX } from '@/lib/manual';
 import Countdown from '@/components/Countdown';
 import { getContest } from '@/lib/contest';
 import Garden from '@/components/Garden';
+import Postcard from '@/components/Postcard';
 import HaasteCard from '@/components/HaasteCard';
 import Ring from '@/components/Ring';
 import Celebrate from '@/components/Celebrate';
@@ -21,7 +22,7 @@ import SyncButton from '@/components/SyncButton';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Home({ searchParams }: { searchParams: { kausi?: string; portti?: string; ok?: string; virhe?: string; synkattu?: string; kirjaudu?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string } }) {
+export default async function Home({ searchParams }: { searchParams: { kausi?: string; portti?: string; ok?: string; virhe?: string; synkattu?: string; kirjaudu?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string; kohde?: string; bileet?: string } }) {
   const [{ board: fullBoard, me: realMe }, raw, contest] = await Promise.all([loadGarden(), loadRaw(), getContest()]);
   // Passiiviset (ei synkannut 4 päivään) piilotetaan listoista; oma rivi näkyy aina.
   const board = visibleBoard(fullBoard);
@@ -119,29 +120,21 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
           <Countdown to={`${contest.start}T00:00:00+02:00`} label="päivää kauden alkuun" doneText="Kausi alkoi!" />
         </section>
       )}
-      {Date.parse(`${helsinkiDay()}T12:00:00Z`) <= Date.parse(`${contest.start}T12:00:00Z`) + 21 * 86_400_000 && <Link className="card nudge restyle" href="/profiili"><b>🪩 Uusi kausi, uusi ilme!</b> Päivitä nimesi ja kuvasi (uudet bilemimmi-hahmot ja värit) profiilissa →</Link>}
+      {Date.parse(`${helsinkiDay()}T12:00:00Z`) <= Date.parse(`${contest.start}T12:00:00Z`) + 21 * 86_400_000 && (
+        <section className="card nudge"><p><b>🪩 Uusi kausi, uusi ilme!</b> Päivitä nimesi ja kuvasi profiilissa (uudet bilemimmi-hahmot).</p><Link className="btn ghost" href="/profiili">Päivitä profiili</Link></section>
+      )}
       {contest.over && <Link className="btn" href="/loppu">🏆 Kisa on ohi: katso loppukatsaus</Link>}
       <Celebrate flowers={me.flowers} force={admin && !!searchParams.juhla} />
-      <Garden
-        flowers={me.flowers}
-        stageIdx={stageIdx}
-        phase={phase}
-        season={admin && ['talvi', 'sula', 'kevat', 'kukka'].includes(searchParams.kausi ?? '') ? (searchParams.kausi as Season) : undefined}
+      <Postcard
         name={me.name}
-        href="/profiili"
-        progress={me.hasSteps ? Math.max(0, Math.min(1, me.today / Math.max(1, me.goal.todayTarget))) : 0}
         avatar={me}
-        lines={[
-          me.today < me.goal.todayTarget ? `Vielä ${(me.goal.todayTarget - me.today).toLocaleString('fi-FI')} askelta päivän tavoitteeseen! 👟` : 'Päivän tavoite täynnä, mahtavaa! ✨',
-          'Muista juoda vettä, keiju 💧',
-          `${me.name}, sinä loistat! 🌸`,
-        ]}
+        stageIdx={stageIdx}
+        totalSteps={admin && searchParams.kohde ? (STOPS.find((x) => x.name === searchParams.kohde)?.at ?? me.totalSteps) : me.totalSteps}
+        gateOpen={contest.over || (admin && !!searchParams.portti)}
+        phase={phase}
+        dateLabel={`${Number(helsinkiDay().slice(8))}.${Number(helsinkiDay().slice(5, 7))}.`}
+        partyWith={admin && searchParams.kohde ? (searchParams.bileet ? ['Villiruusu', 'Orvokki'] : []) : contest.over ? [] : board.filter((b) => !b.mine && b.hasSteps && stopOf(b.totalSteps).here.name === stopOf(me.totalSteps).here.name && stopOf(me.totalSteps).here.at > 0).map((b) => b.name)}
       />
-      <p className="muted" style={{ textAlign: 'center', marginTop: -6 }}>
-        {me.hasSteps ? (
-          <>🌸 {me.flowers} {me.flowers === 1 ? 'kukka' : 'kukkaa'} puutarhassa{me.today >= me.goal.todayTarget && <><br />Tämän päivän kukka on puhjennut ✓</>}{(() => { const n = UNLOCKS.find((u) => me.flowers < u.at); return n ? <><br /><Link href={`/keiju/${me.id}#palkinnot`}>Seuraava palkinto: {n.text} ({n.at - me.flowers} kukan päästä) →</Link></> : null; })()}</>
-        ) : 'Jokainen päivä, jolloin saavutat askeltavoitteen, kasvattaa puutarhaasi kukan.'}
-      </p>
       {!me.hasSteps ? (
         onboarding
       ) : (() => {
@@ -222,6 +215,29 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
 
       {me.hasSteps && <Journey steps={me.totalSteps} avatar={me} stageIdx={stageIdx} gateOpen={contest.over || (admin && !!searchParams.portti)} gateDate={new Date(contest.end).toLocaleDateString('fi-FI', { timeZone: 'Europe/Helsinki', day: 'numeric', month: 'numeric' })} note={forecast(me.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />}
 
+      <section className="card gcard">
+        <h2>Puutarha</h2>
+        <Garden
+        flowers={me.flowers}
+        stageIdx={stageIdx}
+        phase={phase}
+        season={admin && ['talvi', 'sula', 'kevat', 'kukka'].includes(searchParams.kausi ?? '') ? (searchParams.kausi as Season) : undefined}
+        name={me.name}
+        href="/profiili"
+        progress={me.hasSteps ? Math.max(0, Math.min(1, me.today / Math.max(1, me.goal.todayTarget))) : 0}
+        avatar={me}
+        lines={[
+          me.today < me.goal.todayTarget ? `Vielä ${(me.goal.todayTarget - me.today).toLocaleString('fi-FI')} askelta päivän tavoitteeseen! 👟` : 'Päivän tavoite täynnä, mahtavaa! ✨',
+          'Muista juoda vettä, keiju 💧',
+          `${me.name}, sinä loistat! 🌸`,
+        ]}
+      />
+      <p className="muted" style={{ textAlign: 'center', marginTop: 8 }}>
+        {me.hasSteps ? (
+          <>🌸 {me.flowers} {me.flowers === 1 ? 'kukka' : 'kukkaa'} puutarhassa{me.today >= me.goal.todayTarget && <><br />Tämän päivän kukka on puhjennut ✓</>}{(() => { const n = UNLOCKS.find((u) => me.flowers < u.at); return n ? <><br /><Link href={`/keiju/${me.id}#palkinnot`}>Seuraava palkinto: {n.text} ({n.at - me.flowers} kukan päästä) →</Link></> : null; })()}</>
+        ) : 'Jokainen päivä, jolloin saavutat askeltavoitteen, kasvattaa puutarhaasi kukan.'}
+      </p>
+      </section>
       <section className="card">
         <h2>Merkit {me.badges.length}/{BADGES.length}</h2>
         <div className="badges small">

@@ -22,9 +22,9 @@ export default function Ring({ value, goal }: { value: number; goal: number }) {
       <svg viewBox="0 0 170 170" aria-hidden="true">
         <defs>
           <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f08fb8" />
-            <stop offset="0.55" stopColor="#a690ee" />
-            <stop offset="1" stopColor="#7cc8f2" />
+            <stop offset="0" stopColor="#ff9a5c" />
+            <stop offset="0.55" stopColor="#ff5c8a" />
+            <stop offset="1" stopColor="#ffc93c" />
           </linearGradient>
         </defs>
         <circle cx="85" cy="85" r={r} fill="none" stroke="var(--surface-2)" strokeWidth="8" />

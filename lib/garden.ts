@@ -150,17 +150,17 @@ export const JOURNEY_GOAL = 1_300_000;
 /** Pyreneiden portti: polku päättyy rajaporttiin, joka aukeaa kauden päättyessä, jolloin kaikki ylittävät rajan yhdessä ja saapuvat Málagaan. */
 export const JOURNEY_GATE = 930_000;
 export const STOPS = [
-  { at: 0, emoji: '🇫🇮', name: 'Helsinki', km: 0, party: '🚀 Matka alkaa', partyText: 'Lähtöviivalla kaikki jännittävät yhdessä' },
-  { at: 133_000, emoji: '🇸🇪', name: 'Tukholma', km: 500, party: '🛳️', partyText: 'laivabileet ja ABBA-karaoke' },
-  { at: 307_000, emoji: '🇩🇰', name: 'Kööpenhamina', km: 1150, party: '🍻', partyText: 'Nyhavnin terassit auki, kippis', hello: '👋 Moikku Tiialle, joka on oikeasti Kööpenhaminassa!' },
-  { at: 427_000, emoji: '🇩🇪', name: 'Berliini', km: 1600, party: '🪩', partyText: 'teknoklubin ovi aukeaa, jono kiertää korttelin' },
-  { at: 600_000, emoji: '🇳🇱', name: 'Amsterdam', km: 2250, party: '🚲', partyText: 'kanavaristeily ja pyörällä baarista toiseen' },
-  { at: 720_000, emoji: '🇫🇷', name: 'Pariisi', km: 2700, party: '🥂', partyText: 'samppanjaa Eiffelin alla' },
-  { at: 880_000, emoji: '🍷', name: 'Bordeaux', km: 3300, party: '🍇', partyText: 'viinitilan pihabileet' },
-  { at: 930_000, emoji: '🚪', name: 'Pyreneiden portti', km: 3500, party: '🔥', partyText: 'nuotio portin edessä ja yhteislaulua' },
-  { at: 1_160_000, emoji: '🇪🇸', name: 'Madrid', km: 4350, party: '💃', partyText: 'flamenco ja tapakset aamuyöhön' },
-  { at: 1_300_000, emoji: '☀️', name: 'Málaga', km: 4875, party: '🍹', partyText: 'rantabileet ja aurinko' },
-] as readonly { at: number; emoji: string; name: string; km: number; party: string; partyText: string; hello?: string }[];
+  { at: 0, emoji: '🇫🇮', name: 'Helsinki', from: 'Helsingistä', km: 0, party: '🚀 Matka alkaa', partyText: 'Lähtöviivalla kaikki jännittävät yhdessä' },
+  { at: 133_000, emoji: '🇸🇪', name: 'Tukholma', from: 'Tukholmasta', km: 500, party: '🛳️', partyText: 'laivabileet ja ABBA-karaoke' },
+  { at: 307_000, emoji: '🇩🇰', name: 'Kööpenhamina', from: 'Kööpenhaminasta', km: 1150, party: '🍻', partyText: 'Nyhavnin terassit auki, kippis', hello: '👋 Moikku Tiialle, joka on oikeasti Kööpenhaminassa!' },
+  { at: 427_000, emoji: '🇩🇪', name: 'Berliini', from: 'Berliinistä', km: 1600, party: '🪩', partyText: 'teknoklubin ovi aukeaa, jono kiertää korttelin' },
+  { at: 600_000, emoji: '🇳🇱', name: 'Amsterdam', from: 'Amsterdamista', km: 2250, party: '🚲', partyText: 'kanavaristeily ja pyörällä baarista toiseen' },
+  { at: 720_000, emoji: '🇫🇷', name: 'Pariisi', from: 'Pariisista', km: 2700, party: '🥂', partyText: 'samppanjaa Eiffelin alla' },
+  { at: 880_000, emoji: '🍷', name: 'Bordeaux', from: "Bordeaux'sta", km: 3300, party: '🍇', partyText: 'viinitilan pihabileet' },
+  { at: 930_000, emoji: '🚪', name: 'Pyreneiden portti', from: 'Pyreneiden portilta', km: 3500, party: '🔥', partyText: 'nuotio portin edessä ja yhteislaulua' },
+  { at: 1_160_000, emoji: '🇪🇸', name: 'Madrid', from: 'Madridista', km: 4350, party: '💃', partyText: 'flamenco ja tapakset aamuyöhön' },
+  { at: 1_300_000, emoji: '☀️', name: 'Málaga', from: 'Málagasta', km: 4875, party: '🍹', partyText: 'rantabileet ja aurinko' },
+] as readonly { at: number; emoji: string; name: string; km: number; from: string; party: string; partyText: string; hello?: string }[];
 
 const NAMES_A = ['Kimalteleva', 'Sähköinen', 'Neonvaloinen', 'Aurinkoinen', 'Hulvaton', 'Samppanjainen', 'Hehkuva', 'Villi', 'Tanssiva', 'Kuuma'];
 const NAMES_B = ['Diiva', 'Discokuningatar', 'Sangria', 'Tähti', 'Flamenco', 'Mimmi', 'Salamapallo', 'Karaokediiva', 'Bilekeiju', 'Tapasmimmi'];
@@ -200,3 +200,13 @@ export function seasonOf(day = helsinkiDay()): Season {
   if (md < 511) return 'kevat';
   return 'kukka';
 }
+
+/** Missä keiju on nyt: viimeisin ylitetty etappi ja seuraava. Portin ollessa kiinni matka päättyy portille. */
+export function stopOf(totalSteps: number, gateOpen = false) {
+  const eff = gateOpen ? JOURNEY_GOAL : Math.min(totalSteps, JOURNEY_GATE);
+  const here = [...STOPS].reverse().find((s) => s.at <= eff) ?? STOPS[0];
+  const next = STOPS.find((s) => s.at > eff) ?? null;
+  return { here, next, eff };
+}
+/** Tarinan kilometrit: yksi askel on 3,75 m. */
+export const storyKm = (steps: number) => Math.round((steps * 3.75) / 1000);
