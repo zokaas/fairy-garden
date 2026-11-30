@@ -22,4 +22,5 @@ export const BADGES: { id: string; emoji: string; name: string; desc: string; te
   { id: 'rauta', emoji: '🏆', name: 'Rautakeiju', desc: '2 500 minuuttia liikuntaa', test: (s) => s.mins >= 2500 },
   { id: 'monipuol', emoji: '🎲', name: 'Monilahjakkuus', desc: '8 eri lajia kokeiltu', test: (s) => (s.sportKinds ?? 0) >= 8 },
   { id: 'luova', emoji: '🎨', name: 'Luova sielu', desc: '12 tuntia luovaa harrastusta', test: (s) => (s.creativeMins ?? 0) >= 720 },
+  { id: 'tienraivaaja', emoji: '🥇', name: 'Tienraivaaja', desc: 'Ensimmäisenä jollain etapilla', test: () => false },
 ];

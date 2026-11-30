@@ -1,4 +1,5 @@
 import { JOURNEY_GATE, JOURNEY_GOAL, STOPS } from '@/lib/garden';
+import { stopReports } from '@/lib/arrivals';
 import Avatar, { type AvatarData } from './Avatar';
 
 const PTS: [number, number][] = [[8, 88], [60, 60], [120, 84], [180, 44], [240, 70], [292, 24]];
@@ -52,7 +53,9 @@ export default function Journey({ steps, avatar, stageIdx = 2, note, gateOpen = 
   );
 }
 
-type Walker = AvatarData & { id: string; name: string; totalSteps: number; stageIdx: number; mine: boolean };
+type Walker = AvatarData & { id: string; name: string; totalSteps: number; stageIdx: number; mine: boolean; arrivals: Record<string, string> };
+const dm = (d: string) => `${Number(d.slice(8))}.${Number(d.slice(5, 7))}.`;
+const list = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} ja ${names[names.length - 1]}` : names[0] ?? '');
 
 /** Yhteinen matka: kaikki keijut samalla polulla kisan askelten mukaan. Portin ollessa kiinni kaikki pysähtyvät viimeistään portille. */
 export function GroupJourney({ fairies, gateOpen = false, gateDate }: { fairies: Walker[]; gateOpen?: boolean; gateDate?: string }) {
@@ -62,6 +65,8 @@ export function GroupJourney({ fairies, gateOpen = false, gateDate }: { fairies:
   const d = PTS.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ');
   const furthest = leader ? STOPS.filter((s) => effective(leader.totalSteps, gateOpen) >= s.at).pop() : null;
   const [gx, gy] = at(JOURNEY_GATE / JOURNEY_GOAL);
+  const reports = stopReports(sorted);
+  const parties = gateOpen ? [] : reports.filter((r) => r.here.length >= 2);
   return (
     <section className="card journey">
       <h2>Yhteinen matka Espanjaan</h2>
@@ -72,7 +77,8 @@ export function GroupJourney({ fairies, gateOpen = false, gateDate }: { fairies:
         {STOPS.map((s) => {
           const [sx, sy] = at(s.at / JOURNEY_GOAL);
           const reached = gateOpen || sorted.some((f) => effective(f.totalSteps, false) >= s.at);
-          return <span key={s.name} className={`stop ${reached ? 'on' : ''} ${s.at === JOURNEY_GATE ? (gateOpen ? 'gate open' : 'gate') : ''}`} style={{ left: pct(sx), top: `${(sy / 110) * 100}%` }} title={s.name}>{s.at === JOURNEY_GATE ? (gateOpen ? '✨' : '🔒') : s.emoji}</span>;
+          const party = parties.some((r) => r.stop.name === s.name);
+          return <span key={s.name} className={`stop ${reached ? 'on' : ''} ${party ? 'party' : ''} ${s.at === JOURNEY_GATE ? (gateOpen ? 'gate open' : 'gate') : ''}`} style={{ left: pct(sx), top: `${(sy / 110) * 100}%` }} title={s.name}>{s.at === JOURNEY_GATE ? (gateOpen ? '✨' : '🔒') : s.emoji}{party && <i className="pop" aria-hidden="true">{s.party}</i>}</span>;
         })}
         {sorted.map((f, i) => {
           const [x, y] = pos(f.totalSteps, gateOpen);
@@ -90,6 +96,20 @@ export function GroupJourney({ fairies, gateOpen = false, gateDate }: { fairies:
       {gateOpen
         ? <p className="muted">🥂 Portti aukesi ja kaikki {sorted.length} keijua saapuivat yhdessä Málagaan.</p>
         : leader && <p className="muted">Kärjessä <b>{leader.name}</b> ({leader.totalSteps.toLocaleString('fi-FI')} askelta){furthest ? <>, viimeisin etappi {furthest.emoji} {furthest.name}</> : null}.{atGate > 0 ? ` ${atGate} keijua odottaa jo portilla.` : ''} Portti aukeaa {gateDate ?? 'kisan päättyessä'}, ja silloin kaikki saapuvat yhdessä.</p>}
+      {parties.map((r) => (
+        <p key={r.stop.name} className="party-line"><span className="pe">{r.stop.party}</span> <b>Bileet: {r.stop.name}!</b> {list(r.here.map((f) => f.name))} ovat samassa kaupungissa: {r.stop.partyText}.</p>
+      ))}
+      {gateOpen && <p className="party-line"><span className="pe">🍹</span> <b>Bileet: Málaga!</b> Kaikki ovat perillä: rantabileet ja aurinko.</p>}
+      {reports.some((r) => r.first) && (
+        <details className="stops-first">
+          <summary>🥇 Ketkä ehtivät etapeille ensin</summary>
+          <ul className="plain">
+            {reports.filter((r) => r.first).map((r) => (
+              <li key={r.stop.name}>{r.stop.emoji} <b>{r.stop.name}</b>: {list(r.first!.fairies.map((f) => f.name))} <span className="muted">({dm(r.first!.day)})</span></li>
+            ))}
+          </ul>
+        </details>
+      )}
       <ol className="plain trail-list">
         {sorted.map((f, i) => {
           const p = Math.min(100, Math.round((effective(f.totalSteps, gateOpen) / JOURNEY_GOAL) * 100));
