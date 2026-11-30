@@ -20,7 +20,7 @@ export default async function Ohje() {
   return (
     <>
       <h1>Näin kisa toimii</h1>
-      <p className="sub">💯 Tie Espanjaan: porukan reissukunto syyskuun 100-reissua varten.</p>
+      <p className="sub">💯 Tie Espanjaan: porukan reissukunto 100-reissua varten (3.–10.9.2027).</p>
 
       <section className="card">
         <h2>🏁 Lyhyesti</h2>
@@ -28,7 +28,7 @@ export default async function Ohje() {
           <li>Kisa kestää <b>{dm(CONTEST_START)}–{end}</b>.</li>
           <li>Keräät pisteitä <b>kävelemällä, liikkumalla ja harrastamalla</b>.</li>
           <li>Eniten pisteitä kerännyt on <b>Reissumestari</b>. Muut kategoriat (askeleet, urheilu, luova, nousija ja putki) palkitaan erikseen.</li>
-          <li>Samalla koko porukka etenee <b>Helsingistä Málagaan</b>, ja syyskuun alussa pidetään itse reissu.</li>
+          <li>Samalla koko porukka etenee <b>Helsingistä Málagaan</b>, ja viikko Espanjassa (<b>3.–10.9.2027</b>) on itse reissu.</li>
         </ul>
       </section>
 
@@ -85,7 +85,7 @@ export default async function Ohje() {
         <ul className="plain">
           <li><b>Reissumestari</b>: eniten pisteitä kauden lopussa.</li>
           <li><b>Kategoriavoittajat</b>: eniten askeleita, urheilua, luovaa, paras nousu viikosta toiseen, pisin putki ja paras päivä.</li>
-          <li>Palkinnot jaetaan syyskuun 100-reissulla Espanjassa.</li>
+          <li>Palkinnot jaetaan 100-reissulla Espanjassa 3.–10.9.2027.</li>
         </ul>
       </section>
 

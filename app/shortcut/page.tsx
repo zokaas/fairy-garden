@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { loadGarden } from '@/lib/data';
 import { ago } from '@/lib/garden';
+import AutomationGuide from '@/components/AutomationGuide';
 import CopyButton from '@/components/CopyButton';
 import SyncButton from '@/components/SyncButton';
 import { AutoSyncToggle } from '@/components/AutoSync';
@@ -35,17 +36,7 @@ export default async function ShortcutGuide() {
         )}
       </section>
 
-      <section className="card nudge">
-        <h2>🤖 Automaattinen synkka (suositus)</h2>
-        <p>Kun tämä on tehty, sinun ei tarvitse enää synkata itse. Se kestää minuutin ja tehdään vain kerran, kun oikotie on asennettu.</p>
-        <ol className="steps-list">
-          <li>Avaa iPhonessa <b>Komennot</b>-sovellus ja valitse alhaalta <b>Automaatio</b>.</li>
-          <li>Paina <b>+</b> ja valitse <b>Vuorokaudenaika</b>. Aseta <b>21:00</b> ja <b>Päivittäin</b>.</li>
-          <li>Valitse <b>Suorita komento</b> ja sitten <b>Fairy Garden</b>.</li>
-          <li>Valitse <b>Suorita heti</b> (ei “Kysy ennen suorittamista”). Valmis.</li>
-        </ol>
-        <p className="muted">Vinkki: tee sama toiselle ajalle (esim. 07:00), niin synkka onnistuu varmemmin. Jos puhelin on lukittu tai virransäästö päällä, iOS voi ohittaa ajon, mutta sovelluksen avaaminen synkkaa joka tapauksessa.</p>
-      </section>
+      <AutomationGuide />
 
       <p className="muted" style={{ marginTop: -4 }}>Jos synkka ei onnistu (esim. puhelimen muisti on täynnä), voit kirjata puuttuvan päivän askeleet käsin: <Link href="/kirjaa">Kirjaa › Askeleet käsin →</Link> (etusivu kysyy myös eilisen luvun, jos se puuttuu). Käsin kirjattu päivä näkyy kaikille ✏️-merkillä.</p>
 
