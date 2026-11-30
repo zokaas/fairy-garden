@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-/** Juhlii, kun puutarhaan puhkeaa uusi kukka (verrattuna edelliseen käyntiin tällä laitteella). */
+/** Juhlii, kun passiin tulee uusi leima (verrattuna edelliseen käyntiin tällä laitteella). */
 export default function Celebrate({ flowers, force }: { flowers: number; force?: boolean }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -26,9 +26,9 @@ export default function Celebrate({ flowers, force }: { flowers: number; force?:
         <span key={i} className={`confetti c${i % 5}`} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * 0.18}s`, ['--s' as string]: `${0.8 + (i % 4) * 0.25}` }} />
       ))}
       <div className="celebrate-card">
-        <div style={{ fontSize: 64 }}>🌸</div>
-        <h2>Uusi kukka puhkesi!</h2>
-        <p>Puutarhassasi on nyt <b>{flowers}</b> {flowers === 1 ? 'kukka' : 'kukkaa'}.</p>
+        <div style={{ fontSize: 64 }}>🛂</div>
+        <h2>Uusi leima passiin!</h2>
+        <p>Passissasi on nyt <b>{flowers}</b> {flowers === 1 ? 'leima' : 'leimaa'}.</p>
       </div>
     </div>
   );

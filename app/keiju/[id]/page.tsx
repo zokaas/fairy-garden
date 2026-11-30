@@ -6,7 +6,7 @@ import { BADGES } from '@/lib/badges';
 import { UNLOCKS, dayBefore, fp, helsinkiDay, kindOf, phaseOf } from '@/lib/garden';
 import { WEEK_GOAL } from '@/lib/weekly';
 import { byDay } from '@/lib/stats';
-import Garden from '@/components/Garden';
+import Postcard from '@/components/Postcard';
 import HaasteCard from '@/components/HaasteCard';
 import Journey from '@/components/Journey';
 import { forecast } from '@/lib/forecast';
@@ -32,7 +32,6 @@ export default async function Keiju({ params }: { params: { id: string } }) {
   const today = helsinkiDay();
   const days: string[] = [];
   for (let d = today, i = 0; i < 7; d = dayBefore(d), i++) days.push(d);
-  const gateDate = new Date(contest.end).toLocaleDateString('fi-FI', { timeZone: 'Europe/Helsinki', day: 'numeric', month: 'numeric' });
   const recent = days.map((day) => {
     const w = work.filter((x) => x.day === day);
     const names = (k: 'urheilu' | 'luova') => {
@@ -53,22 +52,22 @@ export default async function Keiju({ params }: { params: { id: string } }) {
     <>
       <p className="muted" style={{ margin: '0 0 6px' }}><Link href="/kisa">← Kisa</Link></p>
       <h1>{f.name}{f.mine ? ' (sinä)' : ''}</h1>
-      <p className="sub">Sija {rank} / {board.length} · {fp(f.pts)} p · {f.flowers} {f.flowers === 1 ? 'kukka' : 'kukkaa'}{f.streak > 0 ? ` · putki ${f.streak} pv` : ''}</p>
+      <p className="sub">Sija {rank} / {board.length} · {fp(f.pts)} p · {f.flowers} {f.flowers === 1 ? 'leima' : 'leimaa'}{f.streak > 0 ? ` · putki ${f.streak} pv` : ''}</p>
 
-      <Garden flowers={f.flowers} stageIdx={f.stageIdx} avatar={f} name={f.name} phase={phaseOf()} lines={[`${f.name} on tänään kävellyt ${fi(f.today)} askelta`, `${f.flowers} kukkaa puutarhassa 🌸`]} />
+      <Postcard name={f.name} href={null} avatar={f} stageIdx={f.stageIdx} totalSteps={f.totalSteps} phase={phaseOf()} dateLabel={`${Number(helsinkiDay().slice(8))}.${Number(helsinkiDay().slice(5, 7))}.`} />
 
       {f.mine && <p style={{ textAlign: 'center', margin: '10px 0' }}><Link className="btn ghost" href="/profiili">Muokkaa avataria ja asetuksia</Link></p>}
 
       <section className="card">
         <h2>Tänään</h2>
         <div className="tiles">
-          <div><b>{fi(f.today)}</b><span>askelta tänään</span><small>{f.today >= g.todayTarget ? 'päivän tavoite täynnä 🌸' : `tavoite ${fi(g.todayTarget)}`}</small></div>
+          <div><b>{fi(f.today)}</b><span>askelta tänään</span><small>{f.today >= g.todayTarget ? 'päivän tavoite täynnä 🛂' : `tavoite ${fi(g.todayTarget)}`}</small></div>
           <div><b>{f.sportToday > 0 ? `${f.sportToday} min` : '–'}</b><span>urheilua tänään</span></div>
           <div><b>{f.creativeToday > 0 ? `${f.creativeToday} min` : '–'}</b><span>luovaa tänään</span></div>
         </div>
       </section>
 
-      <Journey steps={f.totalSteps} avatar={f} stageIdx={f.stageIdx} gateOpen={contest.over} gateDate={gateDate} note={!f.mine ? undefined : forecast(f.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />
+      <Journey steps={f.totalSteps} avatar={f} stageIdx={f.stageIdx} note={!f.mine ? undefined : forecast(f.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />
 
       {f.haaste && <HaasteCard h={f.haaste} compact />}
 
@@ -111,16 +110,16 @@ export default async function Keiju({ params }: { params: { id: string } }) {
       </section>
 
       <section className="card" id="palkinnot">
-        <h2>Puutarhan palkinnot</h2>
+        <h2>Matkamuistot</h2>
         <ul className="plain unlocks">
           {UNLOCKS.map((u) => (
             <li key={u.at} className={f.flowers >= u.at ? 'done' : ''}>
               <span className="ob-check">{f.flowers >= u.at ? '✓' : ''}</span>
-              <span><b>{u.at} kukkaa</b><small>{u.text}</small></span>
+              <span><b>{u.at} leimaa</b><small>{u.text}</small></span>
             </li>
           ))}
         </ul>
-        <p className="muted">Päivän askeltavoite on yksi kukka, ja jokainen täysi 10 000 askelta sen yli tuo lisäkukan. {f.mine ? "Sinulla on nyt" : `Puutarhassa on nyt`} {f.flowers} kukkaa.</p>
+        <p className="muted">Päivän askeltavoite on yksi leima, ja jokainen täysi 10 000 askelta sen yli tuo lisäleiman. {f.mine ? "Sinulla on nyt" : `Passissa on nyt`} {f.flowers} leimaa.</p>
       </section>
 
       <section className="card" id="merkit">

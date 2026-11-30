@@ -1,7 +1,7 @@
-import { JOURNEY_GATE, STOPS } from './garden.ts';
+import { STOPS } from './garden.ts';
 
-/** Etapit, jotka voi ylittää omin askelin (portti on yläraja, Madrid ja Málaga ovat vain yhteinen saapuminen). */
-export const REACHABLE = STOPS.filter((s) => s.at > 0 && s.at <= JOURNEY_GATE);
+/** Kaikki etapit Tukholmasta Málagaan: ensimmäinen perillä saa Tienraivaaja-merkin. */
+export const REACHABLE = STOPS.filter((s) => s.at > 0);
 
 /** Päivä, jona keiju ylitti kunkin etapin (kertyneet askeleet päivittäin). */
 export function arrivalDays(rows: { day: string; steps: number }[]): Record<string, string> {

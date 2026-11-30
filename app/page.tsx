@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { loadGarden, loadRaw, visibleBoard } from '@/lib/data';
-import { stopOf, STOPS, dayBefore, inContest, helsinkiDay, kindOf, GROWTH, UNLOCKS, fp, stepPoints, ago, phaseOf, type Phase, type Season } from '@/lib/garden';
+import { stopOf, STOPS, dayBefore, inContest, helsinkiDay, kindOf, GROWTH, UNLOCKS, fp, stepPoints, ago, phaseOf, type Phase } from '@/lib/garden';
 import type { Fairy } from '@/lib/data';
 import Journey from '@/components/Journey';
 import { AutoSyncEnable } from '@/components/AutoSync';
@@ -13,7 +13,7 @@ import { addManualSteps, join, login } from './actions';
 import { MANUAL_STEPS_MAX } from '@/lib/manual';
 import Countdown from '@/components/Countdown';
 import { getContest } from '@/lib/contest';
-import Garden from '@/components/Garden';
+import Passport from '@/components/Passport';
 import Postcard from '@/components/Postcard';
 import HaasteCard from '@/components/HaasteCard';
 import Ring from '@/components/Ring';
@@ -50,14 +50,14 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
   if (!me) {
     return (
       <>
-        <Garden flowers={Math.min(14, board.length * 3)} stageIdx={4} phase={phase} lines={['Tervetuloa puutarhaan ✨', 'Istuta siemen niin kasvamme yhdessä 🌱', 'Kimalle! 🦋']} />
+        <Postcard name="Tervetuloa" href={null} avatar={{ avatarEmoji: '💃🏼', avatarBg: 'linear-gradient(135deg,#ff7849,#ff4d7d)', avatarPath: null }} stageIdx={2} totalSteps={0} phase={phase} dateLabel={`${Number(helsinkiDay().slice(8))}.${Number(helsinkiDay().slice(5, 7))}.`} />
         <h1>💯 Tie Espanjaan</h1>
         <p className="sub">Porukan reissukunto: kävele ja liiku Espanjaan asti!</p>
         <Countdown to={contest.end} />
         {errMsg && <p className="err">{errMsg}{searchParams.d && <><br /><small>{searchParams.d}</small></>}</p>}
         {!showLogin ? (
           <form action={join} className="card">
-            <h2>Liity puutarhaan</h2>
+            <h2>Liity porukkaan</h2>
             <input id="nm" name="name" placeholder="Keijun nimi" maxLength={30} required autoComplete="username" />
             <NameDice inputId="nm" />
             <input name="pin" type="password" placeholder="Salasana (väh. 4 merkkiä)" minLength={4} required autoComplete="new-password" />
@@ -130,10 +130,9 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
         avatar={me}
         stageIdx={stageIdx}
         totalSteps={admin && searchParams.kohde ? (STOPS.find((x) => x.name === searchParams.kohde)?.at ?? me.totalSteps) : me.totalSteps}
-        gateOpen={contest.over || (admin && !!searchParams.portti)}
         phase={phase}
         dateLabel={`${Number(helsinkiDay().slice(8))}.${Number(helsinkiDay().slice(5, 7))}.`}
-        partyWith={admin && searchParams.kohde ? (searchParams.bileet ? ['Villiruusu', 'Orvokki'] : []) : contest.over ? [] : board.filter((b) => !b.mine && b.hasSteps && stopOf(b.totalSteps).here.name === stopOf(me.totalSteps).here.name && stopOf(me.totalSteps).here.at > 0).map((b) => b.name)}
+        mates={admin && searchParams.kohde ? (searchParams.bileet ? board.filter((b) => !b.mine).slice(0, 3) : []) : contest.over ? [] : board.filter((b) => !b.mine && b.hasSteps && stopOf(b.totalSteps).here.name === stopOf(me.totalSteps).here.name && stopOf(me.totalSteps).here.at > 0)}
       />
       {!me.hasSteps ? (
         onboarding
@@ -200,7 +199,7 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
                     {creative && <small>🎨 {creative}</small>}
                     {!sport && !creative && <small className="muted">ei liikuntaa vielä</small>}
                   </span>
-                  <span className="tl-s">{b.today.toLocaleString('fi-FI')}<small>{b.today >= b.goal.todayTarget ? ' 🌸' : ' 👟'}</small></span>
+                  <span className="tl-s">{b.today.toLocaleString('fi-FI')}<small>{b.today >= b.goal.todayTarget ? ' 🛂' : ' 👟'}</small></span>
                 </li>
               ))}
             </ul>
@@ -213,31 +212,9 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
 
 
 
-      {me.hasSteps && <Journey steps={me.totalSteps} avatar={me} stageIdx={stageIdx} gateOpen={contest.over || (admin && !!searchParams.portti)} gateDate={new Date(contest.end).toLocaleDateString('fi-FI', { timeZone: 'Europe/Helsinki', day: 'numeric', month: 'numeric' })} note={forecast(me.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />}
+      {me.hasSteps && <Journey steps={me.totalSteps} avatar={me} stageIdx={stageIdx} note={forecast(me.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />}
 
-      <section className="card gcard">
-        <h2>Puutarha</h2>
-        <Garden
-        flowers={me.flowers}
-        stageIdx={stageIdx}
-        phase={phase}
-        season={admin && ['talvi', 'sula', 'kevat', 'kukka'].includes(searchParams.kausi ?? '') ? (searchParams.kausi as Season) : undefined}
-        name={me.name}
-        href="/profiili"
-        progress={me.hasSteps ? Math.max(0, Math.min(1, me.today / Math.max(1, me.goal.todayTarget))) : 0}
-        avatar={me}
-        lines={[
-          me.today < me.goal.todayTarget ? `Vielä ${(me.goal.todayTarget - me.today).toLocaleString('fi-FI')} askelta päivän tavoitteeseen! 👟` : 'Päivän tavoite täynnä, mahtavaa! ✨',
-          'Muista juoda vettä, keiju 💧',
-          `${me.name}, sinä loistat! 🌸`,
-        ]}
-      />
-      <p className="muted" style={{ textAlign: 'center', marginTop: 8 }}>
-        {me.hasSteps ? (
-          <>🌸 {me.flowers} {me.flowers === 1 ? 'kukka' : 'kukkaa'} puutarhassa{me.today >= me.goal.todayTarget && <><br />Tämän päivän kukka on puhjennut ✓</>}{(() => { const n = UNLOCKS.find((u) => me.flowers < u.at); return n ? <><br /><Link href={`/keiju/${me.id}#palkinnot`}>Seuraava palkinto: {n.text} ({n.at - me.flowers} kukan päästä) →</Link></> : null; })()}</>
-        ) : 'Jokainen päivä, jolloin saavutat askeltavoitteen, kasvattaa puutarhaasi kukan.'}
-      </p>
-      </section>
+      <Passport stamps={me.flowers} todayDone={me.today >= me.goal.todayTarget} hasSteps={me.hasSteps} id={me.id} />
       <section className="card">
         <h2>Merkit {me.badges.length}/{BADGES.length}</h2>
         <div className="badges small">

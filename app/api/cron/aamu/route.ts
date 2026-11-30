@@ -27,6 +27,6 @@ export async function GET(req: Request) {
   const hadAny = new Set((steps ?? []).map((s) => s.fairy_id as string));
   const gotYesterday = new Set((steps ?? []).filter((s) => s.day === yesterday && s.steps > 0).map((s) => s.fairy_id as string));
   const targets = subscribed.filter((id) => hadAny.has(id) && !gotYesterday.has(id));
-  const sent = await sendPush({ title: '💯 Tie Espanjaan', body: 'Eilisen askeleet puuttuvat. Synkkaa ne, niin puutarhasi kasvaa ✨', url: '/' }, targets);
+  const sent = await sendPush({ title: '💯 Tie Espanjaan', body: 'Eilisen askeleet puuttuvat. Synkkaa ne, niin passiisi tulee leima ✨', url: '/' }, targets);
   return NextResponse.json({ targets: targets.length, sent });
 }

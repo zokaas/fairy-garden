@@ -295,7 +295,7 @@ export default async function Tilastot({ searchParams }: { searchParams: { nayta
       {tab === 'ryhma' && (
         <>
           <section className="card">
-            <h2>Koko puutarha<Scope who="group" /></h2>
+            <h2>Koko porukka<Scope who="group" /></h2>
             <Tiles items={[
               ['Askeleet yhteensä', fi(groupTotal)],
               ['Keskiarvo / keiju-pv', fi(perFairyDay)],

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { getContest } from '@/lib/contest';
-import { CONTEST_START, CREATIVE_WEEK_CAP, GROWTH, INACTIVE_DAYS, JOURNEY_GATE, JOURNEY_GOAL, LOG_BACK_DAYS, STEPS_PER_POINT } from '@/lib/garden';
+import { CONTEST_START, CREATIVE_WEEK_CAP, GROWTH, INACTIVE_DAYS, JOURNEY_GOAL, LOG_BACK_DAYS, STEPS_PER_POINT } from '@/lib/garden';
 import { WEEK_GOAL } from '@/lib/weekly';
 import { HAASTE_MAX_PTS } from '@/lib/haaste';
 import { MANUAL_STEPS_MAX } from '@/lib/manual';
@@ -49,15 +49,15 @@ export default async function Ohje() {
       </section>
 
       <section className="card">
-        <h2>🌸 Kukat ja puutarha</h2>
-        <p>Jokainen päivä, jolloin askeltavoite täyttyy, kasvattaa puutarhaasi <b>yhden kukan</b>: tavoite on <b>{fi(WEEK_GOAL.stepsRestDay)} askelta</b>, tai <b>{fi(WEEK_GOAL.stepsSportDay)}</b> jos kirjasit samalle päivälle urheilua. Joka täysi 10 000 askelta tavoitteen yli tuo <b>lisäkukan</b> (20 000 askelta = 2 kukkaa).</p>
-        <p>Kukat eivät anna pisteitä, vaan kasvattavat puutarhaasi ja avaavat palkintoja ({GROWTH.slice(1).join(', ')} kukalla). Puutarha muuttuu kalenterin mukaan talvesta kevääseen.</p>
+        <h2>🛂 Leimat ja passi</h2>
+        <p>Jokainen päivä, jolloin askeltavoite täyttyy, tuo passiisi <b>yhden leiman</b>: tavoite on <b>{fi(WEEK_GOAL.stepsRestDay)} askelta</b>, tai <b>{fi(WEEK_GOAL.stepsSportDay)}</b> jos kirjasit samalle päivälle urheilua. Joka täysi 10 000 askelta tavoitteen yli tuo <b>lisäleiman</b> (20 000 askelta = 2 leimaa).</p>
+        <p>Leimat eivät anna pisteitä, vaan täyttävät passiasi ja avaavat matkamuistoja ({GROWTH.slice(1).join(', ')} leimalla): aurinkolasit, sangria, flamencohame, diskopallo ja kultainen passi.</p>
       </section>
 
       <section className="card">
         <h2>🇪🇸 Tie Espanjaan</h2>
-        <p>Askeleesi vievät sinut matkalla Helsingistä (🇫🇮) Tukholman, Kööpenhaminan, Berliinin, Amsterdamin, Pariisin ja Bordeaux'n kautta Espanjaan ja Málagaan (☀️). Reitti on oikea, noin 4 900 km. Keijun taikakengillä yksi askel on 3,75 metriä.</p>
-        <p>Polku päättyy <b>Pyreneiden porttiin</b> ({fi(JOURNEY_GATE)} askelta). Portille ehtineet odottavat siellä. <b>Portti aukeaa kauden päättyessä</b>, ja silloin kaikki keijut kulkevat viimeisen osuuden ({fi(JOURNEY_GOAL)} askeleen kohdalle) <b>yhdessä Málagaan</b>. Kukaan ei jää taakse.</p>
+        <p>Askeleesi vievät sinut matkalla Helsingistä (🇫🇮) Tukholman, Kööpenhaminan, Berliinin, Amsterdamin, Pariisin, Bordeaux'n ja Madridin kautta Málagaan (☀️). Reitti on oikea, noin 4 900 km. Keijun taikakengillä yksi askel on 3,75 metriä.</p>
+        <p>Matka päättyy <b>Málagaan</b> ({fi(JOURNEY_GOAL)} askeleen kohdalla). <b>Ensimmäinen perillä</b> saa Tienraivaaja-merkin. Jokaisessa kaupungissa voi olla bileet: kun useampi keiju on samassa kaupungissa, kortti syttyy neonbileiksi. Kaikki eivät välttämättä ehdi perille, mutta matka ja pisteet ratkaisevat kisan.</p>
       </section>
 
       <section className="card">

@@ -104,7 +104,7 @@ export default async function ShortcutGuide() {
         </div>
       </details>
 
-      <Link className="btn" href="/">Takaisin puutarhaan</Link>
+      <Link className="btn" href="/">Takaisin etusivulle</Link>
     </>
   );
 }

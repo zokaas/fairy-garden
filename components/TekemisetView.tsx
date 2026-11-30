@@ -72,7 +72,7 @@ export default async function TekemisetView({ paivia }: { paivia?: string }) {
 
   return (
     <>
-      <p className="sub">Kaikkien keijujen päivät: askeleet, urheilu ja luovat harrastukset. 🌸 = päivän tavoite täyttyi, ✏️ = käsin kirjattu. Yksi rivi per keiju per päivä, keijut aina kisan sijajärjestyksessä.</p>
+      <p className="sub">Kaikkien keijujen päivät: askeleet, urheilu ja luovat harrastukset. 🛂 = päivän tavoite täyttyi, ✏️ = käsin kirjattu. Yksi rivi per keiju per päivä, keijut aina kisan sijajärjestyksessä.</p>
 
       <section className="card">
         <div className="tiles">
@@ -95,7 +95,7 @@ export default async function TekemisetView({ paivia }: { paivia?: string }) {
           <details key={d} className="card dayfold" open={d === today || d === yesterday}>
             <summary>
               <b>{label(d)}</b>
-              <small>{fi(stepsAll)} askelta · {fl} 🌸{sporters > 0 ? ` · 💪 ${sporters}` : ''}{creators > 0 ? ` · 🎨 ${creators}` : ''}</small>
+              <small>{fi(stepsAll)} askelta · {fl} 🛂{sporters > 0 ? ` · 💪 ${sporters}` : ''}{creators > 0 ? ` · 🎨 ${creators}` : ''}</small>
             </summary>
             {rows.length === 0 ? <p className="muted">Ei kirjauksia.</p> : (
               <ul className="plain feed">
@@ -109,7 +109,7 @@ export default async function TekemisetView({ paivia }: { paivia?: string }) {
                       <Link href={`/keiju/${f.id}`} aria-label={`Avaa ${f.name}`}><Avatar a={f} size={36} stage={f.stageIdx} /></Link>
                       <span className="fd-t">
                         <Link href={`/keiju/${f.id}`}><b>{f.name}{f.mine ? ' (sinä)' : ''}</b></Link>
-                        {showSt && <small>{p.flowers > 0 ? '🌸'.repeat(Math.min(p.flowers, 4)) : '👟'} {fi(p.steps)} askelta{manual.has(`${p.id}|${p.day}`) ? ' ✏️' : ''}</small>}
+                        {showSt && <small>{p.flowers > 0 ? '🛂'.repeat(Math.min(p.flowers, 4)) : '👟'} {fi(p.steps)} askelta{manual.has(`${p.id}|${p.day}`) ? ' ✏️' : ''}</small>}
                         {showSp && <small>💪 {list(p.sport)}</small>}
                         {showCr && <small>🎨 {list(p.creative)}</small>}
                       </span>

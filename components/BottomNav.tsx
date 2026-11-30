@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { IconCalendar, IconGarden, IconLog, IconStats, IconTrophy } from './Icons';
 
 const TABS = [
-  { href: '/', Icon: IconGarden, label: 'Puutarha' },
+  { href: '/', Icon: IconGarden, label: 'Matka' },
   { href: '/kirjaa', Icon: IconLog, label: 'Kirjaa' },
   { href: '/paivat', Icon: IconCalendar, label: 'Päivät' },
   { href: '/kisa', Icon: IconTrophy, label: 'Kisa' },

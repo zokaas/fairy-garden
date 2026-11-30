@@ -19,7 +19,7 @@ async function achievements(): Promise<Ach[]> {
       const b = BADGES.find((x) => x.id === id);
       if (b) out.push({ key: `b:${f.id}:${id}`, title: `${b.emoji} ${f.name} sai merkin`, body: `${b.name}: ${b.desc}` });
     }
-    for (const u of UNLOCKS) if (f.flowers >= u.at) out.push({ key: `g:${f.id}:${u.at}`, title: `🌸 ${f.name}: puutarha kasvoi`, body: `${u.at} kukkaa: ${u.text}` });
+    for (const u of UNLOCKS) if (f.flowers >= u.at) out.push({ key: `g:${f.id}:${u.at}`, title: `🛂 ${f.name}: uusi matkamuisto`, body: `${u.at} leimaa: ${u.text}` });
   }
   for (const r of stopReports(board)) {
     if (r.first) {
