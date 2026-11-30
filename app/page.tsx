@@ -133,7 +133,7 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
         gateOpen={contest.over || (admin && !!searchParams.portti)}
         phase={phase}
         dateLabel={`${Number(helsinkiDay().slice(8))}.${Number(helsinkiDay().slice(5, 7))}.`}
-        partyWith={admin && searchParams.kohde ? (searchParams.bileet ? ['Villiruusu', 'Orvokki'] : []) : contest.over ? [] : board.filter((b) => !b.mine && b.hasSteps && stopOf(b.totalSteps).here.name === stopOf(me.totalSteps).here.name && stopOf(me.totalSteps).here.at > 0).map((b) => b.name)}
+        mates={admin && searchParams.kohde ? (searchParams.bileet ? board.filter((b) => !b.mine).slice(0, 3) : []) : contest.over ? [] : board.filter((b) => !b.mine && b.hasSteps && stopOf(b.totalSteps).here.name === stopOf(me.totalSteps).here.name && stopOf(me.totalSteps).here.at > 0)}
       />
       {!me.hasSteps ? (
         onboarding
