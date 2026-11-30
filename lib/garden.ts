@@ -1,5 +1,5 @@
-/** Kevätjuhla (kauden 2 päätöstapahtuma). Päivämäärä on alustava, tarkista ennen julkaisua. */
-export const EVENT_DATE = '2027-06-05T16:00:00+03:00';
+/** 100-reissu Espanjaan (kauden palkinto). Päivämäärä on alustava (syyskuun alku), tarkista ennen julkaisua. */
+export const EVENT_DATE = '2027-09-03T12:00:00+02:00';
 export const SPORTS = [
   'Sali', 'Kuntopiiri', 'Crossfit', 'Ryhmäliikunta',
   'Juoksu', 'Vaellus', 'Pyöräily', 'Spinning', 'Uinti', 'Vesijuoksu',
@@ -15,13 +15,13 @@ export type Kind = 'urheilu' | 'luova';
 export const kindOf = (sport: string): Kind => ((CREATIVE as readonly string[]).includes(sport) ? 'luova' : 'urheilu');
 
 /** Puutarhan palkinnot aukeavat kukkamäärän mukaan (ei erillisiä tasoja). Indeksi 0..5 kertoo montako porrasta on avattu. */
-export const GROWTH = [0, 8, 26, 58, 94, 130] as const;
+export const GROWTH = [0, 8, 22, 48, 80, 110] as const;
 export const UNLOCKS = [
   { at: 8, text: 'Keijusi kasvaa 🌱' },
-  { at: 26, text: 'Sienet puutarhaan 🍄' },
-  { at: 58, text: 'Mökki puutarhaan 🏡' },
-  { at: 94, text: 'Sateenkaari 🌈' },
-  { at: 130, text: 'Linna ja kruunu 🏰👑' },
+  { at: 22, text: 'Sienet puutarhaan 🍄' },
+  { at: 48, text: 'Mökki puutarhaan 🏡' },
+  { at: 80, text: 'Sateenkaari 🌈' },
+  { at: 110, text: 'Linna ja kruunu 🏰👑' },
 ] as const;
 export function growthIdx(flowers: number): number {
   let idx = 0;
@@ -145,19 +145,22 @@ export function phaseOf(d = new Date()): Phase {
   return 'dusk';
 }
 
-/** Haltijan polku: matka kotipuutarhasta Albertinkadulle askelilla mitattuna. */
-export const JOURNEY_GOAL = 1_100_000;
-/** Gaalan portti: polku päättyy porttiin, joka aukeaa kisan päättyessä, jolloin kaikki saapuvat Albertinkadulle yhdessä. */
-export const JOURNEY_GATE = 990_000;
+/** Tie Espanjaan: matka Helsingistä Málagaan. Reitti noudattaa oikeita tiematkoja (noin 4 900 km), ja yksi askel on tarinassa 3,75 m (keijun taikakengät). */
+export const JOURNEY_GOAL = 1_300_000;
+/** Pyreneiden portti: polku päättyy rajaporttiin, joka aukeaa kauden päättyessä, jolloin kaikki ylittävät rajan yhdessä ja saapuvat Málagaan. */
+export const JOURNEY_GATE = 930_000;
 export const STOPS = [
-  { at: 0, emoji: '🏡', name: 'Kotipuutarha' },
-  { at: 140_000, emoji: '🍄', name: 'Sienimetsä' },
-  { at: 330_000, emoji: '🌼', name: 'Kukkaniitty' },
-  { at: 550_000, emoji: '🌊', name: 'Kimalteleva joki' },
-  { at: 820_000, emoji: '🏰', name: 'Keijukuninkaan portti' },
-  { at: 990_000, emoji: '🚪', name: 'Gaalan portti' },
-  { at: 1_100_000, emoji: '🥂', name: 'Albertinkatu' },
-] as const;
+  { at: 0, emoji: '🇫🇮', name: 'Helsinki', km: 0, party: '🚀 Matka alkaa', partyText: 'Lähtöviivalla kaikki jännittävät yhdessä' },
+  { at: 133_000, emoji: '🇸🇪', name: 'Tukholma', km: 500, party: '🛳️', partyText: 'laivabileet ja ABBA-karaoke' },
+  { at: 307_000, emoji: '🇩🇰', name: 'Kööpenhamina', km: 1150, party: '🍻', partyText: 'Nyhavnin terassit auki, kippis', hello: '👋 Moikku Tiialle, joka on oikeasti Kööpenhaminassa!' },
+  { at: 427_000, emoji: '🇩🇪', name: 'Berliini', km: 1600, party: '🪩', partyText: 'teknoklubin ovi aukeaa, jono kiertää korttelin' },
+  { at: 600_000, emoji: '🇳🇱', name: 'Amsterdam', km: 2250, party: '🚲', partyText: 'kanavaristeily ja pyörällä baarista toiseen' },
+  { at: 720_000, emoji: '🇫🇷', name: 'Pariisi', km: 2700, party: '🥂', partyText: 'samppanjaa Eiffelin alla' },
+  { at: 880_000, emoji: '🍷', name: 'Bordeaux', km: 3300, party: '🍇', partyText: 'viinitilan pihabileet' },
+  { at: 930_000, emoji: '🚪', name: 'Pyreneiden portti', km: 3500, party: '🔥', partyText: 'nuotio portin edessä ja yhteislaulua' },
+  { at: 1_160_000, emoji: '🇪🇸', name: 'Madrid', km: 4350, party: '💃', partyText: 'flamenco ja tapakset aamuyöhön' },
+  { at: 1_300_000, emoji: '☀️', name: 'Málaga', km: 4875, party: '🍹', partyText: 'rantabileet ja aurinko' },
+] as readonly { at: number; emoji: string; name: string; km: number; party: string; partyText: string; hello?: string }[];
 
 const NAMES_A = ['Kimalteleva', 'Hulmuava', 'Unelias', 'Utuinen', 'Hurmaava', 'Pilvenhattara', 'Karamellinen', 'Sumuinen', 'Tähtipölyinen', 'Pyörremyrsky'];
 const NAMES_B = ['Kielo', 'Perhonen', 'Sienikuningatar', 'Orvokki', 'Kastepisara', 'Lumikello', 'Ruiskaunokki', 'Mesikämmen', 'Pääskynen', 'Villiruusu'];
@@ -186,4 +189,14 @@ export function loggableDays(today = helsinkiDay()): string[] {
     d = dayBefore(d);
   }
   return days;
+}
+
+export type Season = 'talvi' | 'sula' | 'kevat' | 'kukka';
+/** Puutarhan vuodenaika kalenterin mukaan: helmikuu talvi, maalis-huhtikuu sulaminen, huhti-toukokuu kevät, toukokuun puolivälistä kukinta. */
+export function seasonOf(day = helsinkiDay()): Season {
+  const md = Number(day.slice(5, 7)) * 100 + Number(day.slice(8, 10));
+  if (md >= 1101 || md < 307) return 'talvi';
+  if (md < 411) return 'sula';
+  if (md < 511) return 'kevat';
+  return 'kukka';
 }

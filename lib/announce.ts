@@ -5,6 +5,7 @@ import { loadGarden } from './data';
 import { BADGES } from './badges';
 import { UNLOCKS, weekStart, helsinkiDay } from './garden';
 import { sendPush } from './push';
+import { stopReports } from './arrivals';
 
 type Ach = { key: string; title: string; body: string };
 
@@ -19,6 +20,16 @@ async function achievements(): Promise<Ach[]> {
       if (b) out.push({ key: `b:${f.id}:${id}`, title: `${b.emoji} ${f.name} sai merkin`, body: `${b.name}: ${b.desc}` });
     }
     for (const u of UNLOCKS) if (f.flowers >= u.at) out.push({ key: `g:${f.id}:${u.at}`, title: `🌸 ${f.name}: puutarha kasvoi`, body: `${u.at} kukkaa: ${u.text}` });
+  }
+  for (const r of stopReports(board)) {
+    if (r.first) {
+      const names = r.first.fairies.map((f) => f.name).join(' ja ');
+      out.push({ key: `first:${r.stop.name}`, title: `🥇 Ensimmäisenä ${r.stop.emoji} ${r.stop.name}`, body: `${names} ehti ensimmäisenä (${Number(r.first.day.slice(8))}.${Number(r.first.day.slice(5, 7))}.)${r.stop.hello ? ` ${r.stop.hello}` : ''}` });
+    }
+    if (r.here.length >= 2) {
+      const ids = r.here.map((f) => f.id).sort().join(',');
+      out.push({ key: `party:${r.stop.name}:${ids}`, title: `${r.stop.party} Bileet: ${r.stop.name}`, body: `${r.here.map((f) => f.name).join(', ')} ovat samassa kaupungissa: ${r.stop.partyText}` });
+    }
   }
   return out;
 }

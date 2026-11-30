@@ -40,7 +40,7 @@ export default async function Loppu({ searchParams }: { searchParams: { avaa?: s
       {top[0] && (
         <section className="card center">
           <div style={{ fontSize: 44 }}>👑</div>
-          <h2>Reippain keiju</h2>
+          <h2>Reissumestari</h2>
           <Avatar a={top[0]} size={96} stage={top[0].stageIdx} />
           <p style={{ fontSize: '1.3rem', margin: '8px 0 0' }}><b>{top[0].name}</b></p>
           <p className="muted">{fp(top[0].pts)} pistettä</p>
@@ -69,7 +69,7 @@ export default async function Loppu({ searchParams }: { searchParams: { avaa?: s
           <div><b>{fi(creativeMins / 60)} h</b><span>luovaa</span></div>
           <div><b>{board.length}</b><span>keijua mukana</span></div>
         </div>
-        <p className="muted">🥂 <b>Gaalan portti aukesi, ja kaikki {board.length} keijua saapuivat Albertinkadulle yhdessä.</b> {atGate} / {board.length} ehti portille omin askelin{leader ? <>, ja eniten matkaa kertyi keijulle <b>{leader.name}</b> ({fi(leader.totalSteps)} askelta)</> : ''}. Kukaan ei jäänyt taakse.</p>
+        <p className="muted">🥂 <b>Pyreneiden portti aukesi, ja kaikki {board.length} keijua saapuivat Málagaan yhdessä.</b> {atGate} / {board.length} ehti portille omin askelin{leader ? <>, ja eniten matkaa kertyi keijulle <b>{leader.name}</b> ({fi(leader.totalSteps)} askelta)</> : ''}. Kukaan ei jäänyt taakse.</p>
       </section>
 
       {prizes.length > 0 && (

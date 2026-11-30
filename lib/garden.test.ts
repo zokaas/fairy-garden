@@ -9,7 +9,7 @@ assert.equal(growthIdx(0), 0);
 assert.equal(growthIdx(7), 0);
 assert.equal(growthIdx(8), 1);
 assert.equal(growthIdx(35), 2);
-assert.equal(growthIdx(130), 5);
+assert.equal(growthIdx(110), 5);
 assert.equal(helsinkiDay(new Date('2026-11-28T22:30:00Z')), '2026-11-29');
 assert.ok(isDay('2026-10-09'));
 assert.ok(!isDay('9.10.2026'));
@@ -114,9 +114,9 @@ assert.deepEqual(parseDays({ values: '0\n0', values2: '7000\n8800' }, '2026-10-1
 import { forecast } from './forecast.ts';
 const f1 = forecast(40_000, '2027-02-08', '2027-05-31')!; // 5 000 / pv -> 190 pv -> ei ehdi portille ennen kisan loppua
 assert.equal(f1.onTrack, false);
-const f2 = forecast(80_000, '2027-02-08', '2027-05-31')!; // 10 000 / pv, portille 990 000: 91 pv -> 10.5.
+const f2 = forecast(80_000, '2027-02-08', '2027-05-31')!; // 10 000 / pv, portille 930 000: 85 pv -> 4.5.
 assert.equal(f2.onTrack, true);
-assert.equal(f2.finish, '2027-05-10');
+assert.equal(f2.finish, '2027-05-04');
 assert.equal(forecast(0, '2027-02-08', '2027-05-31'), null);
 assert.equal(forecast(1_000_000, '2027-02-08', '2027-05-31')!.onTrack, true);
 // askelpisteet lasketaan päivittäin: 2 400 + 2 400 = 0 p, 5 000 + 2 600 = 2 + 1 = 3 p
@@ -143,8 +143,8 @@ assert.deepEqual(parseDays({ values: '7120\n8234', today: '2026-10-15' }, '2026-
 assert.deepEqual(parseDays({ values: '7120\n8234', today: '2026-10-20' }, '2026-10-14'), [{ day: '2026-10-13', steps: 7120 }, { day: '2026-10-14', steps: 8234 }]);
 assert.deepEqual(parseDays({ values: '8234', today: 'roskaa' }, '2026-10-14'), [{ day: '2026-10-14', steps: 8234 }]);
 import { JOURNEY_GATE, STOPS } from './garden.ts';
-assert.ok(STOPS.some((x) => x.at === JOURNEY_GATE && x.name === 'Gaalan portti'));
-assert.equal(STOPS[STOPS.length - 1].name, 'Albertinkatu');
+assert.ok(STOPS.some((x) => x.at === JOURNEY_GATE && x.name === 'Pyreneiden portti'));
+assert.equal(STOPS[STOPS.length - 1].name, 'Málaga');
 
 import { HAASTEET, haasteFor, haasteWeeks, haastePoints, haasteProgress, haastePointsTotal } from './haaste.ts';
 assert.equal(haasteWeeks().length, 17);
@@ -165,3 +165,34 @@ assert.equal(ulkP.value, 2); // ulkona 2 eri päivänä, sali ei laske
 const uusi = HAASTEET.find((h) => h.id === 'uusi-laji')!;
 assert.equal(haasteProgress(uusi, '2027-02-08', [], [{ day: '2027-02-01', sport: 'Sali', minutes: 30 }, { day: '2027-02-09', sport: 'Sali', minutes: 30 }, { day: '2027-02-10', sport: 'Uinti', minutes: 30 }]).value, 1); // uinti on uusi, sali ei
 assert.equal(haastePointsTotal([], [], '2027-02-10'), 0);
+import { seasonOf } from './garden.ts';
+assert.equal(seasonOf('2027-02-10'), 'talvi');
+assert.equal(seasonOf('2027-03-06'), 'talvi');
+assert.equal(seasonOf('2027-03-07'), 'sula');
+assert.equal(seasonOf('2027-04-10'), 'sula');
+assert.equal(seasonOf('2027-04-11'), 'kevat');
+assert.equal(seasonOf('2027-05-10'), 'kevat');
+assert.equal(seasonOf('2027-05-11'), 'kukka');
+assert.equal(seasonOf('2026-12-24'), 'talvi');
+import { arrivalDays, stopReports } from './arrivals.ts';
+const ad = arrivalDays([{ day: '2027-02-02', steps: 100_000 }, { day: '2027-02-03', steps: 40_000 }, { day: '2027-02-04', steps: 200_000 }]);
+assert.equal(ad['Tukholma'], '2027-02-03');
+assert.equal(ad['Kööpenhamina'], '2027-02-04');
+assert.equal(ad['Berliini'], undefined);
+const mkF = (id: string, steps: number, arr: Record<string, string>) => ({ id, name: id, totalSteps: steps, arrivals: arr });
+const rep = stopReports([mkF('a', 450_000, { Tukholma: '2027-02-10', Kööpenhamina: '2027-03-01', Berliini: '2027-03-20' }), mkF('b', 440_000, { Tukholma: '2027-02-12', Kööpenhamina: '2027-03-05', Berliini: '2027-03-25' }), mkF('c', 100_000, {})]);
+assert.equal(rep.find((r) => r.stop.name === 'Berliini')!.first!.fairies[0].id, 'a');
+assert.deepEqual(rep.find((r) => r.stop.name === 'Berliini')!.here.map((f) => f.id), ['a', 'b']);
+assert.equal(rep.find((r) => r.stop.name === 'Tukholma')!.here.length, 0);
+console.log('arrivals: ok');
+import { heavySportDays } from './review.ts';
+const hv = heavySportDays([
+  { fairy_id: 'x', day: '2027-03-01', sport: 'Pyöräily', minutes: 120 },
+  { fairy_id: 'x', day: '2027-03-01', sport: 'Uinti', minutes: 60 },
+  { fairy_id: 'x', day: '2027-03-01', sport: 'Kiipeily', minutes: 120 },
+  { fairy_id: 'y', day: '2027-03-01', sport: 'Kiipeily', minutes: 240 },
+]);
+assert.equal(hv.length, 1);
+assert.equal(hv[0].fairyId, 'x');
+assert.equal(hv[0].pts, 8);
+console.log('review: ok');

@@ -7,6 +7,7 @@ import { DEMO } from '@/lib/demo';
 import { db } from '@/lib/db';
 import { GROWTH, ago, fp, helsinkiDay, weekStart } from '@/lib/garden';
 import { HAASTEET, haasteFor, haasteWeeks } from '@/lib/haaste';
+import { heavySportDays, SPORT_REVIEW_PTS } from '@/lib/review';
 import { getSettings } from '@/lib/settings';
 import Avatar from '@/components/Avatar';
 import { getContest } from '@/lib/contest';
@@ -32,6 +33,7 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
   }
   const thisWk = weekStart(helsinkiDay());
   const nextWeeks = haasteWeeks().filter((w) => w >= thisWk).slice(0, 5);
+  const heavy = heavySportDays(raw.workouts).slice(0, 10);
   const synced = board.filter((b) => b.today > 0).length;
   const stale = board.filter((b) => b.hasSteps && b.yesterday === 0).length;
 
@@ -49,6 +51,16 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
           <div><b>{subscribed.size}</b><span>ilmoitukset päällä</span></div>
         </div>
       </section>
+
+      {heavy.length > 0 && (
+        <section className="card">
+          <h2>Tarkistettavat urheilupäivät</h2>
+          <p className="muted">Päivät, joilta urheilupisteitä kertyi {SPORT_REVIEW_PTS} tai enemmän. Pisteet eivät muutu, tämä on vain muistutus katsoa, että kirjaukset ovat oikein.</p>
+          <ul className="plain">
+            {heavy.map((h) => <li key={`${h.fairyId}${h.day}`}><b>{board.find((b) => b.id === h.fairyId)?.name ?? '?'}</b> {dm2(h.day)}: {fp(h.pts)} p ({h.sports})</li>)}
+          </ul>
+        </section>
+      )}
 
       <section className="card">
         <h2>Synkkavahti</h2>
@@ -101,6 +113,7 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
           <Link className="chip" href="/kisa?avaa=1">🏆 Kisa (päättynyt)</Link>
           <Link className="chip" href="/loppu?avaa=1">🥂 Loppukatsaus (esikatselu)</Link>
           <Link className="chip" href="/?portti=1">🚪 Portti auki: oma polku</Link>
+          {[['talvi', '❄️ Talvi'], ['sula', '💧 Sulaminen'], ['kevat', '🌱 Kevät'], ['kukka', '🌸 Kukinta']].map(([k, l]) => <Link key={k} className="chip" href={`/?kausi=${k}&taso=3`}>{l}</Link>)}
           <Link className="chip" href="/kisa?nakyma=matka&avaa=1">🚪 Portti auki: yhteinen matka</Link>
           <Link className="chip" href="/profiili?uusi=1">🧚 Avatarin valinta</Link>
           <Link className="chip" href="/shortcut">Synkka-ohje</Link>

@@ -39,7 +39,7 @@ export default function PushPrompt() {
     try {
       const { permission } = await enablePush();
       if (permission === 'granted') return setOpen(false);
-      if (permission === 'denied') setError('Ilmoitukset on estetty. Salli ne kohdassa Asetukset → Ilmoitukset → Fairy Garden.');
+      if (permission === 'denied') setError('Ilmoitukset on estetty. Salli ne kohdassa Asetukset → Ilmoitukset → tämä sovellus.');
       else setOpen(false);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

@@ -13,12 +13,12 @@ const sans = Inter({ subsets: ['latin'], variable: '--sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Fairy Garden Askeleet',
-  description: 'Kävele kukkaan, kasva keijuksi ja ole reippain keiju',
+  title: '💯 Tie Espanjaan',
+  description: '💯-porukan reissukunto: kävele ja liiku Espanjaan asti',
   icons: { icon: '/icon-192.png', apple: '/icon-180.png' },
   appleWebApp: {
     capable: true,
-    title: 'Fairy Garden',
+    title: 'Tie Espanjaan',
     statusBarStyle: 'default',
     startupImage: [
       [1125, 2436, 375, 812],

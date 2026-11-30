@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { loadGarden, loadRaw, visibleBoard } from '@/lib/data';
-import { dayBefore, inContest, helsinkiDay, kindOf, GROWTH, UNLOCKS, fp, stepPoints, ago, phaseOf, type Phase } from '@/lib/garden';
+import { dayBefore, inContest, helsinkiDay, kindOf, GROWTH, UNLOCKS, fp, stepPoints, ago, phaseOf, type Phase, type Season } from '@/lib/garden';
 import type { Fairy } from '@/lib/data';
 import Journey from '@/components/Journey';
 import { AutoSyncEnable } from '@/components/AutoSync';
@@ -21,7 +21,7 @@ import SyncButton from '@/components/SyncButton';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Home({ searchParams }: { searchParams: { portti?: string; ok?: string; virhe?: string; synkattu?: string; kirjaudu?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string } }) {
+export default async function Home({ searchParams }: { searchParams: { kausi?: string; portti?: string; ok?: string; virhe?: string; synkattu?: string; kirjaudu?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string } }) {
   const [{ board: fullBoard, me: realMe }, raw, contest] = await Promise.all([loadGarden(), loadRaw(), getContest()]);
   // Passiiviset (ei synkannut 4 päivään) piilotetaan listoista; oma rivi näkyy aina.
   const board = visibleBoard(fullBoard);
@@ -50,8 +50,8 @@ export default async function Home({ searchParams }: { searchParams: { portti?: 
     return (
       <>
         <Garden flowers={Math.min(14, board.length * 3)} stageIdx={4} phase={phase} lines={['Tervetuloa puutarhaan ✨', 'Istuta siemen niin kasvamme yhdessä 🌱', 'Kimalle! 🦋']} />
-        <h1>Fairy Garden</h1>
-        <p className="sub">Kävele kukkaan, kasva keijuksi ja ole reippain keiju!</p>
+        <h1>💯 Tie Espanjaan</h1>
+        <p className="sub">Porukan reissukunto: kävele ja liiku Espanjaan asti!</p>
         <Countdown to={contest.end} />
         {errMsg && <p className="err">{errMsg}{searchParams.d && <><br /><small>{searchParams.d}</small></>}</p>}
         {!showLogin ? (
@@ -125,6 +125,7 @@ export default async function Home({ searchParams }: { searchParams: { portti?: 
         flowers={me.flowers}
         stageIdx={stageIdx}
         phase={phase}
+        season={admin && ['talvi', 'sula', 'kevat', 'kukka'].includes(searchParams.kausi ?? '') ? (searchParams.kausi as Season) : undefined}
         name={me.name}
         href="/profiili"
         progress={me.hasSteps ? Math.max(0, Math.min(1, me.today / Math.max(1, me.goal.todayTarget))) : 0}

@@ -10,9 +10,9 @@ export const BADGES: { id: string; emoji: string; name: string; desc: string; te
   { id: 'liikkuja', emoji: '💪', name: 'Liikkuja', desc: '5 liikuntakirjausta', test: (s) => s.workouts >= 5 },
   { id: 'hullu', emoji: '🏋️', name: 'Liikuntahullu', desc: '800 minuuttia liikuntaa', test: (s) => s.mins >= 800 },
   { id: 'sata', emoji: '💯', name: 'Kolmesataatuhatta', desc: '300 000 askelta yhteensä', test: (s) => s.totalSteps >= 300_000 },
-  { id: 'kukka', emoji: '🌸', name: 'Kukkaniitty', desc: '58 kukkaa puutarhassa', test: (s) => s.stageIdx >= 3 },
-  { id: 'keiju', emoji: '🧚🏼‍♀️', name: 'Keijupuutarha', desc: '94 kukkaa puutarhassa', test: (s) => s.stageIdx >= 4 },
-  { id: 'kunk', emoji: '👑', name: 'Puutarhan kuningatar', desc: '130 kukkaa puutarhassa', test: (s) => s.stageIdx >= 5 },
+  { id: 'kukka', emoji: '🌸', name: 'Kukkaniitty', desc: '48 kukkaa puutarhassa', test: (s) => s.stageIdx >= 3 },
+  { id: 'keiju', emoji: '🧚🏼‍♀️', name: 'Keijupuutarha', desc: '80 kukkaa puutarhassa', test: (s) => s.stageIdx >= 4 },
+  { id: 'kunk', emoji: '👑', name: 'Puutarhan kuningatar', desc: '110 kukkaa puutarhassa', test: (s) => s.stageIdx >= 5 },
   { id: 'kukka3', emoji: '🌷', name: 'Ensimmäiset kukat', desc: '5 kukkaa puutarhassa', test: (s) => (s.flowers ?? 0) >= 5 },
   { id: 'kukka10', emoji: '🌼', name: 'Kaksikymmentä kukkaa', desc: '20 kukkaa puutarhassa', test: (s) => (s.flowers ?? 0) >= 20 },
   { id: '30k', emoji: '🏃‍♀️', name: 'Maratoonari', desc: '30 000 askelta yhdessä päivässä', test: (s) => s.bestDay >= 30_000 },
@@ -22,4 +22,5 @@ export const BADGES: { id: string; emoji: string; name: string; desc: string; te
   { id: 'rauta', emoji: '🏆', name: 'Rautakeiju', desc: '2 500 minuuttia liikuntaa', test: (s) => s.mins >= 2500 },
   { id: 'monipuol', emoji: '🎲', name: 'Monilahjakkuus', desc: '8 eri lajia kokeiltu', test: (s) => (s.sportKinds ?? 0) >= 8 },
   { id: 'luova', emoji: '🎨', name: 'Luova sielu', desc: '12 tuntia luovaa harrastusta', test: (s) => (s.creativeMins ?? 0) >= 720 },
+  { id: 'tienraivaaja', emoji: '🥇', name: 'Tienraivaaja', desc: 'Ensimmäisenä jollain etapilla', test: () => false },
 ];

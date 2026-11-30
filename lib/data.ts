@@ -9,6 +9,7 @@ import { haasteFor, haastePointsTotal, haasteProgress } from '@/lib/haaste';
 import { getSettings } from '@/lib/settings';
 import { INACTIVE_DAYS, CREATIVE_WEEK_CAP, creativeCountedMins, creativePointsOf, inContest, sportPointsOf, workoutPoints, ACTIVE_DAY, DAILY_GOAL, bestStreak, kindOf, dayBefore, helsinkiDay, points, sportPoints, growthIdx, stepPointsOf, streak, weekStart } from '@/lib/garden';
 import { BADGES } from '@/lib/badges';
+import { arrivalDays, stopReports } from '@/lib/arrivals';
 
 export type HaasteView = { id: string; emoji: string; title: string; text: string; target: number; unit: string; value: number; pts: number };
 
@@ -34,6 +35,7 @@ export type Fairy = {
   stageIdx: number;
   yesterday: number;
   badges: string[];
+  arrivals: Record<string, string>;
   minsToday: number;
   sportMins: number;
   creativeMins: number;
@@ -177,9 +179,12 @@ export async function loadGarden() {
         },
         cheersToday: (cheers ?? []).filter((c) => c.to_id === f.id && c.day === today).length,
         badges: BADGES.filter((b) => b.test(stats)).map((b) => b.id),
+        arrivals: arrivalDays(st),
       };
     })
     .sort((a, b) => b.pts - a.pts);
+  // Tienraivaaja-merkki: ensimmäisenä jollain etapilla
+  for (const r of stopReports(board)) for (const f of r.first?.fairies ?? []) if (!f.badges.includes('tienraivaaja')) f.badges.push('tienraivaaja');
   const me = board.find((b) => b.mine) ?? null;
   return { board, me, myRank: board.findIndex((b) => b.mine) + 1 };
 }
