@@ -56,7 +56,7 @@ export default async function Ohje() {
 
       <section className="card">
         <h2>🇪🇸 Tie Espanjaan</h2>
-        <p>Askeleesi vievät sinut matkalla Helsingistä (🇫🇮) Tukholman, Kööpenhaminan, Berliinin, Amsterdamin, Pariisin, Bordeaux'n ja Madridin kautta Málagaan (☀️). Reitti on oikea, noin 4 900 km. Keijun taikakengillä yksi askel on 3,75 metriä.</p>
+        <p>Askeleesi vievät sinut matkalla Helsingistä (🇫🇮) Turun, Tukholman, Göteborgin, Kööpenhaminan, Berliinin, Hampurin, Amsterdamin, Brysselin, Pariisin, Toursin, Bordeaux'n, San Sebastiánin, Madridin ja Granadan kautta Málagaan (☀️). Uusi kaupunki tulee noin kahden viikon välein. Reitti on oikea, noin 4 900 km. Keijun taikakengillä yksi askel on 3,75 metriä.</p>
         <p>Matka päättyy <b>Málagaan</b> ({fi(JOURNEY_GOAL)} askeleen kohdalla). <b>Ensimmäinen perillä</b> saa Tienraivaaja-merkin. Jokaisessa kaupungissa voi olla bileet: kun useampi keiju on samassa kaupungissa, kortti syttyy neonbileiksi. Kaikki eivät välttämättä ehdi perille, mutta matka ja pisteet ratkaisevat kisan.</p>
       </section>
 
