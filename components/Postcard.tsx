@@ -11,6 +11,13 @@ const SCENES: Record<string, { sky: [string, string]; hills: [string, string, st
   Amsterdam: { sky: ['#ffd1dc', '#fff0c8'], hills: ['#f2b8c4', '#e99bab', '#dd7d92'], land: '🌷' },
   Pariisi: { sky: ['#ffc4d6', '#ffe9c4'], hills: ['#f0a8be', '#e58aa6', '#d86c8e'], land: '🗼' },
   Bordeaux: { sky: ['#f4b6c0', '#ffe2b8'], hills: ['#c97a8c', '#b05f75', '#954560'], land: '🍷' },
+  Turku: { sky: ['#b9e3f5', '#ffe6cc'], hills: ['#9fc7d9', '#7fb0c4', '#5f97ae'], land: '⚓' },
+  Göteborg: { sky: ['#a9d9ee', '#ffe9cf'], hills: ['#8fc0d0', '#6aa6b8', '#4a8ea3'], land: '🦞' },
+  Hampuri: { sky: ['#c3bfe8', '#ffd9c2'], hills: ['#a79fd2', '#8a82bd', '#6d65a6'], land: '🎸', club: true },
+  Bryssel: { sky: ['#ffd9a8', '#fff0c8'], hills: ['#e8b66b', '#d99c4a', '#c58332'], land: '🍺' },
+  Tours: { sky: ['#bfe3d8', '#fff1c8'], hills: ['#9fd0b4', '#7fbf9a', '#5fae80'], land: '🏰' },
+  'San Sebastián': { sky: ['#ffbfa0', '#ffe9b0'], hills: ['#f0a07a', '#e0845e', '#cb6a46'], land: '🍢' },
+  Granada: { sky: ['#ff9f7a', '#ffd98a'], hills: ['#e8a066', '#d6844a', '#c06a35'], land: '🕌' },
   Madrid: { sky: ['#ffb27a', '#ffe08a'], hills: ['#e8955b', '#d97a43', '#c4602f'], land: '💃' },
   Málaga: { sky: ['#ff9d6a', '#ffd86b'], hills: ['#ffb36b', '#f58a54', '#e86a3e'], land: '🌴' },
 };

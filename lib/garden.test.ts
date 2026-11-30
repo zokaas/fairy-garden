@@ -146,7 +146,9 @@ assert.deepEqual(parseDays({ values: '8234', today: 'roskaa' }, '2026-10-14'), [
 import { JOURNEY_GOAL, STOPS, stopOf } from './garden.ts';
 assert.ok(!STOPS.some((x) => x.name === 'Pyreneiden portti'));
 assert.equal(stopOf(5_000_000).here.name, 'Málaga');
-assert.equal(stopOf(JOURNEY_GOAL - 1).here.name, 'Madrid');
+assert.equal(stopOf(JOURNEY_GOAL - 1).here.name, 'Granada');
+assert.equal(STOPS.length, 16);
+assert.ok(STOPS.every((x, i) => i === 0 || x.at - STOPS[i - 1].at <= 130_000)); // ei yli ~20 päivän tyhjiä välejä
 assert.equal(STOPS[STOPS.length - 1].name, 'Málaga');
 
 import { HAASTEET, haasteFor, haasteWeeks, haastePoints, haasteProgress, haastePointsTotal } from './haaste.ts';
@@ -183,7 +185,7 @@ assert.equal(ad['Tukholma'], '2027-02-03');
 assert.equal(ad['Kööpenhamina'], '2027-02-04');
 assert.equal(ad['Berliini'], undefined);
 const mkF = (id: string, steps: number, arr: Record<string, string>) => ({ id, name: id, totalSteps: steps, arrivals: arr });
-const rep = stopReports([mkF('a', 450_000, { Tukholma: '2027-02-10', Kööpenhamina: '2027-03-01', Berliini: '2027-03-20' }), mkF('b', 440_000, { Tukholma: '2027-02-12', Kööpenhamina: '2027-03-05', Berliini: '2027-03-25' }), mkF('c', 100_000, {})]);
+const rep = stopReports([mkF('a', 460_000, { Tukholma: '2027-02-10', Kööpenhamina: '2027-03-01', Berliini: '2027-03-20' }), mkF('b', 455_000, { Tukholma: '2027-02-12', Kööpenhamina: '2027-03-05', Berliini: '2027-03-25' }), mkF('c', 100_000, {})]);
 assert.equal(rep.find((r) => r.stop.name === 'Berliini')!.first!.fairies[0].id, 'a');
 assert.deepEqual(rep.find((r) => r.stop.name === 'Berliini')!.here.map((f) => f.id), ['a', 'b']);
 assert.equal(rep.find((r) => r.stop.name === 'Tukholma')!.here.length, 0);

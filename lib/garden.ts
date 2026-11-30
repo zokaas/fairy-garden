@@ -150,14 +150,21 @@ export function phaseOf(d = new Date()): Phase {
 export const JOURNEY_GOAL = 1_300_000;
 export const STOPS = [
   { at: 0, emoji: '🇫🇮', name: 'Helsinki', from: 'Helsingistä', km: 0, party: '🚀 Matka alkaa', partyText: 'Lähtöviivalla kaikki jännittävät yhdessä' },
+  { at: 44_000, emoji: '⚓', name: 'Turku', from: 'Turusta', km: 165, party: '🛥️', partyText: 'laivabaarin tiskillä lähtölaulut' },
   { at: 133_000, emoji: '🇸🇪', name: 'Tukholma', from: 'Tukholmasta', km: 500, party: '🛳️', partyText: 'laivabileet ja ABBA-karaoke' },
-  { at: 307_000, emoji: '🇩🇰', name: 'Kööpenhamina', from: 'Kööpenhaminasta', km: 1150, party: '🍻', partyText: 'Nyhavnin terassit auki, kippis', hello: '👋 Moikku Tiialle, joka on oikeasti Kööpenhaminassa!' },
-  { at: 427_000, emoji: '🇩🇪', name: 'Berliini', from: 'Berliinistä', km: 1600, party: '🪩', partyText: 'teknoklubin ovi aukeaa, jono kiertää korttelin' },
-  { at: 600_000, emoji: '🇳🇱', name: 'Amsterdam', from: 'Amsterdamista', km: 2250, party: '🚲', partyText: 'kanavaristeily ja pyörällä baarista toiseen' },
-  { at: 720_000, emoji: '🇫🇷', name: 'Pariisi', from: 'Pariisista', km: 2700, party: '🥂', partyText: 'samppanjaa Eiffelin alla' },
-  { at: 880_000, emoji: '🍷', name: 'Bordeaux', from: "Bordeaux'sta", km: 3300, party: '🍇', partyText: 'viinitilan pihabileet' },
-  { at: 1_160_000, emoji: '🇪🇸', name: 'Madrid', from: 'Madridista', km: 4350, party: '💃', partyText: 'flamenco ja tapakset aamuyöhön' },
-  { at: 1_300_000, emoji: '☀️', name: 'Málaga', from: 'Málagasta', km: 4875, party: '🍹', partyText: 'rantabileet ja aurinko' },
+  { at: 258_000, emoji: '🦞', name: 'Göteborg', from: 'Göteborgista', km: 970, party: '🦞', partyText: 'äyriäisbuffet ja fika-tauko' },
+  { at: 333_000, emoji: '🇩🇰', name: 'Kööpenhamina', from: 'Kööpenhaminasta', km: 1250, party: '🍻', partyText: 'Nyhavnin terassit auki, kippis', hello: '👋 Moikku Tiialle, joka on oikeasti Kööpenhaminassa!' },
+  { at: 450_000, emoji: '🇩🇪', name: 'Berliini', from: 'Berliinistä', km: 1690, party: '🪩', partyText: 'teknoklubin ovi aukeaa, jono kiertää korttelin' },
+  { at: 527_000, emoji: '🎸', name: 'Hampuri', from: 'Hampurista', km: 1980, party: '🎸', partyText: 'Reeperbahnin baarit ja livebändit' },
+  { at: 653_000, emoji: '🇳🇱', name: 'Amsterdam', from: 'Amsterdamista', km: 2450, party: '🚲', partyText: 'kanavaristeily ja pyörällä baarista toiseen' },
+  { at: 709_000, emoji: '🇧🇪', name: 'Bryssel', from: 'Brysselistä', km: 2660, party: '🍺', partyText: 'belgianoluet ja vohvelit' },
+  { at: 789_000, emoji: '🇫🇷', name: 'Pariisi', from: 'Pariisista', km: 2960, party: '🥂', partyText: 'samppanjaa Eiffelin alla' },
+  { at: 852_000, emoji: '🏰', name: 'Tours', from: 'Toursista', km: 3200, party: '🏰', partyText: 'linnaviinit ja piknik Loiren rannalla' },
+  { at: 943_000, emoji: '🍷', name: 'Bordeaux', from: "Bordeaux'sta", km: 3540, party: '🍇', partyText: 'viinitilan pihabileet' },
+  { at: 1_031_000, emoji: '🍢', name: 'San Sebastián', from: 'San Sebastiánista', km: 3870, party: '🍢', partyText: 'pintxo-kierros baarista baariin' },
+  { at: 1_151_000, emoji: '🇪🇸', name: 'Madrid', from: 'Madridista', km: 4320, party: '💃', partyText: 'flamenco ja tapakset aamuyöhön' },
+  { at: 1_265_000, emoji: '🕌', name: 'Granada', from: 'Granadasta', km: 4750, party: '🎶', partyText: 'tapakset ja flamenco luolabaarissa' },
+  { at: 1_300_000, emoji: '☀️', name: 'Málaga', from: 'Málagasta', km: 4880, party: '🍹', partyText: 'rantabileet ja aurinko' },
 ] as readonly { at: number; emoji: string; name: string; km: number; from: string; party: string; partyText: string; hello?: string }[];
 
 const NAMES_A = ['Kimalteleva', 'Sähköinen', 'Neonvaloinen', 'Aurinkoinen', 'Hulvaton', 'Samppanjainen', 'Hehkuva', 'Villi', 'Tanssiva', 'Kuuma'];
