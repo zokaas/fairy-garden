@@ -1,4 +1,4 @@
-const PALETTE = ['#ff4d94', '#8b5cf6', '#38bdf8', '#34d399', '#facc15', '#fb7185'];
+const PALETTE = ['#ff7849', '#ff4d7d', '#38bdf8', '#34d399', '#facc15', '#fb7185'];
 
 /** Kevyt SVG-viivakaavio. Ensimmäiselle sarjalle tulee täyttö. */
 export default function LineChart({ series, first, last, height = 150, fmt = (v: number) => v.toLocaleString('fi-FI') }: {

@@ -11,7 +11,7 @@ import { heavySportDays, SPORT_REVIEW_PTS } from '@/lib/review';
 import { getSettings } from '@/lib/settings';
 import Avatar from '@/components/Avatar';
 import { getContest } from '@/lib/contest';
-import { adminDelete, adminResetPassword, adminSetSteps, clearTest, remindAll, remindFairy, saveContest, saveHaaste, seedTest, testPush, testWeekly } from './actions';
+import { adminDelete, adminResetPassword, adminSetSteps, clearTest, remindAll, remindFairy, saveContest, renameAll, saveHaaste, seedTest, testPush, testWeekly } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -153,6 +153,15 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
         <form action={testPush}><button className="btn ghost">Lähetä testi-ilmoitus itselle</button></form>
         <form action={testWeekly}><button className="btn ghost" style={{ marginTop: 8 }}>Lähetä viikkoyhteenveto itselle (testi)</button></form>
         <p className="muted">Maanantaisin klo 9 kaikille tilaajille lähtee automaattisesti viime viikon yhteenveto.</p>
+      </details>
+
+      <details className="card adm">
+        <summary><h2>Uudet bilenimet kaikille</h2></summary>
+        <p className="muted">Antaa jokaiselle uuden satunnaisen nimen (esim. “Neonvaloinen Discokuningatar”). Vanhat nimet häviävät. Jokainen voi silti vaihtaa nimensä ja kuvansa omassa profiilissaan. Testikeijut ohitetaan.</p>
+        <form action={renameAll}>
+          <label style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8 }}><input type="checkbox" name="confirm" value="yes" /> Ymmärrän, että kaikkien nimet vaihtuvat</label>
+          <button className="btn">Anna kaikille uusi nimi</button>
+        </form>
       </details>
 
       <details className="card adm">
