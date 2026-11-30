@@ -1,5 +1,6 @@
-/** 100-reissu Espanjaan (kauden palkinto). Päivämäärä on alustava (syyskuun alku), tarkista ennen julkaisua. */
+/** 100-reissu Espanjaan (kauden palkinto): pe 3.9.–pe 10.9.2027. */
 export const EVENT_DATE = '2027-09-03T12:00:00+02:00';
+export const EVENT_END = '2027-09-10';
 export const SPORTS = [
   'Sali', 'Kuntopiiri', 'Crossfit', 'Ryhmäliikunta',
   'Juoksu', 'Vaellus', 'Pyöräily', 'Spinning', 'Uinti', 'Vesijuoksu',
