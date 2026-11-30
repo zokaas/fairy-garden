@@ -50,8 +50,8 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
     return (
       <>
         <Garden flowers={Math.min(14, board.length * 3)} stageIdx={4} phase={phase} lines={['Tervetuloa puutarhaan ✨', 'Istuta siemen niin kasvamme yhdessä 🌱', 'Kimalle! 🦋']} />
-        <h1>Fairy Garden</h1>
-        <p className="sub">Kävele kukkaan, kasva keijuksi ja ole reippain keiju!</p>
+        <h1>💯 Tie Espanjaan</h1>
+        <p className="sub">Porukan reissukunto: kävele ja liiku Espanjaan asti!</p>
         <Countdown to={contest.end} />
         {errMsg && <p className="err">{errMsg}{searchParams.d && <><br /><small>{searchParams.d}</small></>}</p>}
         {!showLogin ? (

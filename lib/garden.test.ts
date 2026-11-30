@@ -143,8 +143,8 @@ assert.deepEqual(parseDays({ values: '7120\n8234', today: '2026-10-15' }, '2026-
 assert.deepEqual(parseDays({ values: '7120\n8234', today: '2026-10-20' }, '2026-10-14'), [{ day: '2026-10-13', steps: 7120 }, { day: '2026-10-14', steps: 8234 }]);
 assert.deepEqual(parseDays({ values: '8234', today: 'roskaa' }, '2026-10-14'), [{ day: '2026-10-14', steps: 8234 }]);
 import { JOURNEY_GATE, STOPS } from './garden.ts';
-assert.ok(STOPS.some((x) => x.at === JOURNEY_GATE && x.name === 'Kevään portti'));
-assert.equal(STOPS[STOPS.length - 1].name, 'Kevätjuhla');
+assert.ok(STOPS.some((x) => x.at === JOURNEY_GATE && x.name === 'Pyreneiden portti'));
+assert.equal(STOPS[STOPS.length - 1].name, 'Espanja');
 
 import { HAASTEET, haasteFor, haasteWeeks, haastePoints, haasteProgress, haastePointsTotal } from './haaste.ts';
 assert.equal(haasteWeeks().length, 17);

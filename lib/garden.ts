@@ -1,5 +1,5 @@
-/** Kevätjuhla (kauden 2 päätöstapahtuma). Päivämäärä on alustava, tarkista ennen julkaisua. */
-export const EVENT_DATE = '2027-06-05T16:00:00+03:00';
+/** 100-reissu Espanjaan (kauden palkinto). Päivämäärä on alustava (syyskuun alku), tarkista ennen julkaisua. */
+export const EVENT_DATE = '2027-09-03T12:00:00+02:00';
 export const SPORTS = [
   'Sali', 'Kuntopiiri', 'Crossfit', 'Ryhmäliikunta',
   'Juoksu', 'Vaellus', 'Pyöräily', 'Spinning', 'Uinti', 'Vesijuoksu',
@@ -145,18 +145,18 @@ export function phaseOf(d = new Date()): Phase {
   return 'dusk';
 }
 
-/** Haltijan polku: matka talvipuutarhasta Kevätjuhlaan askelilla mitattuna. */
+/** Tie Espanjaan: matka Helsingistä Espanjaan askelilla mitattuna (tarinan mittakaava, ei oikea etäisyys). */
 export const JOURNEY_GOAL = 1_100_000;
-/** Kevään portti: polku päättyy porttiin, joka aukeaa kauden päättyessä, jolloin kaikki saapuvat yhdessä Kevätjuhlaan. */
+/** Pyreneiden portti: polku päättyy rajaporttiin, joka aukeaa kauden päättyessä, jolloin kaikki ylittävät rajan yhdessä ja saapuvat Espanjaan. */
 export const JOURNEY_GATE = 990_000;
 export const STOPS = [
-  { at: 0, emoji: '❄️', name: 'Talvipuutarha' },
-  { at: 140_000, emoji: '💧', name: 'Sulava jää' },
-  { at: 330_000, emoji: '🌱', name: 'Ensimmäinen krookus' },
-  { at: 550_000, emoji: '🐦', name: 'Lintujen paluu' },
-  { at: 820_000, emoji: '🌷', name: 'Kukkaniitty' },
-  { at: 990_000, emoji: '🚪', name: 'Kevään portti' },
-  { at: 1_100_000, emoji: '🥂', name: 'Kevätjuhla' },
+  { at: 0, emoji: '🇫🇮', name: 'Helsinki' },
+  { at: 140_000, emoji: '🇪🇪', name: 'Tallinna' },
+  { at: 330_000, emoji: '🇵🇱', name: 'Varsova' },
+  { at: 550_000, emoji: '🇩🇪', name: 'Berliini' },
+  { at: 820_000, emoji: '🇫🇷', name: 'Pariisi' },
+  { at: 990_000, emoji: '🚪', name: 'Pyreneiden portti' },
+  { at: 1_100_000, emoji: '🇪🇸', name: 'Espanja' },
 ] as const;
 
 const NAMES_A = ['Kimalteleva', 'Hulmuava', 'Unelias', 'Utuinen', 'Hurmaava', 'Pilvenhattara', 'Karamellinen', 'Sumuinen', 'Tähtipölyinen', 'Pyörremyrsky'];

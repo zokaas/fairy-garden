@@ -14,7 +14,7 @@ const effective = (steps: number, gateOpen: boolean) => (gateOpen ? JOURNEY_GOAL
 const pos = (steps: number, gateOpen: boolean): [number, number] => at(Math.min(1, effective(steps, gateOpen) / JOURNEY_GOAL));
 const pct = (x: number) => `${(x / 300) * 100}%`;
 
-/** Haltijan polku: kokonaisaskeleet kuljettavat keijun talvesta kohti Kevään porttia ja sitä kautta Kevätjuhlaa. */
+/** Tie Espanjaan: kokonaisaskeleet kuljettavat keijun Helsingistä kohti Pyreneiden porttia ja sitä kautta Espanjaa. */
 export default function Journey({ steps, avatar, stageIdx = 2, note, gateOpen = false, gateDate }: { steps: number; avatar: AvatarData; stageIdx?: number; note?: string; gateOpen?: boolean; gateDate?: string }) {
   const eff = effective(steps, gateOpen);
   const f = Math.min(1, eff / JOURNEY_GOAL);
@@ -26,7 +26,7 @@ export default function Journey({ steps, avatar, stageIdx = 2, note, gateOpen = 
   const walkerStyle = { left: pct(x), top: `${(y / 110) * 100}%`, ...(gateOpen ? { '--fx': pct(fx), '--fy': `${(fy / 110) * 100}%` } : {}) } as React.CSSProperties;
   return (
     <section className="card journey">
-      <h2>Haltijan polku</h2>
+      <h2>Oma matkasi Espanjaan</h2>
       <div className="trail">
         <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
           <path d={d} fill="none" stroke="var(--line-2)" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -42,12 +42,12 @@ export default function Journey({ steps, avatar, stageIdx = 2, note, gateOpen = 
         <span className={`walker ${gateOpen ? 'arriving' : ''}`} style={walkerStyle}><Avatar a={avatar} size={34} stage={stageIdx} /></span>
       </div>
       <p className="muted">
-        {gateOpen ? <>🥂 Portti aukesi, ja saavuit yhdessä muiden kanssa Kevätjuhlaan. Kukaan ei jäänyt taakse.</>
-          : atGate ? <>🚪 Olet <b>Kevään portilla</b>. Kevään portti aukeaa {gateDate ?? 'kisan päättyessä'}, ja silloin kaikki saapuvat yhdessä Kevätjuhlaan. Odotellessa kukat ja pisteet kasvavat edelleen.</>
+        {gateOpen ? <>🥂 Portti aukesi, ja saavuit yhdessä muiden kanssa Espanjaan. Kukaan ei jäänyt taakse.</>
+          : atGate ? <>🚪 Olet <b>Pyreneiden portilla</b>. Pyreneiden portti aukeaa {gateDate ?? 'kisan päättyessä'}, ja silloin kaikki saapuvat yhdessä Espanjaan. Odotellessa kukat ja pisteet kasvavat edelleen.</>
           : next ? <>Seuraava etappi: {next.emoji} <b>{next.name}</b>, vielä {(next.at - eff).toLocaleString('fi-FI')} askelta.</> : null}
       </p>
       {note && <p className="muted forecast">{note}</p>}
-      <p className="muted">🚪 Polku päättyy Kevään porttiin, joka aukeaa kisan päättyessä. Silloin kaikki keijut kulkevat viimeisen osuuden yhdessä Kevätjuhlaan.</p>
+      <p className="muted">🚪 Polku päättyy Pyreneiden porttiin, joka aukeaa kisan päättyessä. Silloin kaikki keijut kulkevat viimeisen osuuden yhdessä Espanjaan.</p>
     </section>
   );
 }
@@ -64,7 +64,7 @@ export function GroupJourney({ fairies, gateOpen = false, gateDate }: { fairies:
   const [gx, gy] = at(JOURNEY_GATE / JOURNEY_GOAL);
   return (
     <section className="card journey">
-      <h2>Yhteinen matka kevääseen</h2>
+      <h2>Yhteinen matka Espanjaan</h2>
       <div className="trail group">
         <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
           <path d={d} fill="none" stroke="var(--line-2)" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -88,7 +88,7 @@ export function GroupJourney({ fairies, gateOpen = false, gateDate }: { fairies:
         })}
       </div>
       {gateOpen
-        ? <p className="muted">🥂 Portti aukesi ja kaikki {sorted.length} keijua saapuivat yhdessä Kevätjuhlaan.</p>
+        ? <p className="muted">🥂 Portti aukesi ja kaikki {sorted.length} keijua saapuivat yhdessä Espanjaan.</p>
         : leader && <p className="muted">Kärjessä <b>{leader.name}</b> ({leader.totalSteps.toLocaleString('fi-FI')} askelta){furthest ? <>, viimeisin etappi {furthest.emoji} {furthest.name}</> : null}.{atGate > 0 ? ` ${atGate} keijua odottaa jo portilla.` : ''} Portti aukeaa {gateDate ?? 'kisan päättyessä'}, ja silloin kaikki saapuvat yhdessä.</p>}
       <ol className="plain trail-list">
         {sorted.map((f, i) => {

@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Fairy Garden Askeleet',
-    short_name: 'Fairy Garden',
+    name: '💯 Tie Espanjaan',
+    short_name: 'Espanja 💯',
     start_url: '/',
     display: 'standalone',
     background_color: '#fff5fb',

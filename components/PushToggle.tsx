@@ -53,7 +53,7 @@ export default function PushToggle() {
     <div>
       {state === 'checking' && <p className="muted">Tarkistetaan…</p>}
       {state === 'on' && <p>✓ Ilmoitukset ovat päällä tässä laitteessa.</p>}
-      {state === 'denied' && <p className="err">Ilmoitukset on estetty. Salli ne puhelimen asetuksista (Asetukset → Ilmoitukset → Fairy Garden) ja avaa sovellus uudelleen.</p>}
+      {state === 'denied' && <p className="err">Ilmoitukset on estetty. Salli ne puhelimen asetuksista (Asetukset → Ilmoitukset → tämä sovellus) ja avaa sovellus uudelleen.</p>}
       {state === 'needs-home-screen' && <p className="muted">iPhonessa ilmoitukset toimivat vain, kun sovellus on lisätty Koti-valikkoon (Jaa → Lisää Koti-valikkoon) ja avattu sieltä.</p>}
       {state === 'unsupported' && <p className="muted">Tämä selain ei tue ilmoituksia.</p>}
       {state === 'off' && (
