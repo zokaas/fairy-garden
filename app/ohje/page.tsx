@@ -28,7 +28,7 @@ export default async function Ohje() {
           <li>Kisa kestää <b>{dm(CONTEST_START)}–{end}</b>.</li>
           <li>Keräät pisteitä <b>kävelemällä, liikkumalla ja harrastamalla</b>.</li>
           <li>Eniten pisteitä kerännyt on <b>Reissumestari</b>. Muut kategoriat (askeleet, urheilu, luova, nousija ja putki) palkitaan erikseen.</li>
-          <li>Samalla koko porukka etenee <b>Helsingistä Espanjaan</b>, ja syyskuun alussa pidetään itse reissu.</li>
+          <li>Samalla koko porukka etenee <b>Helsingistä Málagaan</b>, ja syyskuun alussa pidetään itse reissu.</li>
         </ul>
       </section>
 
@@ -56,8 +56,8 @@ export default async function Ohje() {
 
       <section className="card">
         <h2>🇪🇸 Tie Espanjaan</h2>
-        <p>Askeleesi vievät sinut matkalla Helsingistä (🇫🇮) Tallinnan, Varsovan, Berliinin ja Pariisin kautta kohti Espanjaa (🇪🇸). Matka on tarina, ei oikea mittakaava.</p>
-        <p>Polku päättyy <b>Pyreneiden porttiin</b> ({fi(JOURNEY_GATE)} askelta). Portille ehtineet odottavat siellä. <b>Portti aukeaa kauden päättyessä</b>, ja silloin kaikki keijut kulkevat viimeisen osuuden ({fi(JOURNEY_GOAL)} askeleen kohdalle) <b>yhdessä Espanjaan</b>. Kukaan ei jää taakse.</p>
+        <p>Askeleesi vievät sinut matkalla Helsingistä (🇫🇮) Tukholman, Kööpenhaminan, Berliinin, Amsterdamin, Pariisin ja Bordeaux'n kautta Espanjaan ja Málagaan (☀️). Reitti on oikea, noin 4 900 km. Keijun taikakengillä yksi askel on 3,75 metriä.</p>
+        <p>Polku päättyy <b>Pyreneiden porttiin</b> ({fi(JOURNEY_GATE)} askelta). Portille ehtineet odottavat siellä. <b>Portti aukeaa kauden päättyessä</b>, ja silloin kaikki keijut kulkevat viimeisen osuuden ({fi(JOURNEY_GOAL)} askeleen kohdalle) <b>yhdessä Málagaan</b>. Kukaan ei jää taakse.</p>
       </section>
 
       <section className="card">

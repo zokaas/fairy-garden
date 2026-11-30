@@ -69,7 +69,7 @@ export default async function Loppu({ searchParams }: { searchParams: { avaa?: s
           <div><b>{fi(creativeMins / 60)} h</b><span>luovaa</span></div>
           <div><b>{board.length}</b><span>keijua mukana</span></div>
         </div>
-        <p className="muted">🥂 <b>Pyreneiden portti aukesi, ja kaikki {board.length} keijua saapuivat Espanjaan yhdessä.</b> {atGate} / {board.length} ehti portille omin askelin{leader ? <>, ja eniten matkaa kertyi keijulle <b>{leader.name}</b> ({fi(leader.totalSteps)} askelta)</> : ''}. Kukaan ei jäänyt taakse.</p>
+        <p className="muted">🥂 <b>Pyreneiden portti aukesi, ja kaikki {board.length} keijua saapuivat Málagaan yhdessä.</b> {atGate} / {board.length} ehti portille omin askelin{leader ? <>, ja eniten matkaa kertyi keijulle <b>{leader.name}</b> ({fi(leader.totalSteps)} askelta)</> : ''}. Kukaan ei jäänyt taakse.</p>
       </section>
 
       {prizes.length > 0 && (

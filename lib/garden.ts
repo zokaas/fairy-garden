@@ -145,18 +145,21 @@ export function phaseOf(d = new Date()): Phase {
   return 'dusk';
 }
 
-/** Tie Espanjaan: matka Helsingistä Espanjaan askelilla mitattuna (tarinan mittakaava, ei oikea etäisyys). */
-export const JOURNEY_GOAL = 1_000_000;
-/** Pyreneiden portti: polku päättyy rajaporttiin, joka aukeaa kauden päättyessä, jolloin kaikki ylittävät rajan yhdessä ja saapuvat Espanjaan. */
-export const JOURNEY_GATE = 900_000;
+/** Tie Espanjaan: matka Helsingistä Málagaan. Reitti noudattaa oikeita tiematkoja (noin 4 900 km), ja yksi askel on tarinassa 3,75 m (keijun taikakengät). */
+export const JOURNEY_GOAL = 1_300_000;
+/** Pyreneiden portti: polku päättyy rajaporttiin, joka aukeaa kauden päättyessä, jolloin kaikki ylittävät rajan yhdessä ja saapuvat Málagaan. */
+export const JOURNEY_GATE = 930_000;
 export const STOPS = [
-  { at: 0, emoji: '🇫🇮', name: 'Helsinki' },
-  { at: 130_000, emoji: '🇪🇪', name: 'Tallinna' },
-  { at: 300_000, emoji: '🇵🇱', name: 'Varsova' },
-  { at: 500_000, emoji: '🇩🇪', name: 'Berliini' },
-  { at: 750_000, emoji: '🇫🇷', name: 'Pariisi' },
-  { at: 900_000, emoji: '🚪', name: 'Pyreneiden portti' },
-  { at: 1_000_000, emoji: '🇪🇸', name: 'Espanja' },
+  { at: 0, emoji: '🇫🇮', name: 'Helsinki', km: 0 },
+  { at: 133_000, emoji: '🇸🇪', name: 'Tukholma', km: 500 },
+  { at: 307_000, emoji: '🇩🇰', name: 'Kööpenhamina', km: 1150 },
+  { at: 427_000, emoji: '🇩🇪', name: 'Berliini', km: 1600 },
+  { at: 600_000, emoji: '🇳🇱', name: 'Amsterdam', km: 2250 },
+  { at: 720_000, emoji: '🇫🇷', name: 'Pariisi', km: 2700 },
+  { at: 880_000, emoji: '🍷', name: 'Bordeaux', km: 3300 },
+  { at: 930_000, emoji: '🚪', name: 'Pyreneiden portti', km: 3500 },
+  { at: 1_160_000, emoji: '🇪🇸', name: 'Madrid', km: 4350 },
+  { at: 1_300_000, emoji: '☀️', name: 'Málaga', km: 4875 },
 ] as const;
 
 const NAMES_A = ['Kimalteleva', 'Hulmuava', 'Unelias', 'Utuinen', 'Hurmaava', 'Pilvenhattara', 'Karamellinen', 'Sumuinen', 'Tähtipölyinen', 'Pyörremyrsky'];

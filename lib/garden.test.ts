@@ -114,9 +114,9 @@ assert.deepEqual(parseDays({ values: '0\n0', values2: '7000\n8800' }, '2026-10-1
 import { forecast } from './forecast.ts';
 const f1 = forecast(40_000, '2027-02-08', '2027-05-31')!; // 5 000 / pv -> 190 pv -> ei ehdi portille ennen kisan loppua
 assert.equal(f1.onTrack, false);
-const f2 = forecast(80_000, '2027-02-08', '2027-05-31')!; // 10 000 / pv, portille 900 000: 82 pv -> 1.5.
+const f2 = forecast(80_000, '2027-02-08', '2027-05-31')!; // 10 000 / pv, portille 930 000: 85 pv -> 4.5.
 assert.equal(f2.onTrack, true);
-assert.equal(f2.finish, '2027-05-01');
+assert.equal(f2.finish, '2027-05-04');
 assert.equal(forecast(0, '2027-02-08', '2027-05-31'), null);
 assert.equal(forecast(1_000_000, '2027-02-08', '2027-05-31')!.onTrack, true);
 // askelpisteet lasketaan päivittäin: 2 400 + 2 400 = 0 p, 5 000 + 2 600 = 2 + 1 = 3 p
@@ -144,7 +144,7 @@ assert.deepEqual(parseDays({ values: '7120\n8234', today: '2026-10-20' }, '2026-
 assert.deepEqual(parseDays({ values: '8234', today: 'roskaa' }, '2026-10-14'), [{ day: '2026-10-14', steps: 8234 }]);
 import { JOURNEY_GATE, STOPS } from './garden.ts';
 assert.ok(STOPS.some((x) => x.at === JOURNEY_GATE && x.name === 'Pyreneiden portti'));
-assert.equal(STOPS[STOPS.length - 1].name, 'Espanja');
+assert.equal(STOPS[STOPS.length - 1].name, 'Málaga');
 
 import { HAASTEET, haasteFor, haasteWeeks, haastePoints, haasteProgress, haastePointsTotal } from './haaste.ts';
 assert.equal(haasteWeeks().length, 17);

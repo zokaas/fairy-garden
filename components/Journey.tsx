@@ -42,12 +42,12 @@ export default function Journey({ steps, avatar, stageIdx = 2, note, gateOpen = 
         <span className={`walker ${gateOpen ? 'arriving' : ''}`} style={walkerStyle}><Avatar a={avatar} size={34} stage={stageIdx} /></span>
       </div>
       <p className="muted">
-        {gateOpen ? <>🥂 Portti aukesi, ja saavuit yhdessä muiden kanssa Espanjaan. Kukaan ei jäänyt taakse.</>
-          : atGate ? <>🚪 Olet <b>Pyreneiden portilla</b>. Pyreneiden portti aukeaa {gateDate ?? 'kisan päättyessä'}, ja silloin kaikki saapuvat yhdessä Espanjaan. Odotellessa kukat ja pisteet kasvavat edelleen.</>
+        {gateOpen ? <>🥂 Portti aukesi, ja saavuit yhdessä muiden kanssa Málagaan. Kukaan ei jäänyt taakse.</>
+          : atGate ? <>🚪 Olet <b>Pyreneiden portilla</b>. Pyreneiden portti aukeaa {gateDate ?? 'kisan päättyessä'}, ja silloin kaikki saapuvat yhdessä Málagaan. Odotellessa kukat ja pisteet kasvavat edelleen.</>
           : next ? <>Seuraava etappi: {next.emoji} <b>{next.name}</b>, vielä {(next.at - eff).toLocaleString('fi-FI')} askelta.</> : null}
       </p>
       {note && <p className="muted forecast">{note}</p>}
-      <p className="muted">🚪 Polku päättyy Pyreneiden porttiin, joka aukeaa kisan päättyessä. Silloin kaikki keijut kulkevat viimeisen osuuden yhdessä Espanjaan.</p>
+      <p className="muted">🚪 Polku päättyy Pyreneiden porttiin, joka aukeaa kisan päättyessä. Silloin kaikki keijut kulkevat viimeisen osuuden yhdessä Málagaan.</p>
     </section>
   );
 }
@@ -88,7 +88,7 @@ export function GroupJourney({ fairies, gateOpen = false, gateDate }: { fairies:
         })}
       </div>
       {gateOpen
-        ? <p className="muted">🥂 Portti aukesi ja kaikki {sorted.length} keijua saapuivat yhdessä Espanjaan.</p>
+        ? <p className="muted">🥂 Portti aukesi ja kaikki {sorted.length} keijua saapuivat yhdessä Málagaan.</p>
         : leader && <p className="muted">Kärjessä <b>{leader.name}</b> ({leader.totalSteps.toLocaleString('fi-FI')} askelta){furthest ? <>, viimeisin etappi {furthest.emoji} {furthest.name}</> : null}.{atGate > 0 ? ` ${atGate} keijua odottaa jo portilla.` : ''} Portti aukeaa {gateDate ?? 'kisan päättyessä'}, ja silloin kaikki saapuvat yhdessä.</p>}
       <ol className="plain trail-list">
         {sorted.map((f, i) => {
