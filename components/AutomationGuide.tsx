@@ -2,10 +2,10 @@
 import { useEffect, useState } from 'react';
 
 const STEPS = [
-  { t: 'Avaa Komennot-sovellus', d: 'Napauta alla olevaa nappia, niin Komennot aukeaa. Valitse sitten alhaalta välilehti Automaatio.', ic: '📲' },
-  { t: 'Uusi automaatio: Vuorokaudenaika', d: 'Paina + ja valitse Vuorokaudenaika. Aseta kellonajaksi 21:00 ja toistoksi Päivittäin.', ic: '🕘' },
-  { t: 'Suorita komento: Fairy Garden', d: 'Valitse Suorita komento ja sitten Fairy Garden.', ic: '🧚' },
-  { t: 'Suorita heti', d: 'Valitse Suorita heti (ei “Kysy ennen suorittamista”) ja paina Valmis.', ic: '✅' },
+  { t: 'Avaa Komennot ja valitse Automaatio', d: 'Napauta alla olevaa nappia. Valitse Komennot-sovelluksen alareunasta Automaatio ja paina +.', ic: '📲' },
+  { t: 'Vuorokaudenaika: 21:00, päivittäin', d: 'Valitse Vuorokaudenaika, aseta aika 21:00 ja toisto Päivittäin. Paina Seuraava.', ic: '🕘' },
+  { t: 'Suorita komento: Fairy Garden', d: 'Valitse Suorita komento ja sitten Fairy Garden. Paina Seuraava.', ic: '🧚' },
+  { t: 'Suorita heti ja Valmis', d: 'Valitse Suorita heti (ei “Kysy ennen suorittamista”) ja paina Valmis.', ic: '✅' },
 ];
 const KEY = 'fg_auto_steps';
 
@@ -26,14 +26,10 @@ export default function AutomationGuide() {
   const count = done.filter(Boolean).length;
   const all = count === STEPS.length;
   return (
-    <section className={`card ${all ? 'quests all' : 'nudge'}`}>
-      <h2>🤖 Automaattinen synkka (suositus)</h2>
-      {all ? (
-        <p><b>Valmis! 🎉</b> iPhone synkkaa nyt itse joka ilta. Voit tehdä saman toiselle kellonajalle (esim. 07:00), niin synkka onnistuu varmemmin.</p>
-      ) : (
-        <p>Kun tämä on tehty, sinun ei tarvitse enää synkata itse. Kestää minuutin ja tehdään vain kerran. Merkitse askeleet tehdyiksi sitä mukaa kun etenet ({count}/{STEPS.length}).</p>
-      )}
-      <a className="btn" href="shortcuts://" style={{ marginBottom: 10 }}>Avaa Komennot-sovellus</a>
+    <details className="card nudge optional">
+      <summary><b>🤖 Valinnainen: synkkaa myös ilman sovelluksen avausta</b>{all && ' ✓'}</summary>
+      <p className="muted" style={{ marginTop: 10 }}>{all ? 'Valmis! iPhone synkkaa nyt itse joka ilta.' : `Ei pakollinen: sovellus synkkaa jo, kun sen avaa. Tällä iPhone synkkaa myös silloin, kun et avaa sovellusta. Kestää minuutin, tehdään kerran (${count}/${STEPS.length}).`}</p>
+      <a className="btn" href="shortcuts://" style={{ margin: '4px 0 10px' }}>Avaa Komennot-sovellus</a>
       <ol className="onboard">
         {STEPS.map((s, i) => (
           <li key={s.t} className={done[i] ? 'done' : ''}>
@@ -42,7 +38,7 @@ export default function AutomationGuide() {
           </li>
         ))}
       </ol>
-      <p className="muted">Miksi käsin? iOS ei salli automaation asentamista linkistä, vaan jokainen tekee sen itse omaan puhelimeensa. Jos puhelin on lukittu tai virransäästö päällä, iOS voi ohittaa ajon, mutta sovelluksen avaaminen synkkaa joka tapauksessa.</p>
-    </section>
+      <p className="muted">Automaatiota ei voi asentaa linkistä, koska iOS ei salli sitä: jokainen tekee sen omaan puhelimeensa. Jos puhelin on lukittu tai virransäästö päällä, iOS voi ohittaa ajon, mutta sovelluksen avaus synkkaa silti.</p>
+    </details>
   );
 }

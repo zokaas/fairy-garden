@@ -87,3 +87,5 @@ h2 { color: var(--pink); }
 .pick-btn span { flex: 1; } .pick-btn i { font-style: normal; color: var(--pink); }
 .pick-btn:active { transform: scale(.98); background: var(--surface-2); }
 .pick-btn .avatar { flex: none; }
+
+details.optional > summary { cursor: pointer; list-style: none; } details.optional > summary::-webkit-details-marker { display: none; } details.optional[open] > summary { margin-bottom: 4px; }

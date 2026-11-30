@@ -30,7 +30,7 @@ export default async function ShortcutGuide() {
       <section className={`card ${working ? 'quests all' : ''}`}>
         <h2>Tila</h2>
         {working ? (
-          <p><b>Synkka toimii.</b> Viimeksi synkattu {ago(me?.lastSync ?? null)}. Tarkista silti, että automaattinen synkka on tehty (kortti alla).</p>
+          <p><b>Synkka toimii.</b> Viimeksi synkattu {ago(me?.lastSync ?? null)}. Askeleet synkataan itsestään aina, kun avaat sovelluksen.</p>
         ) : (
           <p><b>Ei vielä synkattu.</b> Tee alla olevat vaiheet. Kun ensimmäinen synkka onnistuu, tämä kortti muuttuu.</p>
         )}
@@ -56,7 +56,7 @@ export default async function ShortcutGuide() {
               <AutoSyncToggle />
               <span className="muted"> Sovellus synkkaa itse aina kun avaat sen kotivalikosta.</span>
             </li>
-            <li><b>Automaatio</b>: katso kortti <i>Automaattinen synkka</i> ylempänä. Sen jälkeen iPhone synkkaa itse.</li>
+            <li><b>Valmis.</b> Sovellus synkkaa itsestään, kun avaat sen. Halutessasi voit lisäksi tehdä valinnaisen automaation (kortti ylempänä).</li>
           </ol>
         </section>
       ) : (
