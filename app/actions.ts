@@ -8,7 +8,6 @@ import { db } from '@/lib/db';
 import { CREATIVE, SPORTS, dayBefore, helsinkiDay, inContest, isDay, loggableDays } from '@/lib/garden';
 import { AVATAR_BGS, AVATAR_EMOJIS } from '@/lib/avatar';
 import { loadGarden } from '@/lib/data';
-import { hashPin, verifyPin } from '@/lib/pin';
 import { announceAchievements } from '@/lib/announce';
 import { MANUAL_STEPS_MAX } from '@/lib/manual';
 
@@ -18,39 +17,27 @@ function setSession(token: string) {
   cookies().set(COOKIE, token, { httpOnly: true, secure: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365, path: '/' });
 }
 
+/** Uusi keiju: vain nimi (porukka on yksityinen, joten salasanaa ei kysytä). Sama nimi ei voi olla kahdesti. */
 export async function join(formData: FormData) {
   const name = String(formData.get('name') ?? '').trim().slice(0, 30);
-  const pin = String(formData.get('pin') ?? '');
   if (!name) redirect('/?virhe=nimi');
-  if (pin.length < 4) redirect('/?virhe=salasana');
   const supabase = db();
-  // Sama nimi (isoilla/pienillä kirjaimilla ei väliä) ei voi olla kahdesti: silloin kirjaudutaan, ei luoda uutta.
   const { data: all } = await supabase.from('fairies').select('name');
   if ((all ?? []).some((f) => f.name.toLowerCase() === name.toLowerCase())) redirect('/?virhe=olemassa');
   const token = randomBytes(18).toString('base64url');
-  const { error } = await supabase.from('fairies').insert({ name, token, pin_hash: hashPin(pin) });
+  const { error } = await supabase.from('fairies').insert({ name, token });
   if (error) redirect(`/?virhe=tallennus&d=${encodeURIComponent(error.message.slice(0, 120))}`);
   bustData();
   setSession(token);
   redirect('/profiili?uusi=1');
 }
 
-/** Kirjautuminen nimellä ja salasanalla (uusi laite, toinen selain tai kotinäytön sovellus). */
-export async function login(formData: FormData) {
-  const name = String(formData.get('name') ?? '').trim();
-  const pin = String(formData.get('pin') ?? '');
-  if (!name || pin.length < 4) redirect('/?kirjaudu=1&virhe=salasana');
-  const supabase = db();
-  const { data: all } = await supabase.from('fairies').select('id, name, token, pin_hash');
-  const f = (all ?? []).find((x) => x.name.toLowerCase() === name.toLowerCase());
-  if (!f) redirect('/?kirjaudu=1&virhe=eiloydy');
-  if (!f.pin_hash) {
-    // Vanha tunnus ilman salasanaa: ensimmäinen kirjautuja asettaa salasanan.
-    await supabase.from('fairies').update({ pin_hash: hashPin(pin) }).eq('id', f.id);
-  } else if (!verifyPin(pin, f.pin_hash)) {
-    redirect('/?kirjaudu=1&virhe=vaara');
-  }
-  setSession(f.token);
+/** Kirjautuminen: valitaan oma nimi listasta (uusi laite, toinen selain tai kotinäytön sovellus). Ei salasanaa. */
+export async function pickFairy(formData: FormData) {
+  const id = String(formData.get('id') ?? '');
+  const { data: f } = await db().from('fairies').select('token').eq('id', id).maybeSingle();
+  if (!f?.token) redirect('/?virhe=eiloydy');
+  setSession(f.token as string);
   redirect('/');
 }
 

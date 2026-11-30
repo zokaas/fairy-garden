@@ -9,7 +9,7 @@ import Ticker from '@/components/Ticker';
 import Avatar from '@/components/Avatar';
 import NameDice from '@/components/NameDice';
 import { BADGES } from '@/lib/badges';
-import { addManualSteps, join, login } from './actions';
+import { addManualSteps, join, pickFairy } from './actions';
 import { MANUAL_STEPS_MAX } from '@/lib/manual';
 import Countdown from '@/components/Countdown';
 import { getContest } from '@/lib/contest';
@@ -22,7 +22,7 @@ import SyncButton from '@/components/SyncButton';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Home({ searchParams }: { searchParams: { kausi?: string; portti?: string; ok?: string; virhe?: string; synkattu?: string; kirjaudu?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string; kohde?: string; bileet?: string } }) {
+export default async function Home({ searchParams }: { searchParams: { kausi?: string; portti?: string; ok?: string; virhe?: string; synkattu?: string; uusi?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string; kohde?: string; bileet?: string } }) {
   const [{ board: fullBoard, me: realMe }, raw, contest] = await Promise.all([loadGarden(), loadRaw(), getContest()]);
   // Passiiviset (ei synkannut 4 päivään) piilotetaan listoista; oma rivi näkyy aina.
   const board = visibleBoard(fullBoard);
@@ -38,41 +38,47 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
   const phase: Phase = admin && ['night', 'dawn', 'day', 'dusk'].includes(searchParams.aika ?? '') ? (searchParams.aika as Phase) : phaseOf();
   const errs: Record<string, string> = {
     nimi: 'Kirjoita keijun nimi.',
-    salasana: 'Salasanassa pitää olla vähintään 4 merkkiä.',
-    olemassa: 'Tämä nimi on jo käytössä. Jos se on sinun, kirjaudu sisään alta.',
+    olemassa: 'Tämä nimi on jo käytössä. Jos se on sinun, valitse se listasta.',
     eiloydy: 'Tällä nimellä ei löytynyt keijua.',
-    vaara: 'Väärä salasana.',
     tallennus: 'Jokin meni pieleen, yritä uudelleen.',
   };
   const errMsg = searchParams.virhe ? errs[searchParams.virhe] ?? errs.tallennus : null;
-  const showLogin = !!searchParams.kirjaudu || searchParams.virhe === 'olemassa';
+  const showNew = !!searchParams.uusi && searchParams.virhe !== 'olemassa' || searchParams.virhe === 'nimi';
 
   if (!me) {
     return (
       <>
+        <style>{'.tabs,.pp-wrap,.profile-btn{display:none!important}'}</style>
         <Postcard name="Tervetuloa" href={null} avatar={{ avatarEmoji: '💃🏼', avatarBg: 'linear-gradient(135deg,#ff7849,#ff4d7d)', avatarPath: null }} stageIdx={2} totalSteps={0} phase={phase} dateLabel={`${Number(helsinkiDay().slice(8))}.${Number(helsinkiDay().slice(5, 7))}.`} />
         <h1>💯 Tie Espanjaan</h1>
         <p className="sub">Porukan reissukunto: kävele ja liiku Espanjaan asti!</p>
         <Countdown to={contest.end} />
         {errMsg && <p className="err">{errMsg}{searchParams.d && <><br /><small>{searchParams.d}</small></>}</p>}
-        {!showLogin ? (
+        {fullBoard.length > 0 && !showNew && (
+          <section className="card pick">
+            <h2>Kuka sinä olet?</h2>
+            <p className="muted">Napauta omaa nimeäsi, niin pääset sisään. Salasanaa ei tarvita.</p>
+            <ul className="plain pick-list">
+              {fullBoard.map((b) => (
+                <li key={b.id}>
+                  <form action={pickFairy}>
+                    <input type="hidden" name="id" value={b.id} />
+                    <button className="pick-btn"><Avatar a={b} size={36} stage={b.stageIdx} /><span>{b.name}</span><i aria-hidden>→</i></button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+            <p className="muted" style={{ textAlign: 'center', margin: '8px 0 0' }}><Link href="/?uusi=1">En ole listalla: uusi keiju →</Link></p>
+          </section>
+        )}
+        {(fullBoard.length === 0 || showNew) && (
           <form action={join} className="card">
             <h2>Liity porukkaan</h2>
-            <input id="nm" name="name" placeholder="Keijun nimi" maxLength={30} required autoComplete="username" />
+            <input id="nm" name="name" placeholder="Nimi" maxLength={30} required autoComplete="off" />
             <NameDice inputId="nm" />
-            <input name="pin" type="password" placeholder="Salasana (väh. 4 merkkiä)" minLength={4} required autoComplete="new-password" />
-            <p className="muted">Salasanalla pääset sisään myös toiselta puhelimelta tai kotinäytön sovelluksesta.</p>
-            <button className="btn">Istuta siemen </button>
-            <p className="muted" style={{ textAlign: 'center' }}><Link href="/?kirjaudu=1">Minulla on jo keiju →</Link></p>
-          </form>
-        ) : (
-          <form action={login} className="card">
-            <h2>Kirjaudu sisään</h2>
-            <input name="name" placeholder="Keijun nimi" maxLength={30} required autoComplete="username" />
-            <input name="pin" type="password" placeholder="Salasana" minLength={4} required autoComplete="current-password" />
-            <p className="muted">Vanha tunnus ilman salasanaa? Kirjoita nimi ja keksi uusi salasana, niin se tallentuu.</p>
-            <button className="btn">Kirjaudu</button>
-            <p className="muted" style={{ textAlign: 'center' }}><Link href="/">Uusi keiju →</Link></p>
+            <p className="muted">Nimi näkyy muille. Voit vaihtaa sen ja kuvasi profiilissa.</p>
+            <button className="btn">Liity</button>
+            {fullBoard.length > 0 && <p className="muted" style={{ textAlign: 'center' }}><Link href="/">Olen jo listalla →</Link></p>}
           </form>
         )}
         <section className="card how">
