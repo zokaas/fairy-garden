@@ -185,3 +185,14 @@ assert.equal(rep.find((r) => r.stop.name === 'Berliini')!.first!.fairies[0].id, 
 assert.deepEqual(rep.find((r) => r.stop.name === 'Berliini')!.here.map((f) => f.id), ['a', 'b']);
 assert.equal(rep.find((r) => r.stop.name === 'Tukholma')!.here.length, 0);
 console.log('arrivals: ok');
+import { heavySportDays } from './review.ts';
+const hv = heavySportDays([
+  { fairy_id: 'x', day: '2027-03-01', sport: 'Pyöräily', minutes: 120 },
+  { fairy_id: 'x', day: '2027-03-01', sport: 'Uinti', minutes: 60 },
+  { fairy_id: 'x', day: '2027-03-01', sport: 'Kiipeily', minutes: 120 },
+  { fairy_id: 'y', day: '2027-03-01', sport: 'Kiipeily', minutes: 240 },
+]);
+assert.equal(hv.length, 1);
+assert.equal(hv[0].fairyId, 'x');
+assert.equal(hv[0].pts, 8);
+console.log('review: ok');
