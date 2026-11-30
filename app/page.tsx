@@ -130,7 +130,6 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
         avatar={me}
         stageIdx={stageIdx}
         totalSteps={admin && searchParams.kohde ? (STOPS.find((x) => x.name === searchParams.kohde)?.at ?? me.totalSteps) : me.totalSteps}
-        gateOpen={contest.over || (admin && !!searchParams.portti)}
         phase={phase}
         dateLabel={`${Number(helsinkiDay().slice(8))}.${Number(helsinkiDay().slice(5, 7))}.`}
         mates={admin && searchParams.kohde ? (searchParams.bileet ? board.filter((b) => !b.mine).slice(0, 3) : []) : contest.over ? [] : board.filter((b) => !b.mine && b.hasSteps && stopOf(b.totalSteps).here.name === stopOf(me.totalSteps).here.name && stopOf(me.totalSteps).here.at > 0)}
@@ -213,7 +212,7 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
 
 
 
-      {me.hasSteps && <Journey steps={me.totalSteps} avatar={me} stageIdx={stageIdx} gateOpen={contest.over || (admin && !!searchParams.portti)} gateDate={new Date(contest.end).toLocaleDateString('fi-FI', { timeZone: 'Europe/Helsinki', day: 'numeric', month: 'numeric' })} note={forecast(me.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />}
+      {me.hasSteps && <Journey steps={me.totalSteps} avatar={me} stageIdx={stageIdx} note={forecast(me.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />}
 
       <Passport stamps={me.flowers} todayDone={me.today >= me.goal.todayTarget} hasSteps={me.hasSteps} id={me.id} />
       <section className="card">

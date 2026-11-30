@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { getContest } from '@/lib/contest';
-import { CONTEST_START, CREATIVE_WEEK_CAP, GROWTH, INACTIVE_DAYS, JOURNEY_GATE, JOURNEY_GOAL, LOG_BACK_DAYS, STEPS_PER_POINT } from '@/lib/garden';
+import { CONTEST_START, CREATIVE_WEEK_CAP, GROWTH, INACTIVE_DAYS, JOURNEY_GOAL, LOG_BACK_DAYS, STEPS_PER_POINT } from '@/lib/garden';
 import { WEEK_GOAL } from '@/lib/weekly';
 import { HAASTE_MAX_PTS } from '@/lib/haaste';
 import { MANUAL_STEPS_MAX } from '@/lib/manual';
@@ -56,8 +56,8 @@ export default async function Ohje() {
 
       <section className="card">
         <h2>🇪🇸 Tie Espanjaan</h2>
-        <p>Askeleesi vievät sinut matkalla Helsingistä (🇫🇮) Tukholman, Kööpenhaminan, Berliinin, Amsterdamin, Pariisin ja Bordeaux'n kautta Espanjaan ja Málagaan (☀️). Reitti on oikea, noin 4 900 km. Keijun taikakengillä yksi askel on 3,75 metriä.</p>
-        <p>Polku päättyy <b>Pyreneiden porttiin</b> ({fi(JOURNEY_GATE)} askelta). Portille ehtineet odottavat siellä. <b>Portti aukeaa kauden päättyessä</b>, ja silloin kaikki keijut kulkevat viimeisen osuuden ({fi(JOURNEY_GOAL)} askeleen kohdalle) <b>yhdessä Málagaan</b>. Kukaan ei jää taakse.</p>
+        <p>Askeleesi vievät sinut matkalla Helsingistä (🇫🇮) Tukholman, Kööpenhaminan, Berliinin, Amsterdamin, Pariisin, Bordeaux'n ja Madridin kautta Málagaan (☀️). Reitti on oikea, noin 4 900 km. Keijun taikakengillä yksi askel on 3,75 metriä.</p>
+        <p>Matka päättyy <b>Málagaan</b> ({fi(JOURNEY_GOAL)} askeleen kohdalla). <b>Ensimmäinen perillä</b> saa Tienraivaaja-merkin. Jokaisessa kaupungissa voi olla bileet: kun useampi keiju on samassa kaupungissa, kortti syttyy neonbileiksi. Kaikki eivät välttämättä ehdi perille, mutta matka ja pisteet ratkaisevat kisan.</p>
       </section>
 
       <section className="card">

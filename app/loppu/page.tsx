@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { loadGarden } from '@/lib/data';
-import { fp, JOURNEY_GATE } from '@/lib/garden';
+import { fp, JOURNEY_GOAL } from '@/lib/garden';
 import { awards } from '@/lib/awards';
 import { getContest } from '@/lib/contest';
 import { km } from '@/lib/stats';
@@ -28,7 +28,7 @@ export default async function Loppu({ searchParams }: { searchParams: { avaa?: s
   const creativeMins = total((b) => b.creativeMins);
   const sessions = total((b) => b.workouts);
   const leader = [...board].sort((a, b) => b.totalSteps - a.totalSteps)[0];
-  const atGate = board.filter((b) => b.totalSteps >= JOURNEY_GATE).length;
+  const arrivedN = board.filter((b) => b.totalSteps >= JOURNEY_GOAL).length;
   const myRank = me ? board.findIndex((b) => b.id === me.id) + 1 : 0;
   const preview = !contest.over;
 
@@ -69,7 +69,7 @@ export default async function Loppu({ searchParams }: { searchParams: { avaa?: s
           <div><b>{fi(creativeMins / 60)} h</b><span>luovaa</span></div>
           <div><b>{board.length}</b><span>keijua mukana</span></div>
         </div>
-        <p className="muted">🥂 <b>Pyreneiden portti aukesi, ja kaikki {board.length} keijua saapuivat Málagaan yhdessä.</b> {atGate} / {board.length} ehti portille omin askelin{leader ? <>, ja eniten matkaa kertyi keijulle <b>{leader.name}</b> ({fi(leader.totalSteps)} askelta)</> : ''}. Kukaan ei jäänyt taakse.</p>
+        <p className="muted">🥂 <b>{arrivedN} / {board.length} keijua ehti Málagaan omin askelin</b>{leader ? <>, ja eniten matkaa kertyi keijulle <b>{leader.name}</b> ({fi(leader.totalSteps)} askelta)</> : ''}.</p>
       </section>
 
       {prizes.length > 0 && (
