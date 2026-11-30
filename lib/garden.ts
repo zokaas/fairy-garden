@@ -14,14 +14,14 @@ export type Kind = 'urheilu' | 'luova';
 /** Laji kuuluu luoviin harrastuksiin tai (oletuksena) urheiluun. */
 export const kindOf = (sport: string): Kind => ((CREATIVE as readonly string[]).includes(sport) ? 'luova' : 'urheilu');
 
-/** Puutarhan palkinnot aukeavat kukkamäärän mukaan (ei erillisiä tasoja). Indeksi 0..5 kertoo montako porrasta on avattu. */
+/** Matkamuistot aukeavat leimamäärän mukaan (ei erillisiä tasoja). Indeksi 0..5 kertoo montako porrasta on avattu. */
 export const GROWTH = [0, 8, 22, 48, 80, 110] as const;
 export const UNLOCKS = [
-  { at: 8, text: 'Keijusi kasvaa 🌱' },
-  { at: 22, text: 'Sienet puutarhaan 🍄' },
-  { at: 48, text: 'Mökki puutarhaan 🏡' },
-  { at: 80, text: 'Sateenkaari 🌈' },
-  { at: 110, text: 'Linna ja kruunu 🏰👑' },
+  { at: 8, text: 'Aurinkolasit 🕶️' },
+  { at: 22, text: 'Sangria 🍹' },
+  { at: 48, text: 'Flamencohame 💃' },
+  { at: 80, text: 'Diskopallo 🪩' },
+  { at: 110, text: 'Kultainen passi 👑' },
 ] as const;
 export function growthIdx(flowers: number): number {
   let idx = 0;

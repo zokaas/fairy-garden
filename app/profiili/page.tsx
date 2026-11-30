@@ -15,7 +15,7 @@ export default async function Profiili({ searchParams }: { searchParams: { uusi?
   return (
     <>
       <h1>{uusi ? 'Valitse oma keijusi' : 'Profiili'}</h1>
-      <p className="sub">{uusi ? 'Voit vaihtaa tämän myöhemmin.' : 'Avatar, ulkoasu ja ilmoitukset. Avatar näkyy puutarhassa ja kärkilistalla.'}</p>
+      <p className="sub">{uusi ? 'Voit vaihtaa tämän myöhemmin.' : 'Avatar, ulkoasu ja ilmoitukset. Avatar näkyy postikortissa, kartalla ja kärkilistalla.'}</p>
       {searchParams.ok && <p className="toast">Tallennettu 🌸</p>}
 
       {!uusi && <p className="muted">Näyttönimi näkyy muille. Kirjaudut sisään aina nimellä <b>{me.loginName}</b>, vaikka vaihtaisit näyttönimen.</p>}
@@ -32,7 +32,7 @@ export default async function Profiili({ searchParams }: { searchParams: { uusi?
         <>
           <section className="card">
             <h2>Profiilisi</h2>
-            <p className="muted">Näin muut näkevät sinut: puutarha, tavoitteet, päivät ja merkit.</p>
+            <p className="muted">Näin muut näkevät sinut: passi, tavoitteet, päivät ja merkit.</p>
             <a className="btn ghost" href={`/keiju/${me.id}`}>Katso profiilisi</a>
           </section>
           <section className="card">

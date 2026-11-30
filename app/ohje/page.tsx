@@ -49,9 +49,9 @@ export default async function Ohje() {
       </section>
 
       <section className="card">
-        <h2>🌸 Kukat ja puutarha</h2>
-        <p>Jokainen päivä, jolloin askeltavoite täyttyy, kasvattaa puutarhaasi <b>yhden kukan</b>: tavoite on <b>{fi(WEEK_GOAL.stepsRestDay)} askelta</b>, tai <b>{fi(WEEK_GOAL.stepsSportDay)}</b> jos kirjasit samalle päivälle urheilua. Joka täysi 10 000 askelta tavoitteen yli tuo <b>lisäkukan</b> (20 000 askelta = 2 kukkaa).</p>
-        <p>Kukat eivät anna pisteitä, vaan kasvattavat puutarhaasi ja avaavat palkintoja ({GROWTH.slice(1).join(', ')} kukalla). Puutarha muuttuu kalenterin mukaan talvesta kevääseen.</p>
+        <h2>🛂 Leimat ja passi</h2>
+        <p>Jokainen päivä, jolloin askeltavoite täyttyy, tuo passiisi <b>yhden leiman</b>: tavoite on <b>{fi(WEEK_GOAL.stepsRestDay)} askelta</b>, tai <b>{fi(WEEK_GOAL.stepsSportDay)}</b> jos kirjasit samalle päivälle urheilua. Joka täysi 10 000 askelta tavoitteen yli tuo <b>lisäleiman</b> (20 000 askelta = 2 leimaa).</p>
+        <p>Leimat eivät anna pisteitä, vaan täyttävät passiasi ja avaavat matkamuistoja ({GROWTH.slice(1).join(', ')} leimalla): aurinkolasit, sangria, flamencohame, diskopallo ja kultainen passi.</p>
       </section>
 
       <section className="card">

@@ -43,7 +43,7 @@ export default function AvatarEditor({ initial, stage, photoPath, photoVer, isNe
         <div className="ed-big"><Avatar a={preview} size={124} stage={stage} /></div>
         <div className="ed-small">
           <div><Avatar a={preview} size={40} stage={stage} /><small>listassa</small></div>
-          <div><Avatar a={preview} size={64} stage={stage} /><small>puutarhassa</small></div>
+          <div><Avatar a={preview} size={64} stage={stage} /><small>passissa</small></div>
         </div>
         <div className="ed-actions">
           <button type="button" className="btn ghost ed-rand" onClick={randomize}>Yllätä minut</button>

@@ -45,8 +45,8 @@ export default async function Paivat({ searchParams }: { searchParams: { nakyma?
     const sportNames = [...new Set(sport.map((x) => x.sport))].join(', ');
     const creativeNames = [...new Set(creative.map((x) => x.sport))].join(', ');
     const parts: string[] = [];
-    if (!(steps >= target) && day === today) parts.push(`Vielä ${fi(target - steps)} askelta kukkaan`);
-    else if (!(steps >= target) && steps > 0) parts.push(`kukka jäi ${fi(target - steps)} askeleen päähän`);
+    if (!(steps >= target) && day === today) parts.push(`Vielä ${fi(target - steps)} askelta leimaan`);
+    else if (!(steps >= target) && steps > 0) parts.push(`leima jäi ${fi(target - steps)} askeleen päähän`);
     if (stepPoints(steps) > 0) parts.push(`${stepPoints(steps)} p askelista`);
     if (sportMins > 0) parts.push(`💪 ${sportNames} ${sportMins} min · ${String(sportPointsOf(sport)).replace('.', ',')} p`);
     const cMins = creative.reduce((a, x) => a + x.minutes, 0);
@@ -77,7 +77,7 @@ export default async function Paivat({ searchParams }: { searchParams: { nakyma?
       <section className="card">
         <div className="tiles">
           <div><b>{fi(totalSteps)}</b><span>askelta yhteensä</span></div>
-          <div><b>{flowers}</b><span>kukkaa 🌸</span></div>
+          <div><b>{flowers}</b><span>leimaa 🛂</span></div>
           <div><b>{fi(avg)}</b><span>ka. päivässä</span><small>täydet päivät</small></div>
           <div><b>{fi(best.steps)}</b><span>paras päivä</span><small>{dm(best.day)}</small></div>
         </div>
@@ -88,13 +88,13 @@ export default async function Paivat({ searchParams }: { searchParams: { nakyma?
         const wFlowers = w.rows.reduce((a, r) => a + r.flowerN, 0);
         return (
           <section key={w.wk} className="card">
-            <h2>Viikko {dm(w.wk)}<small className="muted" style={{ marginLeft: 8 }}>{fi(total)} askelta{wFlowers > 0 ? ` · 🌸 ${wFlowers}` : ''}</small></h2>
+            <h2>Viikko {dm(w.wk)}<small className="muted" style={{ marginLeft: 8 }}>{fi(total)} askelta{wFlowers > 0 ? ` · 🛂 ${wFlowers}` : ''}</small></h2>
             <ul className="daylist">
               {w.rows.map((r) => (
                 <li key={r.day} className={r.day === today ? 'today' : ''}>
                   <span className="dl-d"><b>{wdOf(r.day)}</b> {dm(r.day)}{r.day === today && <small> tänään</small>}</span>
                   <span className="dl-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, (r.steps / r.target) * 100)}%` }} className={r.flower ? 'ok' : ''} /></span>
-                  <span className="dl-s"><b>{fi(r.steps)}</b>{manual.has(`${me.id}|${r.day}`) ? ' ✏️' : ''}{r.flowerN > 0 ? ` ${'🌸'.repeat(Math.min(r.flowerN, 4))}${r.flowerN > 4 ? `×${r.flowerN}` : ''}` : ''}</span>
+                  <span className="dl-s"><b>{fi(r.steps)}</b>{manual.has(`${me.id}|${r.day}`) ? ' ✏️' : ''}{r.flowerN > 0 ? ` ${'🛂'.repeat(Math.min(r.flowerN, 4))}${r.flowerN > 4 ? `×${r.flowerN}` : ''}` : ''}</span>
                   <span className="dl-x">{r.parts.length ? r.parts.join(' · ') : <span className="muted">{r.day === today ? 'ei vielä kirjauksia' : 'ei kirjauksia'}</span>}</span>
                 </li>
               ))}
@@ -102,7 +102,7 @@ export default async function Paivat({ searchParams }: { searchParams: { nakyma?
           </section>
         );
       })}
-      <p className="muted">✏️ = käsin kirjattu. Palkki täyttyy päivän tavoitteeseen (10 000 askelta, urheilupäivänä 7 000). 🌸 = päivän kukka, ja jokainen täysi 10 000 askelta tavoitteen yli tuo lisäkukan.</p>
+      <p className="muted">✏️ = käsin kirjattu. Palkki täyttyy päivän tavoitteeseen (10 000 askelta, urheilupäivänä 7 000). 🛂 = päivän leima, ja jokainen täysi 10 000 askelta tavoitteen yli tuo lisäleiman.</p>
       <Link className="btn ghost" href="/tilastot">Tilastot</Link>
     </>
   );
