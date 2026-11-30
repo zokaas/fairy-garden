@@ -9,7 +9,7 @@ assert.equal(growthIdx(0), 0);
 assert.equal(growthIdx(7), 0);
 assert.equal(growthIdx(8), 1);
 assert.equal(growthIdx(35), 2);
-assert.equal(growthIdx(130), 5);
+assert.equal(growthIdx(110), 5);
 assert.equal(helsinkiDay(new Date('2026-11-28T22:30:00Z')), '2026-11-29');
 assert.ok(isDay('2026-10-09'));
 assert.ok(!isDay('9.10.2026'));
@@ -114,9 +114,9 @@ assert.deepEqual(parseDays({ values: '0\n0', values2: '7000\n8800' }, '2026-10-1
 import { forecast } from './forecast.ts';
 const f1 = forecast(40_000, '2027-02-08', '2027-05-31')!; // 5 000 / pv -> 190 pv -> ei ehdi portille ennen kisan loppua
 assert.equal(f1.onTrack, false);
-const f2 = forecast(80_000, '2027-02-08', '2027-05-31')!; // 10 000 / pv, portille 990 000: 91 pv -> 10.5.
+const f2 = forecast(80_000, '2027-02-08', '2027-05-31')!; // 10 000 / pv, portille 900 000: 82 pv -> 1.5.
 assert.equal(f2.onTrack, true);
-assert.equal(f2.finish, '2027-05-10');
+assert.equal(f2.finish, '2027-05-01');
 assert.equal(forecast(0, '2027-02-08', '2027-05-31'), null);
 assert.equal(forecast(1_000_000, '2027-02-08', '2027-05-31')!.onTrack, true);
 // askelpisteet lasketaan päivittäin: 2 400 + 2 400 = 0 p, 5 000 + 2 600 = 2 + 1 = 3 p

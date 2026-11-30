@@ -15,13 +15,13 @@ export type Kind = 'urheilu' | 'luova';
 export const kindOf = (sport: string): Kind => ((CREATIVE as readonly string[]).includes(sport) ? 'luova' : 'urheilu');
 
 /** Puutarhan palkinnot aukeavat kukkamäärän mukaan (ei erillisiä tasoja). Indeksi 0..5 kertoo montako porrasta on avattu. */
-export const GROWTH = [0, 8, 26, 58, 94, 130] as const;
+export const GROWTH = [0, 8, 22, 48, 80, 110] as const;
 export const UNLOCKS = [
   { at: 8, text: 'Keijusi kasvaa 🌱' },
-  { at: 26, text: 'Sienet puutarhaan 🍄' },
-  { at: 58, text: 'Mökki puutarhaan 🏡' },
-  { at: 94, text: 'Sateenkaari 🌈' },
-  { at: 130, text: 'Linna ja kruunu 🏰👑' },
+  { at: 22, text: 'Sienet puutarhaan 🍄' },
+  { at: 48, text: 'Mökki puutarhaan 🏡' },
+  { at: 80, text: 'Sateenkaari 🌈' },
+  { at: 110, text: 'Linna ja kruunu 🏰👑' },
 ] as const;
 export function growthIdx(flowers: number): number {
   let idx = 0;
@@ -146,17 +146,17 @@ export function phaseOf(d = new Date()): Phase {
 }
 
 /** Tie Espanjaan: matka Helsingistä Espanjaan askelilla mitattuna (tarinan mittakaava, ei oikea etäisyys). */
-export const JOURNEY_GOAL = 1_100_000;
+export const JOURNEY_GOAL = 1_000_000;
 /** Pyreneiden portti: polku päättyy rajaporttiin, joka aukeaa kauden päättyessä, jolloin kaikki ylittävät rajan yhdessä ja saapuvat Espanjaan. */
-export const JOURNEY_GATE = 990_000;
+export const JOURNEY_GATE = 900_000;
 export const STOPS = [
   { at: 0, emoji: '🇫🇮', name: 'Helsinki' },
-  { at: 140_000, emoji: '🇪🇪', name: 'Tallinna' },
-  { at: 330_000, emoji: '🇵🇱', name: 'Varsova' },
-  { at: 550_000, emoji: '🇩🇪', name: 'Berliini' },
-  { at: 820_000, emoji: '🇫🇷', name: 'Pariisi' },
-  { at: 990_000, emoji: '🚪', name: 'Pyreneiden portti' },
-  { at: 1_100_000, emoji: '🇪🇸', name: 'Espanja' },
+  { at: 130_000, emoji: '🇪🇪', name: 'Tallinna' },
+  { at: 300_000, emoji: '🇵🇱', name: 'Varsova' },
+  { at: 500_000, emoji: '🇩🇪', name: 'Berliini' },
+  { at: 750_000, emoji: '🇫🇷', name: 'Pariisi' },
+  { at: 900_000, emoji: '🚪', name: 'Pyreneiden portti' },
+  { at: 1_000_000, emoji: '🇪🇸', name: 'Espanja' },
 ] as const;
 
 const NAMES_A = ['Kimalteleva', 'Hulmuava', 'Unelias', 'Utuinen', 'Hurmaava', 'Pilvenhattara', 'Karamellinen', 'Sumuinen', 'Tähtipölyinen', 'Pyörremyrsky'];
