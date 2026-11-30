@@ -134,7 +134,7 @@ export async function remindFairy(formData: FormData) {
   const row = (await watchRows()).find((r) => r.fairy.id === id);
   if (!row) return;
   const { sendPush } = await import('@/lib/push');
-  const body = row.missing.length ? `Askeleet puuttuvat päiviltä ${row.missing.map(dm).join(', ')}. Avaa sovellus ja paina Synkkaa askeleet nyt.` : 'Muista synkata askeleesi. Avaa sovellus ja paina Synkkaa askeleet nyt.';
+  const body = row.missing.length ? `Askeleet puuttuvat päiviltä ${row.missing.map(dm).join(', ')}. Avaa sovellus ja paina Synkkaa askeleet nyt. Automaattinen synkka (Askelten synkka -sivu) hoitaa tämän jatkossa itse.` : 'Muista synkata askeleesi. Avaa sovellus ja paina Synkkaa askeleet nyt. Automaattinen synkka (Askelten synkka -sivu) hoitaa tämän jatkossa itse.';
   const n = await sendPush({ title: '💯 Tie Espanjaan', body, url: '/' }, [id]);
   done(n > 0 ? `Muistutus lähetetty: ${row.fairy.name}` : `${row.fairy.name}: ei ilmoituksia päällä, muistutusta ei voitu lähettää`);
 }
@@ -146,7 +146,7 @@ export async function remindAll() {
   const { sendPush } = await import('@/lib/push');
   let sent = 0;
   for (const r of rows) {
-    sent += await sendPush({ title: '💯 Tie Espanjaan', body: `Askeleet puuttuvat päiviltä ${r.missing.map(dm).join(', ')}. Avaa sovellus ja paina Synkkaa askeleet nyt.`, url: '/' }, [r.fairy.id]);
+    sent += await sendPush({ title: '💯 Tie Espanjaan', body: `Askeleet puuttuvat päiviltä ${r.missing.map(dm).join(', ')}. Avaa sovellus ja paina Synkkaa askeleet nyt. Automaattinen synkka (Askelten synkka -sivu) hoitaa tämän jatkossa itse.`, url: '/' }, [r.fairy.id]);
   }
   done(`Muistutus lähetetty ${sent} keijulle (${rows.length} puuttuvaa)`);
 }
