@@ -45,3 +45,5 @@ h1::after { width: 64px; height: 6px; border-radius: 0; background: repeating-li
 .restyle { display: block; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .pc-av, .pc-gl, .club .ball, .club .lasers, .neon { animation: none !important; } .pc-gl { opacity: .8; } }
 .sync-btn { background: linear-gradient(90deg, #ff7849, #ff4d7d 60%, #ff9f43); box-shadow: 0 10px 22px -12px #ff4d7d, inset 0 1px 0 #ffffff55; }
+
+button.ob-check { cursor: pointer; padding: 0; font: inherit; } .onboard li:has(.ob-check) { align-items: flex-start; }
