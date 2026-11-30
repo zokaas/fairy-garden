@@ -18,13 +18,14 @@ const SCENES: Record<string, { sky: [string, string]; hills: [string, string, st
 
 const GLITTER = Array.from({ length: 16 }, (_, i) => ({ x: (i * 37 + 11) % 96 + 2, y: (i * 53 + 7) % 60 + 4, d: (i % 7) * 0.45, s: 5 + (i % 3) * 3 }));
 
-export default function Postcard({ name, avatar, stageIdx, totalSteps, gateOpen = false, phase = 'day', dateLabel, partyWith = [], href = '/profiili' }: {
-  name: string; avatar: AvatarData; stageIdx: number; totalSteps: number; gateOpen?: boolean; phase?: Phase; dateLabel: string; partyWith?: string[]; href?: string | null;
+export default function Postcard({ name, avatar, stageIdx, totalSteps, gateOpen = false, phase = 'day', dateLabel, mates = [], href = '/profiili' }: {
+  name: string; avatar: AvatarData; stageIdx: number; totalSteps: number; gateOpen?: boolean; phase?: Phase; dateLabel: string; mates?: (AvatarData & { id: string; name: string; stageIdx: number })[]; href?: string | null;
 }) {
   const { here, next, eff } = stopOf(totalSteps, gateOpen);
   const sc = SCENES[here.name] ?? SCENES.Helsinki;
   // Kohde päättää ilmeen: bileklubi syttyy, kun kaveri on samassa kaupungissa, yöllä ja Berliinissä aina. Muuten lomapostikortti.
-  const party = partyWith.length > 0;
+  const party = mates.length > 0;
+  const partyWith = mates.map((m) => m.name);
   const club = party || !!sc.club || phase === 'night';
   const kmDone = storyKm(eff);
   const kmLeft = storyKm(JOURNEY_GOAL) - kmDone;
@@ -75,6 +76,7 @@ export default function Postcard({ name, avatar, stageIdx, totalSteps, gateOpen 
           {href ? <Link href={href} className="pc-name">{name}<span aria-hidden> ✎</span></Link> : <span className="pc-name">{name}</span>}
           <div className="pc-stamp" aria-hidden="true"><span>{here.emoji}</span><small>💯</small></div>
           <div className="pc-mark" aria-hidden="true"><b>{dateLabel}</b><span>{here.name.split(' ')[0]}</span></div>
+          {party && <div className="pc-crew">{mates.slice(0, 4).map((m, i) => <Link key={m.id} href={`/keiju/${m.id}`} style={{ animationDelay: `${(i + 1) * 0.2}s` }}><Avatar a={m} size={50} stage={m.stageIdx} /></Link>)}</div>}
           <div className="pc-av"><Avatar a={avatar} size={76} stage={stageIdx} /></div>
         </div>
         <div className="pc-cap">
