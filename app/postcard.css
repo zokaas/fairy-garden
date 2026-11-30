@@ -1,0 +1,47 @@
+/* Tie Espanjaan: päivällä lomapostikortti, illalla bileklubi. Ladataan globals.css:n jälkeen ja ylikirjoittaa ilmeen. */
+:root { --serif: var(--font-serif, Georgia, 'Times New Roman', serif); --hand: var(--font-hand, 'Bradley Hand', 'Segoe Script', cursive); }
+body { background-image: radial-gradient(600px 340px at 0% -80px, color-mix(in srgb, var(--pink) 16%, transparent), transparent), radial-gradient(520px 300px at 100% -60px, color-mix(in srgb, var(--violet) 14%, transparent), transparent); }
+:root[data-theme="dark"] body { background-image: radial-gradient(560px 320px at 0% -80px, #ff3d9a33, transparent), radial-gradient(520px 300px at 100% -40px, #34e0ff22, transparent); }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] body { background-image: radial-gradient(560px 320px at 0% -80px, #ff3d9a33, transparent), radial-gradient(520px 300px at 100% -40px, #34e0ff22, transparent); } }
+
+h1 { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; }
+h1::after { width: 64px; height: 6px; border-radius: 0; background: repeating-linear-gradient(135deg, #e8501c 0 8px, transparent 8px 12px, #2f6fdb 12px 20px, transparent 20px 24px); }
+.card { box-shadow: 0 1px 0 var(--line), 0 10px 26px -18px color-mix(in srgb, var(--pink) 40%, transparent); }
+.card.journey::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-radius: var(--r) var(--r) 0 0; background: repeating-linear-gradient(135deg, #e8501c 0 10px, transparent 10px 14px, #2f6fdb 14px 24px, transparent 24px 28px); opacity: .85; }
+.btn:not(.ghost) { color: #fff; background: linear-gradient(90deg, #ff7849, #ff4d7d); border-radius: 999px; box-shadow: 0 8px 20px -10px #ff4d7d; }
+:root[data-theme="dark"] .btn:not(.ghost) { box-shadow: 0 0 18px -2px #ff4d7daa; }
+.btn.ghost { border-radius: 999px; }
+.stop { border-radius: 4px; border: 2px dashed var(--line-2); background: color-mix(in srgb, var(--surface) 90%, #fff); }
+.stop.on { border-style: solid; transform: translate(-50%, -50%) rotate(-4deg); }
+.chip { border-radius: 999px; }
+
+/* Postikortti */
+.pc { margin: 4px 0 16px; }
+.pc-frame { padding: 7px; border-radius: 8px; background: repeating-linear-gradient(135deg, #e8501c 0 14px, #fffaf2 14px 22px, #2f6fdb 22px 36px, #fffaf2 36px 44px); box-shadow: 0 18px 36px -22px #000a, 0 2px 0 #0002; transform: rotate(-.6deg); }
+.pc-pic { position: relative; height: 232px; border-radius: 3px; overflow: hidden; background: #fff; }
+.pc-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pc-land { position: absolute; right: 22px; bottom: 44px; font-size: 3.2rem; filter: drop-shadow(0 4px 6px #0005); }
+.pc-name { position: absolute; left: 10px; top: 10px; z-index: 4; font: 600 .78rem var(--sans); padding: 5px 10px; border-radius: 999px; background: #fffdf8e6; color: #3a2a1a; text-decoration: none; box-shadow: 0 2px 6px #0003; }
+.pc-stamp { position: absolute; right: 10px; top: 10px; z-index: 3; width: 54px; padding: 5px 5px 3px; background: #fffdf8; text-align: center; transform: rotate(4deg); box-shadow: 0 2px 6px #0004; -webkit-mask: radial-gradient(circle 3px at 50% 0, #0000 98%, #000) top / 9px 51% repeat-x, radial-gradient(circle 3px at 50% 100%, #0000 98%, #000) bottom / 9px 51% repeat-x; mask: radial-gradient(circle 3px at 50% 0, #0000 98%, #000) top / 9px 51% repeat-x, radial-gradient(circle 3px at 50% 100%, #0000 98%, #000) bottom / 9px 51% repeat-x; }
+.pc-stamp span { display: block; font-size: 1.7rem; line-height: 1.15; } .pc-stamp small { font-size: .62rem; letter-spacing: .08em; }
+.pc-mark { position: absolute; right: 54px; top: 30px; z-index: 3; width: 66px; height: 66px; border: 2px solid #3a2a1acc; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 .52rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #3a2a1acc; transform: rotate(-12deg); background: transparent; }
+.pc-mark b { font-size: .56rem; } .pc-mark span { font-weight: 700; font-size: .46rem; white-space: nowrap; }
+.club .pc-mark { color: #fff; border-color: #ffffffcc; } .club .pc-stamp { box-shadow: 0 0 14px #ff4dd2; }
+.pc-av { position: absolute; left: 18px; bottom: 14px; z-index: 4; border-radius: 50%; padding: 3px; background: #fff; box-shadow: 0 6px 14px #0005; animation: hover 3s ease-in-out infinite; }
+.club .pc-av { background: linear-gradient(135deg, #ff3d9a, #34e0ff); box-shadow: 0 0 20px #ff3d9a, 0 0 40px #34e0ff66; }
+.pc-gl { position: absolute; z-index: 2; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: pcgl 2.4s ease-in-out infinite; opacity: 0; pointer-events: none; }
+.sun .pc-gl { background: #fff8d6; } .sun .pc-gl:nth-of-type(n+8) { display: none; }
+@keyframes pcgl { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.club .ball { animation: pcspin 6s linear infinite; transform-origin: 200px 40px; } @keyframes pcspin { 50% { opacity: .85; } }
+.club .lasers { animation: pcsweep 5s ease-in-out infinite alternate; transform-origin: 200px 18px; } @keyframes pcsweep { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.pc-cap { padding: 10px 12px 9px; background: #fffaf0; border-radius: 0 0 3px 3px; text-align: left; margin-top: -1px; position: relative; z-index: 4; }
+.pc-hello { margin: 0; font: 400 1.7rem/1.05 var(--hand); color: #3a2a1a; }
+.pc-km { margin: 2px 0 0; font: 500 .78rem var(--sans); color: #6b5a48; }
+.club .pc-cap { background: #12061f; }
+.club .pc-km { color: #cbb6ee; }
+.neon { font: 800 1.45rem/1 var(--sans); letter-spacing: .14em; color: #fff; text-shadow: 0 0 4px #fff, 0 0 10px #ff3d9a, 0 0 22px #ff3d9a, 0 0 42px #ff3d9a; animation: neonflick 4s infinite; }
+@keyframes neonflick { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .55; } 95% { opacity: 1; } 97% { opacity: .7; } }
+.pc-next { margin: 8px 4px 0; font-size: .85rem; color: var(--fg-2); text-align: center; }
+.restyle { display: block; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .pc-av, .pc-gl, .club .ball, .club .lasers, .neon { animation: none !important; } .pc-gl { opacity: .8; } }
+.sync-btn { background: linear-gradient(90deg, #ff7849, #ff4d7d 60%, #ff9f43); box-shadow: 0 10px 22px -12px #ff4d7d, inset 0 1px 0 #ffffff55; }
