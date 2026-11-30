@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { loadGarden, loadRaw } from '@/lib/data';
-import { CONTEST_START, dayBefore, helsinkiDay, kindOf, sportPoints, stepPoints, weekStart } from '@/lib/garden';
+import { CONTEST_START, dayBefore, helsinkiDay, kindOf, sportPointsOf, stepPoints, weekStart } from '@/lib/garden';
 import { WEEK_GOAL, dayFlowers } from '@/lib/weekly';
 import { byDay } from '@/lib/stats';
 import TekemisetView from '@/components/TekemisetView';
@@ -48,7 +48,7 @@ export default async function Paivat({ searchParams }: { searchParams: { nakyma?
     if (!(steps >= target) && day === today) parts.push(`Vielä ${fi(target - steps)} askelta kukkaan`);
     else if (!(steps >= target) && steps > 0) parts.push(`kukka jäi ${fi(target - steps)} askeleen päähän`);
     if (stepPoints(steps) > 0) parts.push(`${stepPoints(steps)} p askelista`);
-    if (sportMins > 0) parts.push(`💪 ${sportNames} ${sportMins} min · ${String(sportPoints(sportMins)).replace('.', ',')} p`);
+    if (sportMins > 0) parts.push(`💪 ${sportNames} ${sportMins} min · ${String(sportPointsOf(sport)).replace('.', ',')} p`);
     const cMins = creative.reduce((a, x) => a + x.minutes, 0);
     if (cMins > 0) parts.push(`🎨 ${creativeNames} ${cMins} min`);
     return { parts, day, steps, target, flowerN: dayFlowers(steps, target), flower: steps >= target };

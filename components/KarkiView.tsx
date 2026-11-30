@@ -38,11 +38,11 @@ export default async function KarkiView({ all, me, lista, nayta, showInactive = 
   const mine = me ? score(me) : 0;
 
   const sub = (b: (typeof all)[number]) => {
-    if (key === 'kaikki') return `${fp(b.stepPts)} p askelista · ${fp(b.sportOnlyPts)} p urheilusta · ${fp(b.creativePts)} p luovasta${b.bonusPts ? ` · ${b.bonusPts} p viikkotavoitteista` : ''}`;
+    if (key === 'kaikki') return `${fp(b.stepPts)} p askelista · ${fp(b.sportOnlyPts)} p urheilusta · ${fp(b.creativePts)} p luovasta`;
     if (key === 'askeleet') return week ? `${b.week.activeDays} hyvää päivää` : `ka. ${fi(b.avgSteps)} / pv · paras ${fi(b.bestDay)}`;
     if (key === 'nousu') return `tällä viikolla ${fi(b.week.steps)} · viime viikon samaan aikaan ${fi(b.lastWeek.steps)}${b.lastWeek.steps > 0 ? ` (${b.week.steps >= b.lastWeek.steps ? '+' : '−'}${Math.abs(Math.round(((b.week.steps - b.lastWeek.steps) / b.lastWeek.steps) * 100))} %)` : ''}`;
     if (key === 'luova') return `${b.goal.creativeDays} luovaa päivää tällä viikolla`;
-    return week ? `${b.goal.sportDays} urheilupäivää` : `${b.goal.sportDays} / ${3} urheilupäivää tällä viikolla`;
+    return `${b.goal.sportDays} urheilupäivää tällä viikolla`;
   };
 
   return (

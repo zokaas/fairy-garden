@@ -36,7 +36,7 @@ export default async function Profiili({ searchParams }: { searchParams: { uusi?
           </section>
           <section className="card">
             <h2>Ohjeet</h2>
-            <p className="muted">Pisteet, viikkotavoite, kukat ja synkka lyhyesti.</p>
+            <p className="muted">Pisteet, kukat ja synkka lyhyesti.</p>
             <a className="btn ghost" href="/ohje">Näin kisa toimii</a>
           </section>
           <section className="card">

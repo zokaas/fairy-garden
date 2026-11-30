@@ -27,7 +27,6 @@ export default async function Loppu({ searchParams }: { searchParams: { avaa?: s
   const sportMins = total((b) => b.sportMins);
   const creativeMins = total((b) => b.creativeMins);
   const sessions = total((b) => b.workouts);
-  const weeks = total((b) => b.weeksDone);
   const leader = [...board].sort((a, b) => b.totalSteps - a.totalSteps)[0];
   const atGate = board.filter((b) => b.totalSteps >= JOURNEY_GATE).length;
   const myRank = me ? board.findIndex((b) => b.id === me.id) + 1 : 0;
@@ -68,7 +67,6 @@ export default async function Loppu({ searchParams }: { searchParams: { avaa?: s
           <div><b>{fi(flowers)}</b><span>kukkaa 🌸</span></div>
           <div><b>{fi(sportMins / 60)} h</b><span>urheilua</span><small>{fi(sessions)} kirjausta yhteensä</small></div>
           <div><b>{fi(creativeMins / 60)} h</b><span>luovaa</span></div>
-          <div><b>{weeks}</b><span>täyttä viikkoa</span><small>viikkotavoite täynnä</small></div>
           <div><b>{board.length}</b><span>keijua mukana</span></div>
         </div>
         <p className="muted">🥂 <b>Gaalan portti aukesi, ja kaikki {board.length} keijua saapuivat Albertinkadulle yhdessä.</b> {atGate} / {board.length} ehti portille omin askelin{leader ? <>, ja eniten matkaa kertyi keijulle <b>{leader.name}</b> ({fi(leader.totalSteps)} askelta)</> : ''}. Kukaan ei jäänyt taakse.</p>
@@ -98,7 +96,6 @@ export default async function Loppu({ searchParams }: { searchParams: { avaa?: s
             <div><b>{me.flowers}</b><span>kukkaa 🌸</span></div>
             <div><b>{fi(me.bestDay)}</b><span>paras päivä</span></div>
             <div><b>{me.bestRun} pv</b><span>pisin putki</span></div>
-            <div><b>{me.weeksDone}</b><span>täyttä viikkoa</span><small>+{me.bonusPts} p</small></div>
             <div><b>{fi((me.sportMins + me.creativeMins) / 60)} h</b><span>urheilua ja luovaa</span><small>{me.workouts} kertaa</small></div>
             <div><b>{me.badges.length}</b><span>merkkiä</span></div>
           </div>

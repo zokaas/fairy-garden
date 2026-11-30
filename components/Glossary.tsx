@@ -3,7 +3,6 @@ const GLOSS: Record<string, [string, string][]> = {
     ['Pisteet', 'Askelpisteet + urheilu- ja luovuuspisteet + viikkobonukset. Sija lasketaan pisteistä.'],
     ['Putki nyt', 'Peräkkäisten hyvien päivien määrä. Hyvä päivä on vähintään 5 000 askelta. Kesken oleva päivä ei katkaise putkea.'],
     ['Kukkia puutarhassa', 'Päivät, jolloin askeltavoite täyttyi (10 000 askelta, urheilupäivänä 7 000).'],
-    ['Täysiä viikkoja', 'Viikot, joina täytit koko viikkotavoitteen ja saat +10 p bonuksen.'],
     ['Sinä ja ryhmä', 'Ryhmä ka. on kaikkien keijujen keskiarvo, sinä mukana. Ero kertoo, kuinka paljon olet sen ylä- tai alapuolella.'],
   ],
   mina: [

@@ -70,16 +70,6 @@ export default async function Keiju({ params }: { params: { id: string } }) {
       <Journey steps={f.totalSteps} avatar={f} stageIdx={f.stageIdx} gateOpen={contest.over} gateDate={gateDate} note={!f.mine ? undefined : forecast(f.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />
 
       <section className="card">
-        <h2>Viikon tavoite</h2>
-        <div className="goalmini">
-          <div className={g.stepsDone ? 'ok' : ''}><b>{Math.min(g.stepDaysOk, WEEK_GOAL.stepDays)}<small> / {WEEK_GOAL.stepDays}</small></b><span>Askelpäivät{g.stepsDone ? ' ✓' : ''}</span></div>
-          <div className={g.sportDone ? 'ok' : ''}><b>{g.sportDays}<small> / {WEEK_GOAL.sportDays}</small></b><span>Urheilupäivät{g.sportDone ? ' ✓' : ''}</span></div>
-          <div className={g.creativeDone ? 'ok' : ''}><b>{g.creativeDays}<small> / {WEEK_GOAL.creativeDays}</small></b><span>Luovat päivät{g.creativeDone ? ' ✓' : ''}</span></div>
-        </div>
-        <p className="muted">{g.done ? 'Viikon tavoite täynnä! 🎯' : `Viikon askeleet ${fi(f.week.steps)}`}</p>
-      </section>
-
-      <section className="card">
         <h2>Viimeiset 7 päivää</h2>
         <ul className="plain feed">
           {recent.map((r) => (
@@ -99,7 +89,6 @@ export default async function Keiju({ params }: { params: { id: string } }) {
           <div><b>{fp(f.stepPts)}</b><span>askelista</span></div>
           <div><b>{fp(f.sportOnlyPts)}</b><span>urheilusta</span></div>
           <div><b>{fp(f.creativePts)}</b><span>luovasta</span></div>
-          <div><b>{f.bonusPts}</b><span>viikkobonus</span></div>
         </div>
       </section>
 

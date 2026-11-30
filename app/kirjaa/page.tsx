@@ -2,19 +2,19 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { loadGarden } from '@/lib/data';
-import { WEEK_GOAL } from '@/lib/weekly';
 import WorkoutForm from '@/components/WorkoutForm';
 import { db } from '@/lib/db';
 import { DEMO } from '@/lib/demo';
 import { CREATIVE_WEEK_CAP, dayBefore, helsinkiDay, inContest, kindOf, loggableDays } from '@/lib/garden';
 import { addManualSteps, deleteWorkout, logWorkout } from '../actions';
 import { MANUAL_STEPS_MAX } from '@/lib/manual';
+import { getContest } from '@/lib/contest';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Kirjaa({ searchParams }: { searchParams: { ok?: string } }) {
   if (!cookies().get('fg_token')) redirect('/');
-  const { me } = await loadGarden();
+  const [{ me }, contest] = await Promise.all([loadGarden(), getContest()]);
   let mine: { id: string; day: string; sport: string; minutes: number }[] = [];
   if (me && !DEMO) {
     let oldest = helsinkiDay();
@@ -39,12 +39,18 @@ export default async function Kirjaa({ searchParams }: { searchParams: { ok?: st
   return (
     <>
       <h1>Kirjaa</h1>
-      {searchParams.ok && <p className="toast">{({ poistettu: 'Kirjaus poistettu', tupla: 'Kirjaus oli jo tallentunut (tuplanapautus), joten toista ei lisätty.', askeleet: 'Askeleet tallennettu ✏️', 'askeleet-pienempi': 'Päivällä on jo askelia, joten mitään ei muutettu.', 'askeleet-virhe': 'Tarkista päivä ja askelmäärä.' } as Record<string, string>)[searchParams.ok] ?? 'Kirjattu'}</p>}
+      {searchParams.ok && <p className="toast">{({ poistettu: 'Kirjaus poistettu', ennen: 'Kausi ei ole vielä alkanut, joten kirjausta ei tallennettu.', tupla: 'Kirjaus oli jo tallentunut (tuplanapautus), joten toista ei lisätty.', askeleet: 'Askeleet tallennettu ✏️', 'askeleet-pienempi': 'Päivällä on jo askelia, joten mitään ei muutettu.', 'askeleet-virhe': 'Tarkista päivä ja askelmäärä.' } as Record<string, string>)[searchParams.ok] ?? 'Kirjattu'}</p>}
 
       <section className="card">
         <h2>Lisää kirjaus</h2>
-        <WorkoutForm action={logWorkout} days={dayOptions} />
-        <p className="muted" style={{ margin: '6px 0 0' }}>Voit kirjata tähän päivään tai enintään 7 päivää taaksepäin.</p>
+        {dayOptions.length > 0 ? (
+          <>
+            <WorkoutForm action={logWorkout} days={dayOptions} />
+            <p className="muted" style={{ margin: '6px 0 0' }}>Voit kirjata tähän päivään tai enintään 7 päivää taaksepäin.</p>
+          </>
+        ) : (
+          <p className="muted">{contest.started ? 'Ei kirjattavia päiviä.' : `Kausi alkaa ${Number(contest.start.slice(8))}.${Number(contest.start.slice(5, 7))}. Liikunnan kirjaus avautuu alkupäivänä.`}</p>
+        )}
         <p className="muted">Luovasta saa pisteitä enintään 2 h viikossa (kirjata voi enemmänkin). Kaikki säännöt: <Link href="/ohje">Näin kisa toimii →</Link></p>
       </section>
 
@@ -85,15 +91,6 @@ export default async function Kirjaa({ searchParams }: { searchParams: { ok?: st
         </section>
       )}
 
-      {me && (
-        <section className="card">
-          <h2>Tämän viikon tavoite</h2>
-          <ul className="plain">
-            <li>Urheilupäiviä <b>{me.goal.sportDays} / {WEEK_GOAL.sportDays}</b> (esim. sali, juoksu, jooga, tanssi, tennis, hiihto, uinti…)</li>
-            <li>Luova päivä <b>{me.goal.creativeDays} / {WEEK_GOAL.creativeDays}</b> (esim. piirtäminen, lukeminen, sudoku, ristikot, virkkaaminen, soittaminen…)</li>
-          </ul>
-        </section>
-      )}
     </>
   );
 }

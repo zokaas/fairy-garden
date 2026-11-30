@@ -3,9 +3,6 @@ import { dayBefore, helsinkiDay, kindOf, weekStart } from './garden.ts';
 /** Viikon yhteinen tavoite: askeltavoite (7 000 treenipäivänä, 10 000 muulloin) vähintään 6 päivänä, 3 urheilupäivää ja 1 luova päivä. */
 export const WEEK_GOAL = { sportDays: 3, creativeDays: 1, stepsSportDay: 7000, stepsRestDay: 10000, stepDays: 6 } as const;
 
-/** Bonus jokaisesta kokonaan täytetystä viikosta. */
-export const WEEK_BONUS = 10;
-
 export type WeekGoal = {
   sportDays: number; creativeDays: number; stepDaysOk: number; stepDaysElapsed: number;
   done: boolean; sportDone: boolean; creativeDone: boolean; stepsDone: boolean;

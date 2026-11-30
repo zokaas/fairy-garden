@@ -18,14 +18,13 @@ async function achievements(): Promise<Ach[]> {
       const b = BADGES.find((x) => x.id === id);
       if (b) out.push({ key: `b:${f.id}:${id}`, title: `${b.emoji} ${f.name} sai merkin`, body: `${b.name}: ${b.desc}` });
     }
-    if (f.goal.done) out.push({ key: `w:${f.id}:${wk}`, title: `🎯 ${f.name} täytti viikkotavoitteen`, body: `+10 pistettä! Hienoa työtä.` });
     for (const u of UNLOCKS) if (f.flowers >= u.at) out.push({ key: `g:${f.id}:${u.at}`, title: `🌸 ${f.name}: puutarha kasvoi`, body: `${u.at} kukkaa: ${u.text}` });
   }
   return out;
 }
 
 /**
- * Ilmoittaa kaikille uusista saavutuksista (merkit, viikkotavoite, puutarhan palkinnot).
+ * Ilmoittaa kaikille uusista saavutuksista (merkit, puutarhan palkinnot).
  * Ensimmäisellä ajolla nykyiset saavutukset vain merkitään ilmoitetuiksi, jotta vanhoista ei tule ilmoitusryöppyä.
  * Virheet eivät kaada kutsujaa; jos taulua ei ole (migraatio 007), ei tehdä mitään.
  */

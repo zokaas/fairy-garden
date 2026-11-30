@@ -1,4 +1,5 @@
-export const EVENT_DATE = '2026-11-28T16:00:00+02:00';
+/** Kevätjuhla (kauden 2 päätöstapahtuma). Päivämäärä on alustava, tarkista ennen julkaisua. */
+export const EVENT_DATE = '2027-06-05T16:00:00+03:00';
 export const SPORTS = [
   'Sali', 'Kuntopiiri', 'Crossfit', 'Ryhmäliikunta',
   'Juoksu', 'Vaellus', 'Pyöräily', 'Spinning', 'Uinti', 'Vesijuoksu',
@@ -14,13 +15,13 @@ export type Kind = 'urheilu' | 'luova';
 export const kindOf = (sport: string): Kind => ((CREATIVE as readonly string[]).includes(sport) ? 'luova' : 'urheilu');
 
 /** Puutarhan palkinnot aukeavat kukkamäärän mukaan (ei erillisiä tasoja). Indeksi 0..5 kertoo montako porrasta on avattu. */
-export const GROWTH = [0, 3, 10, 22, 36, 50] as const;
+export const GROWTH = [0, 8, 26, 58, 94, 130] as const;
 export const UNLOCKS = [
-  { at: 3, text: 'Keijusi kasvaa 🌱' },
-  { at: 10, text: 'Sienet puutarhaan 🍄' },
-  { at: 22, text: 'Mökki puutarhaan 🏡' },
-  { at: 36, text: 'Sateenkaari 🌈' },
-  { at: 50, text: 'Linna ja kruunu 🏰👑' },
+  { at: 8, text: 'Keijusi kasvaa 🌱' },
+  { at: 26, text: 'Sienet puutarhaan 🍄' },
+  { at: 58, text: 'Mökki puutarhaan 🏡' },
+  { at: 94, text: 'Sateenkaari 🌈' },
+  { at: 130, text: 'Linna ja kruunu 🏰👑' },
 ] as const;
 export function growthIdx(flowers: number): number {
   let idx = 0;
@@ -43,8 +44,8 @@ export const sportPoints = (workoutMinutes: number) => Math.floor(workoutMinutes
 /** Pistemäärä suomalaisittain: 7,5 */
 export const fp = (n: number) => n.toLocaleString('fi-FI', { maximumFractionDigits: 1 });
 
-/** Kisa alkaa maanantaina 12.10.2026. Sitä edeltävät päivät eivät kerrytä mitään. */
-export const CONTEST_START = '2026-10-12';
+/** Kausi 2 alkaa maanantaina 1.2.2027 ja päättyy 31.5.2027. Sitä edeltävät päivät eivät kerrytä mitään. */
+export const CONTEST_START = '2027-02-01';
 export const inContest = (day: string) => day >= CONTEST_START;
 
 /** Luovasta harrastuksesta saa pisteitä enintään 2 h viikossa. Urheilu ja askeleet ovat rajattomia. */
@@ -61,7 +62,16 @@ export function creativeCountedMins(ws: Work[]): number {
 }
 
 export const creativePointsOf = (ws: Work[]) => sportPoints(creativeCountedMins(ws));
-export const sportPointsOf = (ws: Work[]) => sportPoints(sumMin(ws.filter((w) => kindOf(w.sport) === 'urheilu')));
+/**
+ * Urheilupisteet yhdelle suoritukselle (sama laji samana päivänä yhdistetään): ensimmäinen tunti täysillä (1 p / 30 min),
+ * toinen tunti puolella (0,5 p / 30 min), sen jälkeen ei lisäpisteitä. Enintään 3 p suoritukselta.
+ */
+export const sessionPoints = (minutes: number) => sportPoints(Math.min(minutes, 60)) + Math.floor(Math.max(0, Math.min(minutes, 120) - 60) / 30) * 0.5;
+export function sportPointsOf(ws: Work[]): number {
+  const perSession = new Map<string, number>();
+  for (const w of ws) if (kindOf(w.sport) === 'urheilu') perSession.set(`${w.day}|${w.sport}`, (perSession.get(`${w.day}|${w.sport}`) ?? 0) + w.minutes);
+  return [...perSession.values()].reduce((a, m) => a + sessionPoints(m), 0);
+}
 /** Liikunnan ja luovan yhteispisteet (luovalla viikkokatto). */
 export const workoutPoints = (ws: Work[]) => sportPointsOf(ws) + creativePointsOf(ws);
 
@@ -134,17 +144,17 @@ export function phaseOf(d = new Date()): Phase {
 }
 
 /** Haltijan polku: matka kotipuutarhasta Albertinkadulle askelilla mitattuna. */
-export const JOURNEY_GOAL = 350_000;
+export const JOURNEY_GOAL = 1_100_000;
 /** Gaalan portti: polku päättyy porttiin, joka aukeaa kisan päättyessä, jolloin kaikki saapuvat Albertinkadulle yhdessä. */
-export const JOURNEY_GATE = 315_000;
+export const JOURNEY_GATE = 990_000;
 export const STOPS = [
   { at: 0, emoji: '🏡', name: 'Kotipuutarha' },
-  { at: 45_000, emoji: '🍄', name: 'Sienimetsä' },
-  { at: 105_000, emoji: '🌼', name: 'Kukkaniitty' },
-  { at: 175_000, emoji: '🌊', name: 'Kimalteleva joki' },
-  { at: 260_000, emoji: '🏰', name: 'Keijukuninkaan portti' },
-  { at: 315_000, emoji: '🚪', name: 'Gaalan portti' },
-  { at: 350_000, emoji: '🥂', name: 'Albertinkatu' },
+  { at: 140_000, emoji: '🍄', name: 'Sienimetsä' },
+  { at: 330_000, emoji: '🌼', name: 'Kukkaniitty' },
+  { at: 550_000, emoji: '🌊', name: 'Kimalteleva joki' },
+  { at: 820_000, emoji: '🏰', name: 'Keijukuninkaan portti' },
+  { at: 990_000, emoji: '🚪', name: 'Gaalan portti' },
+  { at: 1_100_000, emoji: '🥂', name: 'Albertinkatu' },
 ] as const;
 
 const NAMES_A = ['Kimalteleva', 'Hulmuava', 'Unelias', 'Utuinen', 'Hurmaava', 'Pilvenhattara', 'Karamellinen', 'Sumuinen', 'Tähtipölyinen', 'Pyörremyrsky'];

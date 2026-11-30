@@ -2,8 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { loadGarden, loadRaw, visibleBoard } from '@/lib/data';
-import { ACTIVE_DAY, DAILY_GOAL, creativePointsOf, fp, helsinkiDay, kindOf, sportPoints, stepPointsOf, weekStart, workoutPoints } from '@/lib/garden';
-import { goalHistory, WEEK_GOAL } from '@/lib/weekly';
+import { ACTIVE_DAY, DAILY_GOAL, creativePointsOf, fp, helsinkiDay, kindOf, sportPointsOf, stepPointsOf, weekStart, workoutPoints } from '@/lib/garden';
 import { timeOfDay } from '@/lib/stats';
 import { byDay, daysBetween, km, series, sportStats, sum, trend, weekdayAvg, weeklyMinutes, weeklySteps, bestOf, cumulative, heatCells, monthly, movingAvg, pointsOverTime, stepBuckets, weekdayVsWeekend, weeklyTotals } from '@/lib/stats';
 import BarChart from '@/components/BarChart';
@@ -154,41 +153,6 @@ export default async function Tilastot({ searchParams }: { searchParams: { nayta
     return { sport: sp.sport, who: top ? nameOf[top[0]] : '–', mins: top ? top[1] : 0, total: sp.minutes };
   });
 
-  // ===== Viikkotavoitteen historia (koko kausi) =====
-  const forFairy = (id: string) => goalHistory(rawFull.steps.filter((r) => r.fairy_id === id), rawFull.workouts.filter((r) => r.fairy_id === id), today);
-  const histMe = forFairy(me.id);
-  const histAll = board.map((b) => forFairy(b.id));
-  const weekKeys = Array.from(new Set(histAll.flat().map((h) => h.week))).sort();
-  const groupRate = (week: string) => { const have = histAll.filter((h) => h.some((x) => x.week === week)); const ok = have.filter((h) => h.find((x) => x.week === week)!.g.done).length; return have.length ? Math.round((ok / have.length) * 100) : 0; };
-  const thisWeekKey = weekStart(today);
-  const histCard = (
-    <section className="card">
-      <h2>Viikkotavoite viikko viikolta<Scope who="me" /></h2>
-      {histMe.length === 0 ? <p className="muted">Historia ilmestyy, kun ensimmäinen viikko on kirjattu.</p> : (
-        <ul className="hist">
-          {[...histMe].reverse().slice(0, 10).map((h) => (
-            <li key={h.week}>
-              <span className="hk">vko {Number(h.week.slice(8))}.{Number(h.week.slice(5, 7))}.{h.week === thisWeekKey ? <small>käynnissä</small> : null}</span>
-              <span className="pills">
-                <i className={h.g.stepsDone ? 'ok' : ''}>askel {Math.min(h.g.stepDaysOk, WEEK_GOAL.stepDays)}/{WEEK_GOAL.stepDays}</i>
-                <i className={h.g.sportDone ? 'ok' : ''}>urheilu {h.g.sportDays}/{WEEK_GOAL.sportDays}</i>
-                <i className={h.g.creativeDone ? 'ok' : ''}>luova {h.g.creativeDays}/{WEEK_GOAL.creativeDays}</i>
-              </span>
-              <b className={h.g.done ? 'ok' : ''}>{h.g.done ? '✓' : h.week === thisWeekKey ? '…' : '✗'}</b>
-              <small>ryhmä {groupRate(h.week)} %</small>
-            </li>
-          ))}
-        </ul>
-      )}
-      {weekKeys.length > 1 && (
-        <>
-          <h2 style={{ marginTop: 14 }}>Ryhmän täyttöprosentti viikoittain<Scope who="group" /></h2>
-          <BarChart height={100} unit=" %" items={weekKeys.slice(-10).map((w) => ({ label: `${Number(w.slice(8))}.${Number(w.slice(5, 7))}.`, value: groupRate(w) }))} highlight={weekKeys.slice(-10).length - 1} />
-        </>
-      )}
-    </section>
-  );
-
   return (
     <>
       <h1>Tilastot</h1>
@@ -231,7 +195,6 @@ export default async function Tilastot({ searchParams }: { searchParams: { nayta
               ['Putki nyt', `${me.streak} pv`, `ennätys ${me.bestRun} pv`],
               ['Urheilu ja luova', `${fi(sum(myWork.map((w) => w.minutes)))} min`, `${myWork.length} kertaa`],
               ['Kukkia puutarhassa', String(me.flowers), 'tavoitepäivät + 10 000 askeleen lisäkukat'],
-              ['Täysiä viikkoja', String(me.weeksDone), `+${me.bonusPts} p bonusta`],
             ]} />
           </section>
           <section className="card">
@@ -244,10 +207,9 @@ export default async function Tilastot({ searchParams }: { searchParams: { nayta
             <section className="card">
               <h2>Ennuste<Scope who="me" /></h2>
               <p>{fc.text}</p>
-              <p className="muted">Perustuu keskiarvoosi kisan alusta (12.10.). Se muuttuu, kun kävelet enemmän tai vähemmän.</p>
+              <p className="muted">Perustuu keskiarvoosi kisan alusta. Se muuttuu, kun kävelet enemmän tai vähemmän.</p>
             </section>
           )}
-          {histCard}
           <section className="card">
             <h2>Sinä ja ryhmä<Scope who="mix" /></h2>
             <Compare rows={cmpRows} />
@@ -301,7 +263,7 @@ export default async function Tilastot({ searchParams }: { searchParams: { nayta
           </section>
           <section className="card">
             <h2>Pisteiden jakauma<Scope who="me" /></h2>
-            <Donut items={[{ label: 'Askeleet', value: stepPointsOf(mySteps) }, { label: 'Urheilu', value: sportPoints(myMins) }, { label: 'Luova', value: creativePointsOf(myCreW) }, { label: 'Viikkotavoite', value: me.bonusPts }]} center={`${fp(me.pts)} p`} unit=" p" />
+            <Donut items={[{ label: 'Askeleet', value: stepPointsOf(mySteps) }, { label: 'Urheilu', value: sportPointsOf(myWork) }, { label: 'Luova', value: creativePointsOf(myCreW) }]} center={`${fp(me.pts)} p`} unit=" p" />
           </section>
           {myMonths.length > 0 && (
             <section className="card">
@@ -312,7 +274,6 @@ export default async function Tilastot({ searchParams }: { searchParams: { nayta
               </table>
             </section>
           )}
-          {histCard}
           <section className="card">
             <h2>Viikoittain, 8 viikkoa<Scope who="me" /></h2>
             <BarChart items={weeklySteps(mySteps, 8, wk).map((w) => ({ label: dm(w.day), value: w.steps }))} highlight={7} />
@@ -450,7 +411,6 @@ export default async function Tilastot({ searchParams }: { searchParams: { nayta
               ['Pisteitä vielä tällä viikolla', `${fi(me.creativeLeft)} min`, 'katto 120 min / viikko'],
               ['Ryhmän minuutit', `${fi(gCreMins)} min`, `${gCreW.length} kertaa`],
               ['Suosituin (ryhmä)', sportStats(gCreW)[0]?.sport ?? '–', sportStats(gCreW)[0] ? `${fi(sportStats(gCreW)[0].minutes)} min` : undefined],
-              ['Luovia päiviä tällä viikolla', `${board.filter((b) => b.goal.creativeDone).length} / ${board.length}`, 'keijua täyttänyt tavoitteen'],
             ]} />
             {sportStats(gCreW).length > 0 && <BarChart items={sportStats(gCreW).slice(0, 6).map((x) => ({ label: x.sport, value: x.minutes }))} unit=" min" height={110} />}
           </section>
