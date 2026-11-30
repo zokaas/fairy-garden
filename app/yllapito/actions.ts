@@ -169,3 +169,28 @@ export async function saveHaaste(formData: FormData) {
   await db().from('settings').upsert({ key: 'haaste', value: JSON.stringify(cur) });
   done('Viikon haaste tallennettu');
 }
+
+/** Uudelle kaudelle: antaa kaikille keijuille uuden satunnaisen bilenimen. Vaatii vahvistusruudun; testikeijut (🧪) ohitetaan. Jokainen voi vaihtaa nimensä profiilissa. */
+export async function renameAll(formData: FormData) {
+  await requireAdmin();
+  if (formData.get('confirm') !== 'yes') return done('Ruksaa vahvistus ensin, nimiä ei muutettu');
+  const supabase = db();
+  const { data } = await supabase.from('fairies').select('id, name');
+  const rows = (data ?? []).filter((f) => !String(f.name).includes('🧪'));
+  const taken = new Set<string>();
+  let n = 0;
+  for (const f of rows) {
+    let name = '';
+    for (let i = 0; i < 50; i++) {
+      const c = fairyName();
+      if (!taken.has(c.toLowerCase())) { name = c; break; }
+    }
+    if (!name) continue;
+    taken.add(name.toLowerCase());
+    const { error } = await supabase.from('fairies').update({ name }).eq('id', f.id);
+    if (!error) n++;
+  }
+  revalidatePath('/', 'layout');
+  bustData();
+  done(`Uudet nimet annettu ${n} keijulle`);
+}

@@ -119,6 +119,7 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
           <Countdown to={`${contest.start}T00:00:00+02:00`} label="päivää kauden alkuun" doneText="Kausi alkoi!" />
         </section>
       )}
+      {Date.parse(`${helsinkiDay()}T12:00:00Z`) <= Date.parse(`${contest.start}T12:00:00Z`) + 21 * 86_400_000 && <Link className="card nudge restyle" href="/profiili"><b>🪩 Uusi kausi, uusi ilme!</b> Päivitä nimesi ja kuvasi (uudet bilemimmi-hahmot ja värit) profiilissa →</Link>}
       {contest.over && <Link className="btn" href="/loppu">🏆 Kisa on ohi: katso loppukatsaus</Link>}
       <Celebrate flowers={me.flowers} force={admin && !!searchParams.juhla} />
       <Garden

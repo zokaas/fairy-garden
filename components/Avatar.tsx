@@ -6,7 +6,7 @@ export type AvatarData = { avatarEmoji: string | null; avatarBg: string | null; 
 export default function Avatar({ a, size = 40, badge, stage = 2 }: { a: AvatarData; size?: number; badge?: string; stage?: number }) {
   const url = avatarUrl(a.avatarPath);
   return (
-    <span className="avatar" style={{ width: size, height: size, background: a.avatarBg ?? '#f8d7ec', fontSize: size * 0.58 }}>
+    <span className="avatar" style={{ width: size, height: size, background: a.avatarBg ?? '#ffd9b8', fontSize: size * 0.58 }}>
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={`${url}?v=${a.avatarVer ?? ''}`} alt="" width={size} height={size} />

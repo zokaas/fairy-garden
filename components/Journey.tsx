@@ -33,7 +33,7 @@ export default function Journey({ steps, avatar, stageIdx = 2, note, gateOpen = 
           <path d={d} fill="none" stroke="var(--line-2)" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" strokeLinejoin="round" />
           <path d={d} fill="none" stroke="url(#tg)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - f} />
           <defs>
-            <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stopColor="#ff4d94" /><stop offset="1" stopColor="#38bdf8" /></linearGradient>
+            <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stopColor="#ff7849" /><stop offset="1" stopColor="#ffc93c" /></linearGradient>
           </defs>
         </svg>
         {STOPS.map((s) => {

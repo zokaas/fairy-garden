@@ -1,4 +1,4 @@
-const PALETTE = ['#ff4d94', '#8b5cf6', '#38bdf8', '#34d399', '#facc15', '#fb7185', '#a78bfa', '#94a3b8'];
+const PALETTE = ['#ff7849', '#ff4d7d', '#38bdf8', '#34d399', '#facc15', '#fb7185', '#a78bfa', '#94a3b8'];
 
 /** Donitsikaavio osuuksista. */
 export default function Donut({ items, center, unit = '' }: { items: { label: string; value: number }[]; center?: string; unit?: string }) {

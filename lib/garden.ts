@@ -162,8 +162,8 @@ export const STOPS = [
   { at: 1_300_000, emoji: '☀️', name: 'Málaga', km: 4875, party: '🍹', partyText: 'rantabileet ja aurinko' },
 ] as readonly { at: number; emoji: string; name: string; km: number; party: string; partyText: string; hello?: string }[];
 
-const NAMES_A = ['Kimalteleva', 'Hulmuava', 'Unelias', 'Utuinen', 'Hurmaava', 'Pilvenhattara', 'Karamellinen', 'Sumuinen', 'Tähtipölyinen', 'Pyörremyrsky'];
-const NAMES_B = ['Kielo', 'Perhonen', 'Sienikuningatar', 'Orvokki', 'Kastepisara', 'Lumikello', 'Ruiskaunokki', 'Mesikämmen', 'Pääskynen', 'Villiruusu'];
+const NAMES_A = ['Kimalteleva', 'Sähköinen', 'Neonvaloinen', 'Aurinkoinen', 'Hulvaton', 'Samppanjainen', 'Hehkuva', 'Villi', 'Tanssiva', 'Kuuma'];
+const NAMES_B = ['Diiva', 'Discokuningatar', 'Sangria', 'Tähti', 'Flamenco', 'Mimmi', 'Salamapallo', 'Karaokediiva', 'Bilekeiju', 'Tapasmimmi'];
 export function fairyName(r1 = Math.random(), r2 = Math.random()): string {
   return `${NAMES_A[Math.floor(r1 * NAMES_A.length)]} ${NAMES_B[Math.floor(r2 * NAMES_B.length)]}`;
 }
