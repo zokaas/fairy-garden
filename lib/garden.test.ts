@@ -168,15 +168,6 @@ assert.equal(ulkP.value, 2); // ulkona 2 eri päivänä, sali ei laske
 const uusi = HAASTEET.find((h) => h.id === 'uusi-laji')!;
 assert.equal(haasteProgress(uusi, '2027-02-08', [], [{ day: '2027-02-01', sport: 'Sali', minutes: 30 }, { day: '2027-02-09', sport: 'Sali', minutes: 30 }, { day: '2027-02-10', sport: 'Uinti', minutes: 30 }]).value, 1); // uinti on uusi, sali ei
 assert.equal(haastePointsTotal([], [], '2027-02-10'), 0);
-import { seasonOf } from './garden.ts';
-assert.equal(seasonOf('2027-02-10'), 'talvi');
-assert.equal(seasonOf('2027-03-06'), 'talvi');
-assert.equal(seasonOf('2027-03-07'), 'sula');
-assert.equal(seasonOf('2027-04-10'), 'sula');
-assert.equal(seasonOf('2027-04-11'), 'kevat');
-assert.equal(seasonOf('2027-05-10'), 'kevat');
-assert.equal(seasonOf('2027-05-11'), 'kukka');
-assert.equal(seasonOf('2026-12-24'), 'talvi');
 import { arrivalDays, stopReports } from './arrivals.ts';
 const ad = arrivalDays([{ day: '2027-02-02', steps: 100_000 }, { day: '2027-02-03', steps: 40_000 }, { day: '2027-02-04', steps: 200_000 }]);
 assert.equal(ad['Tukholma'], '2027-02-03');

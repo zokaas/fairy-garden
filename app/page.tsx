@@ -22,7 +22,7 @@ import SyncButton from '@/components/SyncButton';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Home({ searchParams }: { searchParams: { kausi?: string; portti?: string; ok?: string; virhe?: string; synkattu?: string; uusi?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string; kohde?: string; bileet?: string } }) {
+export default async function Home({ searchParams }: { searchParams: { ok?: string; virhe?: string; synkattu?: string; uusi?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string; kohde?: string; bileet?: string } }) {
   const [{ board: fullBoard, me: realMe }, raw, contest] = await Promise.all([loadGarden(), loadRaw(), getContest()]);
   // Passiiviset (ei synkannut 4 päivään) piilotetaan listoista; oma rivi näkyy aina.
   const board = visibleBoard(fullBoard);
@@ -122,7 +122,7 @@ export default async function Home({ searchParams }: { searchParams: { kausi?: s
       {!contest.started && (
         <section className="card nudge">
           <h2>🌱 Kausi 2 alkaa {Number(contest.start.slice(8))}.{Number(contest.start.slice(5, 7))}.</h2>
-          <p>Pisteet, kukat ja matka alkavat kerääntyä alkupäivästä. Siihen asti voit tutustua sovellukseen, valita avatarin ja varmistaa, että askelten synkka toimii.</p>
+          <p>Pisteet, leimat ja matka alkavat kerääntyä alkupäivästä. Siihen asti voit tutustua sovellukseen, valita avatarin ja varmistaa, että askelten synkka toimii.</p>
           <Countdown to={`${contest.start}T00:00:00+02:00`} label="päivää kauden alkuun" doneText="Kausi alkoi!" />
         </section>
       )}

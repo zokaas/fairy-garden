@@ -7,7 +7,6 @@ import { db } from '@/lib/db';
 import { loadGarden } from '@/lib/data';
 import { AVATAR_BGS, AVATAR_EMOJIS } from '@/lib/avatar';
 import { fairyName, helsinkiDay, isDay } from '@/lib/garden';
-import { hashPin } from '@/lib/pin';
 import { HAASTEET, haasteWeeks } from '@/lib/haaste';
 
 const TEST = '🧪 ';
@@ -34,15 +33,6 @@ export async function adminSetSteps(formData: FormData) {
   const { error } = await db().from('steps').upsert({ ...row, manual: false });
   if (error) await db().from('steps').upsert(row);
   done('Askeleet tallennettu');
-}
-
-export async function adminResetPassword(formData: FormData) {
-  await requireAdmin();
-  const id = String(formData.get('id') ?? '');
-  const pin = String(formData.get('pin') ?? '');
-  if (!id || pin.length < 4) return;
-  await db().from('fairies').update({ pin_hash: hashPin(pin) }).eq('id', id);
-  done('Salasana vaihdettu');
 }
 
 export async function adminDelete(formData: FormData) {

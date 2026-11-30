@@ -121,31 +121,7 @@ code, .tok { display: block; word-break: break-all; background: var(--field); bo
 .tabs a.on { color: var(--fg); }
 .tabs a.on svg { color: var(--pink); }
 
-/* Puutarha */
-.garden { position: relative; height: 270px; border-radius: 16px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--line-2); touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; background: linear-gradient(#cfe8e2 0%, #f6ebd3 70%, #fbeed8 100%); --h1: #a9cfb3; --h2: #7fb597; --h3: #4f9573; --tree: #6aa88a; }
-.garden.dawn { background: linear-gradient(#f2cdc9 0%, #f9e2c8 62%, #fbeed4 100%); }
-.garden.dusk { background: linear-gradient(#4a3a7a 0%, #d98aa6 58%, #f6c99d 100%); --h1: #8fb6a0; --h2: #6a9d86; --h3: #3f7f62; --tree: #55927a; }
-.garden.night { background: linear-gradient(#14123a 0%, #2f2766 62%, #5b4390 100%); --h1: #4e7a73; --h2: #3b6b64; --h3: #2b5551; --tree: #3d6d66; }
-.garden::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1f; background: linear-gradient(transparent 60%, #00000033); }
-.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
-.h1 { fill: var(--h1); } .h2 { fill: var(--h2); } .h3 { fill: var(--h3); } .tree { fill: var(--tree); }
-.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.6s ease-in-out infinite; }
-@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-.twk { animation: twinkle 3s ease-in-out infinite; } @keyframes twinkle { 50% { opacity: .2; } }
-.ff { animation: fly 7s ease-in-out infinite, twinkle 2s ease-in-out infinite; transform-box: fill-box; filter: drop-shadow(0 0 4px #fff7a8); }
-@keyframes fly { 33% { transform: translate(14px, -10px); } 66% { transform: translate(-10px, -18px); } }
-.fairy { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); font-size: 48px; animation: hover 3.6s ease-in-out infinite; z-index: 2; }
-.fairy.av { font-size: 0; }
-.fairy .avatar { border: 2px solid #ffffffcc; box-shadow: 0 0 0 4px #ffffff33, 0 0 30px #ffffff88; }
 @keyframes hover { 50% { transform: translate(-50%, -10px); } }
-.gname { position: absolute; z-index: 4; left: 12px; bottom: 12px; white-space: nowrap; background: #09090bcc; color: #fafafa; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid #ffffff2b; padding: 5px 11px; border-radius: 8px; font: 500 .72rem var(--mono); letter-spacing: .02em; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
-.bfly { position: absolute; width: 16px; height: 12px; z-index: 1; animation: flutter 9s ease-in-out infinite; }
-.bfly::before, .bfly::after { content: ''; position: absolute; top: 0; width: 8px; height: 12px; border-radius: 80% 20% 80% 20%; background: linear-gradient(135deg, #ff4d94, #ffb3d1); animation: flap .5s ease-in-out infinite alternate; }
-.bfly::before { left: 0; transform-origin: 100% 50%; } .bfly::after { right: 0; transform: scaleX(-1); transform-origin: 0 50%; animation-name: flap2; }
-@keyframes flap { to { transform: scaleX(.35); } } @keyframes flap2 { from { transform: scaleX(-1); } to { transform: scaleX(-.35); } }
-.b1 { left: 14%; top: 38%; } .b2 { left: 68%; top: 28%; animation-delay: -4s; }
-.garden.night .bfly { display: none; }
-@keyframes flutter { 25% { transform: translate(36px, -16px) rotate(10deg); } 50% { transform: translate(72px, 6px); } 75% { transform: translate(28px, 14px) rotate(-8deg); } }
 .spark { position: absolute; pointer-events: none; z-index: 5; font-size: 15px; color: #fff3b0; text-shadow: 0 0 8px #fff3b0; animation: spark 1s ease-out forwards; }
 .spark:nth-of-type(odd) { color: #ffb3d1; }
 @keyframes spark { to { transform: translate(var(--dx, 0), -70px) scale(.5) rotate(60deg); opacity: 0; } }
@@ -402,7 +378,6 @@ ul.rec .rl small { font-size: .74rem; }
 table.vs th, table.mon th { font-size: .72rem; }
 .ring-txt span { text-transform: none; letter-spacing: 0; font: 500 .82rem var(--sans); }
 .ring-txt em { font: 600 .85rem var(--sans); }
-.gname { font: 600 .8rem var(--sans); letter-spacing: 0; }
 
 /* Etusivun uudet osat */
 .todaypts { margin: 6px 0 2px; display: flex; flex-direction: column; align-items: center; }
@@ -472,8 +447,6 @@ code { display: inline; padding: 1px 6px; margin: 0; border-radius: 6px; font: .
 .card.danger form { display: grid; gap: 10px; margin-top: 10px; }
 
 /* Puutarhan nimilappu: vaalea, napautettava (vie profiiliin) */
-.gname { background: #ffffffd9; color: #18181b; border: 1px solid #00000014; text-decoration: none; box-shadow: 0 2px 10px #0000001f; }
-a.gname { cursor: pointer; } a.gname:active { transform: scale(.97); }
 
 .ed-mode { margin: 4px 0 6px; } .ed-mode a { cursor: pointer; text-align: center; padding: 12px 8px; font-size: .9rem; }
 .ed-sec { margin-top: 18px; }
@@ -593,7 +566,6 @@ ol.trail-list a { color: inherit; text-decoration: none; overflow: hidden; text-
 .tl-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; } .tl-bar i { display: block; height: 100%; border-radius: 999px; background: var(--grad); opacity: .8; }
 
 /* Nimi taivaalle vasempaan yläkulmaan, ettei se peitä puutarhan kukkia */
-.gname { bottom: auto; top: 12px; left: 12px; }
 
 /* Puutarhan puhekupla: vaalea ja pehmeä, ei musta vaaleassa tilassa */
 .bubble { background: #ffffffeb; color: #18181b; border: 1px solid #00000014; box-shadow: 0 4px 16px #0000001f; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -627,28 +599,8 @@ ol.rank .pt small.diff { color: var(--fg-3); font-weight: 500; }
 .ed-grp { margin: 12px 0 6px; font-size: .78rem; color: var(--fg-3); }
 
 /* Gaalan portti ja yhteinen saapuminen */
-.stop.gate { font-size: 1.05rem; }
-.stop.gate.open { filter: none; border-color: var(--yellow); box-shadow: 0 0 18px color-mix(in srgb, var(--yellow) 60%, transparent); animation: gate-glow 1.4s ease-out 3; }
-@keyframes gate-glow { 0% { transform: translate(-50%, -50%) scale(1); } 40% { transform: translate(-50%, -50%) scale(1.5) rotate(8deg); } 100% { transform: translate(-50%, -50%) scale(1); } }
-@keyframes arrive { from { left: var(--fx); top: var(--fy); } }
-.walker.arriving { animation: hover 2.8s ease-in-out infinite, arrive 3.6s cubic-bezier(.5, 0, .2, 1) .8s both; }
-.walker.mini.arriving { animation: arrive 3.6s cubic-bezier(.5, 0, .2, 1) .8s both; }
-@media (prefers-reduced-motion: reduce) { .stop.gate.open, .walker.arriving, .walker.mini.arriving { animation: none !important; } }
 ol.trail-list li { grid-template-columns: 22px minmax(70px, 120px) 1fr 46px; } .tl-pct { white-space: nowrap; }
 
-/* Kevään herääminen: puutarha muuttuu kauden mukana (talvi → sulaminen → kevät → kukinta) */
-.garden.s-talvi { --h1: #e8eff6; --h2: #d9e5ef; --h3: #c9d9e7; --tree: #9db4c6; }
-.garden.s-talvi.day { background: linear-gradient(#bfd6e8 0%, #dfeaf3 62%, #f1f6fa 100%); }
-.garden.s-sula { --h1: #cfe3cc; --h2: #b4d3b0; --h3: #98c196; --tree: #7da98a; }
-.garden.s-kevat { --h1: #b9e0b2; --h2: #8fcf8d; --h3: #66b777; --tree: #52a070; }
-.garden.s-kukka { --h1: #b4e9a8; --h2: #82db80; --h3: #52c46a; --tree: #3fa65f; }
-.garden.s-talvi::after { content: ''; position: absolute; inset: -20% 0 0; pointer-events: none; z-index: 3; opacity: .9;
-  background-image: radial-gradient(circle, #fff 0 1.6px, transparent 2.2px), radial-gradient(circle, #fff 0 1px, transparent 1.6px), radial-gradient(circle, #ffffffcc 0 2px, transparent 2.6px);
-  background-size: 90px 110px, 60px 70px, 130px 150px; background-position: 0 0, 20px 30px, 50px 10px; animation: snowfall 11s linear infinite; }
-.garden.s-sula::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .35;
-  background-image: radial-gradient(circle, #fff 0 1.6px, transparent 2.2px); background-size: 140px 130px; animation: snowfall 18s linear infinite; }
-@keyframes snowfall { from { transform: translateY(0); } to { transform: translateY(110px); } }
-@media (prefers-reduced-motion: reduce) { .garden.s-talvi::after, .garden.s-sula::after { animation: none !important; } }
 
 /* Etappibileet: samassa kaupungissa vähintään kaksi keijua */
 .stop.party { filter: none; border-color: var(--yellow); box-shadow: 0 0 16px color-mix(in srgb, var(--yellow) 60%, transparent); }

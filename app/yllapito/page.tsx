@@ -5,13 +5,13 @@ import { loadGarden, loadRaw } from '@/lib/data';
 import { syncWatch } from '@/lib/watch';
 import { DEMO } from '@/lib/demo';
 import { db } from '@/lib/db';
-import { GROWTH, ago, fp, helsinkiDay, weekStart } from '@/lib/garden';
+import { GROWTH, STOPS, ago, fp, helsinkiDay, weekStart } from '@/lib/garden';
 import { HAASTEET, haasteFor, haasteWeeks } from '@/lib/haaste';
 import { heavySportDays, SPORT_REVIEW_PTS } from '@/lib/review';
 import { getSettings } from '@/lib/settings';
 import Avatar from '@/components/Avatar';
 import { getContest } from '@/lib/contest';
-import { adminDelete, adminResetPassword, adminSetSteps, clearTest, remindAll, remindFairy, saveContest, renameAll, saveHaaste, seedTest, testPush, testWeekly } from './actions';
+import { adminDelete, adminSetSteps, clearTest, remindAll, remindFairy, saveContest, renameAll, saveHaaste, seedTest, testPush, testWeekly } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,9 +105,14 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
         <div className="chips" style={{ justifyContent: 'flex-start' }}>
           {[['dawn', '🌅 Aamu'], ['day', '☀️ Päivä'], ['dusk', '🌇 Ilta'], ['night', '🌙 Yö']].map(([k, l]) => <Link key={k} className="chip" href={`/?aika=${k}&taso=3`}>{l}</Link>)}
         </div>
+        <p className="muted">Postikortti kohteessa (+ bileet kaverien kanssa):</p>
+        <div className="chips" style={{ justifyContent: 'flex-start' }}>
+          {STOPS.filter((x) => x.at > 0).map((x) => <Link key={x.name} className="chip" href={`/?kohde=${encodeURIComponent(x.name)}&aika=day`}>{x.emoji} {x.name}</Link>)}
+          <Link className="chip" href="/?kohde=Berliini&bileet=1&aika=night">🪩 Bileet</Link>
+        </div>
         <p className="muted">Muut:</p>
         <div className="chips" style={{ justifyContent: 'flex-start' }}>
-          <Link className="chip" href="/?juhla=1&taso=2">🎉 Uuden kukan juhla</Link>
+          <Link className="chip" href="/?juhla=1&taso=2">🎉 Uuden leiman juhla</Link>
           <Link className="chip" href="/?tyhja=1"> Uuden käyttäjän aloitus</Link>
           <Link className="chip" href="/kisa">🏁 Kisa (käynnissä)</Link>
           <Link className="chip" href="/kisa?avaa=1">🏆 Kisa (päättynyt)</Link>
@@ -181,11 +186,6 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
               <input name="steps" type="number" placeholder="Askelia" min={0} max={200000} required />
               <input name="day" type="date" defaultValue={helsinkiDay()} />
               <button className="btn ghost" style={{ flex: '0 0 auto', width: 'auto' }}>Aseta</button>
-            </form>
-            <form action={adminResetPassword} className="row">
-              <input type="hidden" name="id" value={b.id} />
-              <input name="pin" placeholder="Uusi salasana" minLength={4} required />
-              <button className="btn ghost" style={{ flex: '0 0 auto', width: 'auto' }}>Vaihda</button>
             </form>
             {!b.mine && (
               <form action={adminDelete}>
