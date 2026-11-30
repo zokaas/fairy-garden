@@ -29,10 +29,22 @@ export default async function ShortcutGuide() {
       <section className={`card ${working ? 'quests all' : ''}`}>
         <h2>Tila</h2>
         {working ? (
-          <p><b>Synkka toimii.</b> Viimeksi synkattu {ago(me?.lastSync ?? null)}. Tarkista silti, että automaatio on tehty (vaihe 4).</p>
+          <p><b>Synkka toimii.</b> Viimeksi synkattu {ago(me?.lastSync ?? null)}. Tarkista silti, että automaattinen synkka on tehty (kortti alla).</p>
         ) : (
           <p><b>Ei vielä synkattu.</b> Tee alla olevat vaiheet. Kun ensimmäinen synkka onnistuu, tämä kortti muuttuu.</p>
         )}
+      </section>
+
+      <section className="card nudge">
+        <h2>🤖 Automaattinen synkka (suositus)</h2>
+        <p>Kun tämä on tehty, sinun ei tarvitse enää synkata itse. Se kestää minuutin ja tehdään vain kerran, kun oikotie on asennettu.</p>
+        <ol className="steps-list">
+          <li>Avaa iPhonessa <b>Komennot</b>-sovellus ja valitse alhaalta <b>Automaatio</b>.</li>
+          <li>Paina <b>+</b> ja valitse <b>Vuorokaudenaika</b>. Aseta <b>21:00</b> ja <b>Päivittäin</b>.</li>
+          <li>Valitse <b>Suorita komento</b> ja sitten <b>Fairy Garden</b>.</li>
+          <li>Valitse <b>Suorita heti</b> (ei “Kysy ennen suorittamista”). Valmis.</li>
+        </ol>
+        <p className="muted">Vinkki: tee sama toiselle ajalle (esim. 07:00), niin synkka onnistuu varmemmin. Jos puhelin on lukittu tai virransäästö päällä, iOS voi ohittaa ajon, mutta sovelluksen avaaminen synkkaa joka tapauksessa.</p>
       </section>
 
       <p className="muted" style={{ marginTop: -4 }}>Jos synkka ei onnistu (esim. puhelimen muisti on täynnä), voit kirjata puuttuvan päivän askeleet käsin: <Link href="/kirjaa">Kirjaa › Askeleet käsin →</Link> (etusivu kysyy myös eilisen luvun, jos se puuttuu). Käsin kirjattu päivä näkyy kaikille ✏️-merkillä.</p>
@@ -53,7 +65,7 @@ export default async function ShortcutGuide() {
               <AutoSyncToggle />
               <span className="muted"> Sovellus synkkaa itse aina kun avaat sen kotivalikosta.</span>
             </li>
-            <li><b>Automaatio</b> (valinnainen): Komennot → <i>Automaatio</i> → <b>+</b> → <i>Vuorokaudenaika</i> → klo <b>07:00</b> ja <b>21:00</b> joka päivä → “Fairy Garden” → <b>Suorita heti</b>. Lukitulla puhelimella iOS ei aina anna Terveys-dataa, mutta sovelluksen avaus synkkaa joka tapauksessa.</li>
+            <li><b>Automaatio</b>: katso kortti <i>Automaattinen synkka</i> ylempänä. Sen jälkeen iPhone synkkaa itse.</li>
           </ol>
         </section>
       ) : (
