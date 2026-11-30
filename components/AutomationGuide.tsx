@@ -28,7 +28,7 @@ export default function AutomationGuide() {
   return (
     <details className="card nudge optional">
       <summary><b>🤖 Valinnainen: synkkaa myös ilman sovelluksen avausta</b>{all && ' ✓'}</summary>
-      <p className="muted" style={{ marginTop: 10 }}>{all ? 'Valmis! iPhone synkkaa nyt itse joka ilta.' : 'Ei pakollinen: sovellus synkkaa jo, kun sen avaa. Tällä iPhone synkkaa myös silloin, kun et avaa sovellusta. Kestää minuutin, tehdään kerran (${count}/${STEPS.length}).`}</p>
+      <p className="muted" style={{ marginTop: 10 }}>{all ? 'Valmis! iPhone synkkaa nyt itse joka ilta.' : `Ei pakollinen: sovellus synkkaa jo, kun sen avaa. Tällä iPhone synkkaa myös silloin, kun et avaa sovellusta. Kestää minuutin, tehdään kerran (${count}/${STEPS.length}).`}</p>
       <a className="btn" href="shortcuts://" style={{ margin: '4px 0 10px' }}>Avaa Komennot-sovellus</a>
       <ol className="onboard">
         {STEPS.map((s, i) => (
