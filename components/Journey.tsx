@@ -5,7 +5,7 @@ import Avatar, { type AvatarData } from './Avatar';
 /** Reittikartta: kaaviokartta, jossa reitti kiertää kahdella rivillä (Helsingistä länteen ja takaisin etelään Málagaan). Koordinaatit 320 x 210. */
 const MAP: Record<string, [number, number]> = {
   Helsinki: [288, 58], Tukholma: [232, 78], Kööpenhamina: [174, 58], Berliini: [116, 78], Amsterdam: [58, 58],
-  Pariisi: [34, 128], Bordeaux: [96, 150], 'Pyreneiden portti': [160, 130], Madrid: [224, 152], Málaga: [286, 132],
+  Pariisi: [34, 128], Bordeaux: [96, 150], Madrid: [224, 152], Málaga: [286, 132],
 };
 const W = 320, H = 210;
 const POINTS = STOPS.map((s) => MAP[s.name]);
