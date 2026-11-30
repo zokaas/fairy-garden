@@ -27,7 +27,6 @@ assert.equal(weekStart('2026-10-14'), '2026-10-12');
 assert.equal(weekStart('2026-10-18'), '2026-10-12');
 assert.equal(weekStart('2026-10-12'), '2026-10-12');
 import { series, weekdayAvg, sportStats, trend, route, routeText, weeklyMinutes, daysBetween, weeklySteps, dayRange, cumulative, movingAvg, stepBuckets, weekdayVsWeekend, weeklyTotals, bestOf, heatCells, pointsOverTime } from './stats.ts';
-import { challengeFor, groupTarget } from './challenge.ts';
 import { weekGoal, weeksDone, goalHistory, flowerDays, dayFlowers } from './weekly.ts';
 import { parseDays } from './sync.ts';
 import { syncWatch } from './watch.ts';
@@ -49,9 +48,6 @@ assert.equal(route(50000).next, null);
 assert.equal(weeklyMinutes([{ day: '2026-10-13', minutes: 30 }, { day: '2026-10-01', minutes: 20 }], 3, '2026-10-12').map((x) => x.minutes).join(), '20,0,30');
 assert.equal(daysBetween('2026-10-01', '2026-10-03'), 3);
 assert.equal(weeklySteps([{ day: '2026-10-13', steps: 5 }, { day: '2026-10-01', steps: 7 }], 3, '2026-10-12').map((x) => x.steps).join(), '7,0,5');
-assert.equal(challengeFor('2026-10-12').id, challengeFor('2026-10-18').id);
-assert.notEqual(challengeFor('2026-10-12').id, challengeFor('2026-10-19').id);
-assert.equal(groupTarget(1), 50000);
 assert.deepEqual(dayRange('2026-10-01', '2026-10-03'), ['2026-10-01', '2026-10-02', '2026-10-03']);
 assert.deepEqual(cumulative([1, 2, 3]), [1, 3, 6]);
 assert.deepEqual(movingAvg([2, 4, 6], 2), [2, 3, 5]);
@@ -149,3 +145,23 @@ assert.deepEqual(parseDays({ values: '8234', today: 'roskaa' }, '2026-10-14'), [
 import { JOURNEY_GATE, STOPS } from './garden.ts';
 assert.ok(STOPS.some((x) => x.at === JOURNEY_GATE && x.name === 'Gaalan portti'));
 assert.equal(STOPS[STOPS.length - 1].name, 'Albertinkatu');
+
+import { HAASTEET, haasteFor, haasteWeeks, haastePoints, haasteProgress, haastePointsTotal } from './haaste.ts';
+assert.equal(haasteWeeks().length, 17);
+assert.equal(haasteWeeks()[0], '2027-02-01');
+assert.equal(haasteWeeks().length, HAASTEET.length); // jokainen viikko saa oman haasteen, ei toistoa
+assert.equal(new Set(haasteWeeks().map((w) => haasteFor(w)!.id)).size, 17);
+assert.equal(haasteFor('2027-05-31'), null); // kauden viimeinen lyhyt viikko
+assert.equal(haasteFor('2027-01-25'), null); // ennen kautta
+assert.equal(haasteFor('2027-02-03')!.id, haasteFor('2027-02-01')!.id); // viikon sisällä sama
+assert.equal(haasteFor('2027-02-01', { '2027-02-01': 'ulkona' })!.id, 'ulkona');
+assert.equal(haastePoints(3, 3), 5);
+assert.equal(haastePoints(2, 3), 3); // 5 * 2/3 = 3,33 -> 3
+assert.equal(haastePoints(0, 3), 0);
+assert.equal(haastePoints(10, 3), 5); // yli tavoitteen ei lisää
+const ulk = HAASTEET.find((h) => h.id === 'ulkona')!;
+const ulkP = haasteProgress(ulk, '2027-02-01', [], [{ day: '2027-02-02', sport: 'Juoksu', minutes: 30 }, { day: '2027-02-02', sport: 'Vaellus', minutes: 30 }, { day: '2027-02-04', sport: 'Hiihto', minutes: 60 }, { day: '2027-02-05', sport: 'Sali', minutes: 60 }]);
+assert.equal(ulkP.value, 2); // ulkona 2 eri päivänä, sali ei laske
+const uusi = HAASTEET.find((h) => h.id === 'uusi-laji')!;
+assert.equal(haasteProgress(uusi, '2027-02-08', [], [{ day: '2027-02-01', sport: 'Sali', minutes: 30 }, { day: '2027-02-09', sport: 'Sali', minutes: 30 }, { day: '2027-02-10', sport: 'Uinti', minutes: 30 }]).value, 1); // uinti on uusi, sali ei
+assert.equal(haastePointsTotal([], [], '2027-02-10'), 0);

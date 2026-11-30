@@ -14,6 +14,7 @@ import { MANUAL_STEPS_MAX } from '@/lib/manual';
 import Countdown from '@/components/Countdown';
 import { getContest } from '@/lib/contest';
 import Garden from '@/components/Garden';
+import HaasteCard from '@/components/HaasteCard';
 import Ring from '@/components/Ring';
 import Celebrate from '@/components/Celebrate';
 import SyncButton from '@/components/SyncButton';
@@ -213,6 +214,8 @@ export default async function Home({ searchParams }: { searchParams: { portti?: 
         );
       })()}
 
+      {me.haaste && <HaasteCard h={me.haaste} />}
+
 
 
       {me.hasSteps && <Journey steps={me.totalSteps} avatar={me} stageIdx={stageIdx} gateOpen={contest.over || (admin && !!searchParams.portti)} gateDate={new Date(contest.end).toLocaleDateString('fi-FI', { timeZone: 'Europe/Helsinki', day: 'numeric', month: 'numeric' })} note={forecast(me.totalSteps, helsinkiDay(), new Date(contest.end).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }))?.text} />}
@@ -229,6 +232,7 @@ export default async function Home({ searchParams }: { searchParams: { portti?: 
           <div style={{ marginTop: 12 }}>
             <Ticker items={[
         `Ryhmä tänään ${board.reduce((a, b) => a + b.today, 0).toLocaleString('fi-FI')} askelta`,
+        me.haaste ? `Viikon haaste: ${me.haaste.title}` : '',
         board[0] ? `Johtaa ${board[0].name} ${fp(board[0].pts)} p` : '',
         board.some((b) => b.streak > 1) ? `Pisin putki ${Math.max(...board.map((b) => b.streak))} pv` : '',
         `${board.filter((b) => b.today >= b.goal.todayTarget).length} / ${board.length} on täyttänyt päivän tavoitteen`,

@@ -8,6 +8,7 @@ import { loadGarden } from '@/lib/data';
 import { AVATAR_BGS, AVATAR_EMOJIS } from '@/lib/avatar';
 import { fairyName, helsinkiDay, isDay } from '@/lib/garden';
 import { hashPin } from '@/lib/pin';
+import { HAASTEET, haasteWeeks } from '@/lib/haaste';
 
 const TEST = '🧪 ';
 
@@ -148,4 +149,23 @@ export async function remindAll() {
     sent += await sendPush({ title: 'Fairy Garden 🌸', body: `Askeleet puuttuvat päiviltä ${r.missing.map(dm).join(', ')}. Avaa sovellus ja paina Synkkaa askeleet nyt.`, url: '/' }, [r.fairy.id]);
   }
   done(`Muistutus lähetetty ${sent} keijulle (${rows.length} puuttuvaa)`);
+}
+
+/** Viikon haasteen valinta ylläpidosta: tyhjä valinta palauttaa viikon oletushaasteen. */
+export async function saveHaaste(formData: FormData) {
+  await requireAdmin();
+  const week = String(formData.get('week') ?? '');
+  const id = String(formData.get('id') ?? '');
+  if (!haasteWeeks().includes(week)) return;
+  const { data } = await db().from('settings').select('value').eq('key', 'haaste').maybeSingle();
+  let cur: Record<string, string> = {};
+  try {
+    cur = JSON.parse((data?.value as string | undefined) ?? '{}') as Record<string, string>;
+  } catch {
+    cur = {};
+  }
+  if (HAASTEET.some((h) => h.id === id)) cur[week] = id;
+  else delete cur[week];
+  await db().from('settings').upsert({ key: 'haaste', value: JSON.stringify(cur) });
+  done('Viikon haaste tallennettu');
 }

@@ -2,6 +2,7 @@ import 'server-only';
 import { db } from './db';
 import { fp, dayBefore, helsinkiDay, inContest, stepPointsOf, weekStart, workoutPoints } from './garden';
 import { sendPush } from './push';
+import { haasteFor } from './haaste';
 
 /** Lähettää viime viikon yhteenvedon push-ilmoituksena (kaikille tilaajille tai vain yhdelle). */
 export async function sendWeeklySummary(onlyId?: string): Promise<{ targets: number; sent: number }> {
@@ -34,7 +35,7 @@ export async function sendWeeklySummary(onlyId?: string): Promise<{ targets: num
     if (i < 0) continue;
     const me = rows[i];
     const leader = rows[0] && rows[0].id !== id ? ` Viikon paras: ${rows[0].name} (${fp(rows[0].pts)} p).` : ' Sinä olit viikon paras!';
-    sent += await sendPush({ title: 'Viime viikko 🌸', body: `${fp(me.pts)} p, sija ${i + 1}/${rows.length}.${leader} Uusi viikko alkaa nyt!`, url: '/' }, [id]);
+    sent += await sendPush({ title: 'Viime viikko 🌸', body: `${fp(me.pts)} p, sija ${i + 1}/${rows.length}.${leader} Uusi viikko alkaa nyt!${haasteFor(thisWeek) ? ` Viikon haaste: ${haasteFor(thisWeek)!.emoji} ${haasteFor(thisWeek)!.title}.` : ''}`, url: '/' }, [id]);
   }
   return { targets: targets.length, sent };
 }

@@ -5,8 +5,12 @@ import { DATA_TAG } from '@/lib/cache';
 import { db } from '@/lib/db';
 import { DEMO, demoRows } from '@/lib/demo';
 import { flowerDays, weekGoal, type WeekGoal } from '@/lib/weekly';
+import { haasteFor, haastePointsTotal, haasteProgress } from '@/lib/haaste';
+import { getSettings } from '@/lib/settings';
 import { INACTIVE_DAYS, CREATIVE_WEEK_CAP, creativeCountedMins, creativePointsOf, inContest, sportPointsOf, workoutPoints, ACTIVE_DAY, DAILY_GOAL, bestStreak, kindOf, dayBefore, helsinkiDay, points, sportPoints, growthIdx, stepPointsOf, streak, weekStart } from '@/lib/garden';
 import { BADGES } from '@/lib/badges';
+
+export type HaasteView = { id: string; emoji: string; title: string; text: string; target: number; unit: string; value: number; pts: number };
 
 export type Fairy = {
   id: string;
@@ -20,6 +24,8 @@ export type Fairy = {
   hasSteps: boolean;
   lastSync: string | null;
   inactive: boolean;
+  haaste: HaasteView | null;
+  haastePts: number;
   avatarEmoji: string | null;
   avatarBg: string | null;
   avatarPath: string | null;
@@ -90,6 +96,13 @@ export async function loadGarden() {
   for (let i = 0; i < 7; i++) lastWk = dayBefore(lastWk);
   let lastSame = today; // sama viikonpäivä viime viikolla: verrataan kuluvaa viikkoa viime viikon samaan ajankohtaan
   for (let i = 0; i < 7; i++) lastSame = dayBefore(lastSame);
+  let overrides: Record<string, string> = {};
+  try {
+    overrides = JSON.parse((await getSettings(['haaste'])).haaste ?? '{}') as Record<string, string>;
+  } catch {
+    overrides = {};
+  }
+  const thisWeekStart = weekStart(today);
   const board: Fairy[] = (fairies ?? [])
     .map((f) => {
       const st = (steps ?? []).filter((s) => s.fairy_id === f.id);
@@ -97,7 +110,10 @@ export async function loadGarden() {
       const ws = (workouts ?? []).filter((w) => w.fairy_id === f.id);
       const mins = ws.reduce((a, w) => a + w.minutes, 0);
       const last = st.reduce<string | null>((a, s) => (!a || s.updated_at > a ? s.updated_at : a), null);
-      const pts = points(st, ws);
+      const hPts = haastePointsTotal(st, ws, today, overrides);
+      const pts = points(st, ws) + hPts;
+      const curH = haasteFor(thisWeekStart, overrides);
+      const curP = curH ? haasteProgress(curH, thisWeekStart, st, ws) : null;
       const stageIdx = growthIdx(flowerDays(st, ws));
       const stats = { totalSteps, bestDay: Math.max(0, ...st.map((x) => x.steps)), bestStreak: bestStreak(st), workouts: ws.length, mins, hasSteps: st.length > 0, stageIdx, flowers: flowerDays(st, ws), creativeMins: ws.filter((w) => kindOf(w.sport) === 'luova').reduce((a, w) => a + w.minutes, 0), sportKinds: new Set(ws.map((w) => w.sport)).size };
       return {
@@ -111,6 +127,8 @@ export async function loadGarden() {
         streak: streak(st, today),
         hasSteps: st.length > 0,
         lastSync: last,
+        haaste: curH && curP ? { id: curH.id, emoji: curH.emoji, title: curH.title, text: curH.text, target: curH.target, unit: curH.unit, value: curP.value, pts: curP.pts } : null,
+        haastePts: hPts,
         inactive: !last || Date.now() - Date.parse(last) > INACTIVE_DAYS * 86_400_000,
         avatarEmoji: f.avatar_emoji,
         avatarBg: f.avatar_bg,

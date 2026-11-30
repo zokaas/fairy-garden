@@ -5,10 +5,12 @@ import { loadGarden, loadRaw } from '@/lib/data';
 import { syncWatch } from '@/lib/watch';
 import { DEMO } from '@/lib/demo';
 import { db } from '@/lib/db';
-import { GROWTH, ago, fp, helsinkiDay } from '@/lib/garden';
+import { GROWTH, ago, fp, helsinkiDay, weekStart } from '@/lib/garden';
+import { HAASTEET, haasteFor, haasteWeeks } from '@/lib/haaste';
+import { getSettings } from '@/lib/settings';
 import Avatar from '@/components/Avatar';
 import { getContest } from '@/lib/contest';
-import { adminDelete, adminResetPassword, adminSetSteps, clearTest, remindAll, remindFairy, saveContest, seedTest, testPush, testWeekly } from './actions';
+import { adminDelete, adminResetPassword, adminSetSteps, clearTest, remindAll, remindFairy, saveContest, saveHaaste, seedTest, testPush, testWeekly } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +24,14 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
   const watch = syncWatch(board, raw.steps);
   const problems = watch.filter((w) => w.level !== 'ok');
   const dm2 = (d: string) => `${Number(d.slice(8))}.${Number(d.slice(5, 7))}.`;
+  let haasteOverrides: Record<string, string> = {};
+  try {
+    haasteOverrides = JSON.parse((await getSettings(['haaste'])).haaste ?? '{}') as Record<string, string>;
+  } catch {
+    haasteOverrides = {};
+  }
+  const thisWk = weekStart(helsinkiDay());
+  const nextWeeks = haasteWeeks().filter((w) => w >= thisWk).slice(0, 5);
   const synced = board.filter((b) => b.today > 0).length;
   const stale = board.filter((b) => b.hasSteps && b.yesterday === 0).length;
 
@@ -95,6 +105,23 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
           <Link className="chip" href="/profiili?uusi=1">🧚 Avatarin valinta</Link>
           <Link className="chip" href="/shortcut">Synkka-ohje</Link>
         </div>
+      </details>
+
+      <details className="card adm">
+        <summary><h2>Viikon haasteet</h2></summary>
+        <p className="muted">Haasteet vaihtuvat joka maanantai automaattisesti. Voit vaihtaa tulevan viikon haasteen tässä. Tyhjä valinta = oletushaaste.</p>
+        {nextWeeks.length === 0 && <p className="muted">Ei tulevia haastepäiviä (kausi ei ole alkanut tai on päättynyt).</p>}
+        {nextWeeks.map((w) => (
+          <form key={w} action={saveHaaste} className="row" style={{ alignItems: 'center' }}>
+            <input type="hidden" name="week" value={w} />
+            <label style={{ minWidth: 70 }}>{dm2(w)}</label>
+            <select name="id" defaultValue={haasteOverrides[w] ?? ''}>
+              <option value="">Oletus: {haasteFor(w)?.emoji} {HAASTEET[haasteWeeks().indexOf(w) % HAASTEET.length].title}</option>
+              {HAASTEET.map((h) => <option key={h.id} value={h.id}>{h.emoji} {h.title}</option>)}
+            </select>
+            <button className="btn ghost">Tallenna</button>
+          </form>
+        ))}
       </details>
 
       <details className="card adm">
