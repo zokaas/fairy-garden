@@ -8,6 +8,7 @@ import { flowerDays, weekGoal, type WeekGoal } from '@/lib/weekly';
 import { haasteFor, haastePointsTotal, haasteProgress } from '@/lib/haaste';
 import { getSettings } from '@/lib/settings';
 import { INACTIVE_DAYS, CREATIVE_WEEK_CAP, creativeCountedMins, creativePointsOf, inContest, sportPointsOf, workoutPoints, ACTIVE_DAY, DAILY_GOAL, bestStreak, kindOf, dayBefore, helsinkiDay, points, sportPoints, growthIdx, stepPointsOf, streak, weekStart } from '@/lib/garden';
+import { fairyRows } from '@/lib/names';
 import { BADGES } from '@/lib/badges';
 import { arrivalDays, stopReports } from '@/lib/arrivals';
 
@@ -17,6 +18,7 @@ export type Fairy = {
   id: string;
   name: string;
   mine: boolean;
+  loginName: string;
   totalSteps: number;
   mins: number;
   today: number;
@@ -66,7 +68,7 @@ export type Fairy = {
 async function fetchRowsDb(strict: boolean) {
   const supabase = db();
   const [{ data: fairies, error: e1 }, { data: steps, error: e2 }, { data: workouts, error: e3 }, { data: cheers }] = await Promise.all([
-    supabase.from('fairies').select('id, name, token, avatar_emoji, avatar_bg, avatar_path, avatar_acc, is_admin'),
+    fairyRows('id, name, token, avatar_emoji, avatar_bg, avatar_path, avatar_acc, is_admin'),
     supabase.from('steps').select('fairy_id, day, steps, updated_at'),
     supabase.from('workouts').select('fairy_id, minutes, day, sport'),
     supabase.from('cheers').select('from_id, to_id, day'),
@@ -121,6 +123,7 @@ export async function loadGarden() {
       return {
         id: f.id,
         name: f.name,
+        loginName: f.login_name ?? f.name,
         mine: !!token && f.token === token,
         totalSteps,
         mins,

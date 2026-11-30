@@ -18,6 +18,7 @@ export default async function Profiili({ searchParams }: { searchParams: { uusi?
       <p className="sub">{uusi ? 'Voit vaihtaa tämän myöhemmin.' : 'Avatar, ulkoasu ja ilmoitukset. Avatar näkyy puutarhassa ja kärkilistalla.'}</p>
       {searchParams.ok && <p className="toast">Tallennettu 🌸</p>}
 
+      {!uusi && <p className="muted">Näyttönimi näkyy muille. Kirjaudut sisään aina nimellä <b>{me.loginName}</b>, vaikka vaihtaisit näyttönimen.</p>}
       <AvatarEditor
         initial={{ name: me.name, emoji: me.avatarEmoji ?? 'fig', bg: me.avatarBg ?? AVATAR_BGS[0] }}
         stage={me.stageIdx}

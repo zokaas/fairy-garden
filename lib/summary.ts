@@ -2,13 +2,14 @@ import 'server-only';
 import { db } from './db';
 import { fp, dayBefore, helsinkiDay, inContest, stepPointsOf, weekStart, workoutPoints } from './garden';
 import { sendPush } from './push';
+import { fairyRows } from './names';
 import { haasteFor } from './haaste';
 
 /** Lähettää viime viikon yhteenvedon push-ilmoituksena (kaikille tilaajille tai vain yhdelle). */
 export async function sendWeeklySummary(onlyId?: string): Promise<{ targets: number; sent: number }> {
   const supabase = db();
   const [{ data: fairies }, { data: steps }, { data: work }, { data: subs }] = await Promise.all([
-    supabase.from('fairies').select('id, name'),
+    fairyRows('id, name'),
     supabase.from('steps').select('fairy_id, day, steps'),
     supabase.from('workouts').select('fairy_id, day, sport, minutes'),
     supabase.from('push_subscriptions').select('fairy_id'),

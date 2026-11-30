@@ -170,7 +170,7 @@ export async function saveHaaste(formData: FormData) {
   done('Viikon haaste tallennettu');
 }
 
-/** Uudelle kaudelle: antaa kaikille keijuille uuden satunnaisen bilenimen. Vaatii vahvistusruudun; testikeijut (🧪) ohitetaan. Jokainen voi vaihtaa nimensä profiilissa. */
+/** Uudelle kaudelle: antaa kaikille keijuille uuden satunnaisen näyttönimen (kirjautumisnimi ei muutu). Vaatii vahvistusruudun; testikeijut (🧪) ohitetaan. Jokainen voi vaihtaa nimensä profiilissa. */
 export async function renameAll(formData: FormData) {
   await requireAdmin();
   if (formData.get('confirm') !== 'yes') return done('Ruksaa vahvistus ensin, nimiä ei muutettu');
@@ -187,7 +187,7 @@ export async function renameAll(formData: FormData) {
     }
     if (!name) continue;
     taken.add(name.toLowerCase());
-    const { error } = await supabase.from('fairies').update({ name }).eq('id', f.id);
+    const { error } = await supabase.from('fairies').update({ display_name: name }).eq('id', f.id);
     if (!error) n++;
   }
   revalidatePath('/', 'layout');

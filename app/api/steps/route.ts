@@ -6,6 +6,7 @@ import { WEEK_GOAL, dayFlowers } from '@/lib/weekly';
 import { sendPush } from '@/lib/push';
 import { announceAchievements } from '@/lib/announce';
 import { bustData } from '@/lib/cache';
+import { fairyRows } from '@/lib/names';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
   if (!token || entries.length === 0) return NextResponse.json({ error: 'Tarkista token ja askelmäärät' }, { status: 400 });
 
   const supabase = db();
-  const { data: fairy } = await supabase.from('fairies').select('id, name').eq('token', token).maybeSingle();
+  const fairy = (await fairyRows('id, name', (q) => q.eq('token', token))).data[0] as { id: string; name: string } | undefined;
   if (!fairy) return NextResponse.json({ error: 'Tuntematon token' }, { status: 401 });
 
   // Pidetään päivän suurin arvo, jotta myöhäinen nollasynkronointi ei tyhjennä päivää.
