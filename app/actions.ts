@@ -137,13 +137,18 @@ export async function saveAvatar(formData: FormData) {
   const name = String(formData.get('name') ?? '').trim().slice(0, 30);
   if (!fairy || !AVATAR_EMOJIS.includes(emoji) || !AVATAR_BGS.includes(bg)) return;
   const patch: Record<string, string> = { avatar_emoji: emoji, avatar_bg: bg };
-  if (name) patch.name = name;
   const supabase = db();
   if (formData.get('mode') === 'hahmo' && fairy.avatar_path) {
     await supabase.from('fairies').update({ avatar_path: null }).eq('id', fairy.id);
     await supabase.storage.from('avatars').remove([fairy.avatar_path]);
   }
-  await supabase.from('fairies').update(patch).eq('id', fairy.id);
+  // Näyttönimi on erillään kirjautumisnimestä (migraatio 009). Jos saraketta ei vielä ole, vaihdetaan vanhaan tapaan nimi.
+  if (name) {
+    const { error } = await supabase.from('fairies').update({ ...patch, display_name: name }).eq('id', fairy.id);
+    if (error) await supabase.from('fairies').update({ ...patch, name }).eq('id', fairy.id);
+  } else {
+    await supabase.from('fairies').update(patch).eq('id', fairy.id);
+  }
   revalidatePath('/', 'layout');
   bustData();
   redirect(formData.get('uusi') ? '/' : '/profiili?ok=1');

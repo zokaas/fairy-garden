@@ -157,9 +157,9 @@ export default async function Yllapito({ searchParams }: { searchParams: { ok?: 
 
       <details className="card adm">
         <summary><h2>Uudet bilenimet kaikille</h2></summary>
-        <p className="muted">Antaa jokaiselle uuden satunnaisen nimen (esim. “Neonvaloinen Discokuningatar”). Vanhat nimet häviävät. Jokainen voi silti vaihtaa nimensä ja kuvansa omassa profiilissaan. Testikeijut ohitetaan.</p>
+        <p className="muted">Antaa jokaiselle uuden satunnaisen nimen (esim. “Neonvaloinen Discokuningatar”). Vanhat näyttönimet häviävät, kirjautumisnimet eivät muutu. Jokainen voi silti vaihtaa näyttönimensä ja kuvansa profiilissa. Testikeijut ohitetaan.</p>
         <form action={renameAll}>
-          <label style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8 }}><input type="checkbox" name="confirm" value="yes" /> Ymmärrän, että kaikkien nimet vaihtuvat</label>
+          <label style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8 }}><input type="checkbox" name="confirm" value="yes" /> Ymmärrän, että kaikkien näyttönimet vaihtuvat</label>
           <button className="btn">Anna kaikille uusi nimi</button>
         </form>
       </details>

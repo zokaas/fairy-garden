@@ -51,7 +51,7 @@ export default function AvatarEditor({ initial, stage, photoPath, photoVer, isNe
         </div>
       </div>
 
-      <label className="ed-label" htmlFor="ed-name">Nimi</label>
+      <label className="ed-label" htmlFor="ed-name">Näyttönimi</label>
       <input id="ed-name" name="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} required />
 
       <p className="ed-label">Avatarin tyyppi</p>
