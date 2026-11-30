@@ -7,7 +7,7 @@ import { DEMO, demoRows } from '@/lib/demo';
 import { flowerDays, weekGoal, type WeekGoal } from '@/lib/weekly';
 import { haasteFor, haastePointsTotal, haasteProgress } from '@/lib/haaste';
 import { getSettings } from '@/lib/settings';
-import { INACTIVE_DAYS, CREATIVE_WEEK_CAP, creativeCountedMins, creativePointsOf, inContest, sportPointsOf, workoutPoints, ACTIVE_DAY, DAILY_GOAL, bestStreak, kindOf, dayBefore, helsinkiDay, points, sportPoints, growthIdx, stepPointsOf, streak, weekStart } from '@/lib/garden';
+import { inWarmup, INACTIVE_DAYS, CREATIVE_WEEK_CAP, creativeCountedMins, creativePointsOf, inContest, sportPointsOf, workoutPoints, ACTIVE_DAY, DAILY_GOAL, bestStreak, kindOf, dayBefore, helsinkiDay, points, sportPoints, growthIdx, stepPointsOf, streak, weekStart } from '@/lib/garden';
 import { fairyRows } from '@/lib/names';
 import { BADGES } from '@/lib/badges';
 import { arrivalDays, stopReports } from '@/lib/arrivals';
@@ -78,7 +78,8 @@ async function fetchRowsDb(strict: boolean) {
   // Synkka tunnistetaan myös ennen kauden alkua: viimeisin synkka kaikista askelriveistä (kauden ulkopuolisetkin).
   const lastSync: Record<string, string> = {};
   for (const r of steps ?? []) if (!lastSync[r.fairy_id] || r.updated_at > lastSync[r.fairy_id]) lastSync[r.fairy_id] = r.updated_at;
-  return { fairies: fairies ?? [], lastSync, steps: (steps ?? []).filter((r) => inContest(r.day)), workouts: (workouts ?? []).filter((r) => inContest(r.day)), cheers: cheers ?? [] };
+  const pre = (steps ?? []).filter((r) => inWarmup(r.day)).map((r) => ({ fairy_id: r.fairy_id as string, day: r.day as string, steps: r.steps as number }));
+  return { fairies: fairies ?? [], lastSync, pre, steps: (steps ?? []).filter((r) => inContest(r.day)), workouts: (workouts ?? []).filter((r) => inContest(r.day)), cheers: cheers ?? [] };
 }
 
 /** Jaettu data välimuistissa (30 s) ja tyhjennetään kirjoituksissa; ei sisällä käyttäjäkohtaista tietoa. */
@@ -216,6 +217,12 @@ const fetchRaw = async () => {
     return fetchRawDb(false);
   }
 };
+
+/** Lämmittelyn askelrivit (ennen kautta): kaikkien keijujen päiväaskeleet. */
+export async function loadWarmup(): Promise<{ fairy_id: string; day: string; steps: number }[]> {
+  if (DEMO) return demoRows().steps.filter((r) => inWarmup(r.day)).map((r) => ({ fairy_id: r.fairy_id, day: r.day, steps: r.steps }));
+  return (await fetchRows()).pre ?? [];
+}
 
 export async function loadRaw() {
   if (DEMO) {

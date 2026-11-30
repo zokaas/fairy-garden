@@ -47,6 +47,9 @@ export const CONTEST_START = '2027-02-01';
 /** Kauden viimeinen päivä (oletus; päättymisaika on lisäksi ylläpidon asetus). */
 export const SEASON_END = '2027-05-31';
 export const inContest = (day: string) => day >= CONTEST_START;
+/** Lämmittely ennen kautta: askeleita seurataan ja verrataan, mutta ne eivät vaikuta pisteisiin, reittiin tai leimoihin. */
+export const WARMUP_START = '2026-11-30';
+export const inWarmup = (day: string) => day >= WARMUP_START && day < CONTEST_START;
 
 /** Luovasta harrastuksesta saa pisteitä enintään 2 h viikossa. Urheilu ja askeleet ovat rajattomia. */
 export const CREATIVE_WEEK_CAP = 120;

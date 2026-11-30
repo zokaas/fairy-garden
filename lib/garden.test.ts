@@ -192,3 +192,14 @@ assert.equal(hv.length, 1);
 assert.equal(hv[0].fairyId, 'x');
 assert.equal(hv[0].pts, 8);
 console.log('review: ok');
+import { warmupStats } from './warmup.ts';
+import { inWarmup } from './garden.ts';
+assert.ok(inWarmup('2026-11-30') && inWarmup('2027-01-31') && !inWarmup('2026-11-29') && !inWarmup('2027-02-01'));
+const ws = warmupStats([
+  { fairy_id: 'a', day: '2026-11-30', steps: 5000 }, { fairy_id: 'a', day: '2026-12-02', steps: 7000 }, { fairy_id: 'b', day: '2026-12-02', steps: 9000 }, { fairy_id: 'b', day: '2026-12-07', steps: 3000 },
+], '2026-12-02', ['a', 'b']);
+assert.deepEqual(ws.per.find((p) => p.id === 'a'), { id: 'a', total: 12000, today: 7000, week: 12000 });
+assert.deepEqual(ws.per.find((p) => p.id === 'b'), { id: 'b', total: 9000, today: 9000, week: 9000 }); // 7.12. on tulevaisuutta
+assert.equal(ws.groupTotal, 21000);
+assert.equal(ws.days, 3);
+console.log('warmup: ok');

@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { loadGarden, loadRaw, visibleBoard } from '@/lib/data';
-import { stopOf, STOPS, dayBefore, inContest, helsinkiDay, kindOf, GROWTH, UNLOCKS, fp, stepPoints, ago, phaseOf, type Phase } from '@/lib/garden';
+import { loadGarden, loadRaw, loadWarmup, visibleBoard } from '@/lib/data';
+import { warmupStats } from '@/lib/warmup';
+import Warmup from '@/components/Warmup';
+import { WARMUP_START, stopOf, STOPS, dayBefore, inContest, helsinkiDay, kindOf, GROWTH, UNLOCKS, fp, stepPoints, ago, phaseOf, type Phase } from '@/lib/garden';
 import type { Fairy } from '@/lib/data';
 import Journey from '@/components/Journey';
 import { AutoSyncEnable } from '@/components/AutoSync';
@@ -23,7 +25,7 @@ import SyncButton from '@/components/SyncButton';
 export const dynamic = 'force-dynamic';
 
 export default async function Home({ searchParams }: { searchParams: { ok?: string; virhe?: string; synkattu?: string; uusi?: string; d?: string; taso?: string; aika?: string; juhla?: string; tyhja?: string; kohde?: string; bileet?: string } }) {
-  const [{ board: fullBoard, me: realMe }, raw, contest] = await Promise.all([loadGarden(), loadRaw(), getContest()]);
+  const [{ board: fullBoard, me: realMe }, raw, contest, warmRows] = await Promise.all([loadGarden(), loadRaw(), getContest(), loadWarmup()]);
   // Passiiviset (ei synkannut 4 päivään) piilotetaan listoista; oma rivi näkyy aina.
   const board = visibleBoard(fullBoard);
   const myRank = board.findIndex((b) => b.mine) + 1;
@@ -140,6 +142,10 @@ export default async function Home({ searchParams }: { searchParams: { ok?: stri
         dateLabel={`${Number(helsinkiDay().slice(8))}.${Number(helsinkiDay().slice(5, 7))}.`}
         mates={admin && searchParams.kohde ? (searchParams.bileet ? board.filter((b) => !b.mine).slice(0, 3) : []) : contest.over ? [] : board.filter((b) => !b.mine && b.hasSteps && stopOf(b.totalSteps).here.name === stopOf(me.totalSteps).here.name && stopOf(me.totalSteps).here.at > 0)}
       />
+      {!contest.started && me.hasSteps && (() => {
+        const w = warmupStats(warmRows, helsinkiDay(), board.map((b) => b.id));
+        return <Warmup fairies={board} per={w.per} groupTotal={w.groupTotal} days={w.days} start={WARMUP_START} seasonStart={contest.start} />;
+      })()}
       {!me.hasSteps ? (
         onboarding
       ) : (() => {
